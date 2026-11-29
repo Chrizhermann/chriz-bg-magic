@@ -2213,7 +2213,7 @@
         "druid",
         "summon"
       ],
-      "summary": "Targets roll Save vs. Breath against spell failure; Stoneskin absorbs hits before secondary effects apply; undead are immune, and Fire Shield, Protection from Normal Weapons, Wraithform, and Death Spell block or disperse the swarm.",
+      "summary": "Targets roll Save vs. Breath against spell failure; Stoneskin absorbs hits before secondary effects apply; undead are immune, and Fire Shields (including salamander, elemental, and Greater Sun shields), Protection from Normal Weapons, Wraithform, and Death Spell block or disperse the swarm.",
       "access": "Druid / Shaman / Ranger",
       "changeType": "nerf"
     },
@@ -2623,7 +2623,7 @@
         "druid",
         "summon"
       ],
-      "summary": "Targets roll Save vs. Breath at -2 against spell failure; Stoneskin absorbs hits before panic or spell failure applies; undead are immune, and Fire Shield, Protection from Normal Weapons, Wraithform, and Death Spell block or disperse the swarm.",
+      "summary": "Targets roll Save vs. Breath at -2 against spell failure; Stoneskin absorbs hits before panic or spell failure applies; undead are immune, and Fire Shields (including salamander, elemental, and Greater Sun shields), Protection from Normal Weapons, Wraithform, and Death Spell block or disperse the swarm.",
       "access": "Druid / Shaman / Ranger",
       "changeType": "nerf"
     },
@@ -3071,7 +3071,7 @@
         "druid",
         "summon"
       ],
-      "summary": "Targets roll Save vs. Breath at -2 against spell failure; Stoneskin absorbs hits before panic or spell failure applies; undead are immune, and Fire Shield, Protection from Normal Weapons, Wraithform, and Death Spell block or disperse the swarm.",
+      "summary": "Targets roll Save vs. Breath at -2 against spell failure; Stoneskin absorbs hits before panic or spell failure applies; undead are immune, and Fire Shields (including salamander, elemental, and Greater Sun shields), Protection from Normal Weapons, Wraithform, and Death Spell block or disperse the swarm.",
       "access": "Druid / Shaman / Ranger",
       "changeType": "nerf"
     },

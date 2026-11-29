@@ -137,13 +137,18 @@ def write_op(kind):
     return {"i": "WRITE_LONG", "I": "WRITE_LONG", "H": "WRITE_SHORT", "h": "WRITE_SHORT", "B": "WRITE_BYTE"}[kind]
 
 
+def tp2_int(value):
+    text = str(value)
+    return f"(0 - {text[1:]})" if text.startswith("-") else text
+
+
 def stamp_line(stamp, strings):
     offset, value = f"0x{stamp['offset']:x}", stamp["value"]
     if "text" in value:
         say = f"SAY {offset} @{strings.number(value['text'])}"
         if "old" in value:
             # Other languages keep the game's own text until a translation exists.
-            return f"    WRITE_LONG {offset} {value['old']}\n    PATCH_IF cbm_english BEGIN {say} END"
+            return f"    WRITE_LONG {offset} {tp2_int(value['old'])}\n    PATCH_IF cbm_english BEGIN {say} END"
         return f"    {say}"
     if "spell" in value:
         return f"    WRITE_ASCIIE {offset} ~%cbm_res_{value['spell']}%~ #8"
@@ -238,7 +243,7 @@ def build(target=MOD):
     out.append("  END")
     out.append("  // Rows and numbers of this install.")
     for key, (stat, value, relation) in sorted(prots.items()):
-        out.append(f"  LAF cbmagic_splprot_row INT_VAR stat = {stat} value = {value} relation = {relation} RET {key} = row END")
+        out.append(f"  LAF cbmagic_splprot_row INT_VAR stat = {tp2_int(stat)} value = {tp2_int(value)} relation = {tp2_int(relation)} RET {key} = row END")
     for state in sorted(states):
         out.append(f"  LAF cbmagic_state_value STR_VAR symbol = ~{state}~ RET cbm_state_{state} = state END")
     for name, text in tables["sectypes"].items():

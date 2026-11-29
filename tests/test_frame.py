@@ -57,18 +57,22 @@ END
 @test
 def splprot_row_is_found_or_appended(work, weidu):
     """A row the table has is used, also when one side writes hex; a row with stars never matches;
-    a missing row goes behind the others and is found the next time."""
+    a missing row (including negative parameter1 values such as -1) goes behind the others and is
+    found the next time."""
     body = r"""
 LAF cbmagic_splprot_row INT_VAR stat = 0x10b value = 4 relation = 1 RET a = row END
 LAF cbmagic_splprot_row INT_VAR stat = 267 value = 4 relation = 1 RET b = row END
 LAF cbmagic_splprot_row INT_VAR stat = 131 value = 1 relation = 4 RET c = row END
 LAF cbmagic_splprot_row INT_VAR stat = 131 value = 1 relation = 4 RET d = row END
-PRINT ~RESULT %a% %b% %c% %d%~
+LAF cbmagic_splprot_row INT_VAR stat = 0x112 value = (0 - 1) relation = 1 RET e = row END
+LAF cbmagic_splprot_row INT_VAR stat = 0x112 value = (0 - 1) relation = 1 RET f = row END
+PRINT ~RESULT %a% %b% %c% %d% %e% %f%~
 """
     g, out, res = probe(work, weidu, body, biff=fx.game())
-    check(res == [f"1 1 {len(fx.SPLPROT_ROWS)} {len(fx.SPLPROT_ROWS)}"], f"got {res}\n{out}")
+    n = len(fx.SPLPROT_ROWS)
+    check(res == [f"1 1 {n} {n} {n + 1} {n + 1}"], f"got {res}\n{out}")
     table = g.file("override/SPLPROT.2DA").decode("ascii").split()
-    check(table[-4:] == [f"{len(fx.SPLPROT_ROWS)}_CBMAGIC", "131", "1", "4"], f"appended row: {table[-4:]}")
+    check(table[-8:] == [f"{n}_CBMAGIC", "131", "1", "4", f"{n + 1}_CBMAGIC", "274", "-1", "1"], f"appended rows: {table[-8:]}")
 
 
 def hopelessness(*extra):

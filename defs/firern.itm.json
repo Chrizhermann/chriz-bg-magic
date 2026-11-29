@@ -189,6 +189,44 @@
    "save": 0,
    "bonus": 0,
    "special": 0
+  },
+  {
+   "opcode": 233,
+   "target": 1,
+   "power": 0,
+   "p1": 1,
+   "p2": 125,
+   "timing": 2,
+   "dispel": 0,
+   "duration": 0,
+   "prob1": 100,
+   "prob2": 0,
+   "resource": "",
+   "dice": 0,
+   "sides": 0,
+   "save": 0,
+   "bonus": 0,
+   "special": 0
+  },
+  {
+   "opcode": 328,
+   "target": 1,
+   "power": 0,
+   "p1": 0,
+   "p2": {
+    "state": "RED_FIRESHIELD"
+   },
+   "timing": 2,
+   "dispel": 0,
+   "duration": 0,
+   "prob1": 100,
+   "prob2": 0,
+   "resource": "",
+   "dice": 0,
+   "sides": 0,
+   "save": 0,
+   "bonus": 0,
+   "special": 1
   }
  ],
  "abilities": [
