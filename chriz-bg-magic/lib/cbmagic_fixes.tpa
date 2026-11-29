@@ -123,3 +123,245 @@ BEGIN
     APPEND ~specific.ids~ ~25 NISHRUU_HAKEASHAR~ UNLESS ~^25[^0-9]~
   END
 END
+
+// --- Fire Shield, Salamander & Transformation protection against insect swarms ------------
+// Appends one global (equipping) effect to an ITM V1 and keeps ability effect indices aligned.
+DEFINE_PATCH_FUNCTION cbmagic_itm_insert_eq
+  INT_VAR opcode = 0 target = 1 power = 0 parameter1 = 0 parameter2 = 0
+          timing = 2 resist_dispel = 0 duration = 0 probability1 = 100 probability2 = 0
+          special = 0
+  STR_VAR resource = ~~
+BEGIN
+  READ_LONG 0x64 ab_off
+  READ_SHORT 0x68 ab_cnt
+  READ_LONG 0x6a fx_off
+  READ_SHORT 0x6e eq_first
+  READ_SHORT 0x70 eq_cnt
+  SET idx = eq_first + eq_cnt
+  SET where = fx_off + idx * 0x30
+  INSERT_BYTES where 0x30
+  WRITE_SHORT where opcode
+  WRITE_BYTE (where + 0x02) target
+  WRITE_BYTE (where + 0x03) power
+  WRITE_LONG (where + 0x04) parameter1
+  WRITE_LONG (where + 0x08) parameter2
+  WRITE_BYTE (where + 0x0c) timing
+  WRITE_BYTE (where + 0x0d) resist_dispel
+  WRITE_LONG (where + 0x0e) duration
+  WRITE_BYTE (where + 0x12) probability1
+  WRITE_BYTE (where + 0x13) probability2
+  WRITE_ASCIIE (where + 0x14) ~%resource%~ #8
+  WRITE_LONG (where + 0x2c) special
+  PATCH_IF (ab_off >= where) BEGIN
+    SET ab_off += 0x30
+    WRITE_LONG 0x64 ab_off
+  END
+  WRITE_SHORT 0x70 (eq_cnt + 1)
+  FOR (a = 0; a < ab_cnt; ++a) BEGIN
+    READ_SHORT (ab_off + a * 0x38 + 0x1e) n
+    READ_SHORT (ab_off + a * 0x38 + 0x20) first
+    PATCH_IF (first >= idx) AND ((n > 0) OR (first > idx)) BEGIN
+      WRITE_SHORT (ab_off + a * 0x38 + 0x20) (first + 1)
+    END
+  END
+END
+
+// Equipping-effect protection on shapeshift tokens and optional-mod Fire Shield items.
+DEFINE_PATCH_FUNCTION cbmagic_equip_fireshield_insects
+  INT_VAR fire_val = 1 state = 0 add_shield = 1
+BEGIN
+  SET valid = 0
+  PATCH_IF (BUFFER_LENGTH >= 0x72) BEGIN
+    READ_ASCII 0 sig (8)
+    READ_LONG 0x64 ab_off
+    READ_SHORT 0x68 ab_cnt
+    READ_LONG 0x6a fx_off
+    READ_SHORT 0x6e eq_first
+    READ_SHORT 0x70 eq_cnt
+    PATCH_IF (~%sig%~ STRING_EQUAL ~ITM V1  ~)
+         AND (ab_off >= 0x72) AND (fx_off >= 0x72)
+         AND (ab_off + ab_cnt * 0x38 <= BUFFER_LENGTH)
+         AND (fx_off + (eq_first + eq_cnt) * 0x30 <= BUFFER_LENGTH) BEGIN
+      SET valid = 1
+      FOR (a = 0; a < ab_cnt; ++a) BEGIN
+        READ_SHORT (ab_off + a * 0x38 + 0x1e) n
+        READ_SHORT (ab_off + a * 0x38 + 0x20) first
+        PATCH_IF (fx_off + (first + n) * 0x30 > BUFFER_LENGTH)
+             OR ((eq_cnt > 0) AND (n > 0) AND (first < eq_first + eq_cnt) AND (eq_first < first + n)) BEGIN
+          SET valid = 0
+        END
+      END
+    END
+  END
+  PATCH_IF valid BEGIN
+    READ_SHORT 0x70 eq_cnt
+    FOR (i = eq_cnt - 1; i >= 0; --i) BEGIN
+      READ_LONG 0x64 ab_off
+      READ_SHORT 0x68 ab_cnt
+      READ_LONG 0x6a fx_off
+      READ_SHORT 0x6e eq_first
+      READ_SHORT 0x70 cur_cnt
+      SET idx = eq_first + i
+      SET fx = fx_off + idx * 0x30
+      READ_SHORT fx op
+      READ_LONG (fx + 0x08) p2
+      READ_ASCII (fx + 0x14) res (8) NULL
+      TO_UPPER res
+      SET kill = 0
+      PATCH_IF (op = 206) AND ((~%res%~ STRING_EQUAL ~SPPR319A~) OR (~%res%~ STRING_EQUAL ~SPPR517A~) OR (~%res%~ STRING_EQUAL ~SPPR717A~)) BEGIN
+        SET kill = 1
+      END
+      PATCH_IF (add_shield != 0) AND (((op = 233) AND (p2 = 125)) OR ((op = 328) AND (p2 = state))) BEGIN
+        SET kill = 1
+      END
+      PATCH_IF kill BEGIN
+        DELETE_BYTES fx 0x30
+        PATCH_IF (ab_off > fx) BEGIN
+          SET ab_off -= 0x30
+          WRITE_LONG 0x64 ab_off
+        END
+        WRITE_SHORT 0x70 (cur_cnt - 1)
+        FOR (a = 0; a < ab_cnt; ++a) BEGIN
+          READ_SHORT (ab_off + a * 0x38 + 0x20) first
+          PATCH_IF (first > idx) BEGIN
+            WRITE_SHORT (ab_off + a * 0x38 + 0x20) (first - 1)
+          END
+        END
+      END
+    END
+    PATCH_IF (add_shield != 0) BEGIN
+      LPF cbmagic_itm_insert_eq INT_VAR opcode = 233 target = 1 parameter1 = fire_val parameter2 = 125 timing = 2 probability1 = 100 END
+      LPF cbmagic_itm_insert_eq INT_VAR opcode = 328 target = 1 parameter1 = 0 parameter2 = state timing = 2 probability1 = 100 special = 1 END
+    END
+    PATCH_FOR_EACH res IN ~SPPR319a~ ~SPPR517a~ ~SPPR717a~ BEGIN
+      LPF cbmagic_itm_insert_eq INT_VAR opcode = 206 target = 1 timing = 2 probability1 = 100 STR_VAR resource = EVAL ~%res%~ END
+    END
+  END
+END
+
+// Disperses active insect swarms on transformation/shield cast and optionally adds Fire Shield
+// state, stat 125, and op206 swarm immunity matching the ability's duration.
+DEFINE_PATCH_FUNCTION cbmagic_spell_fireshield_insects
+  INT_VAR fire_val = 1 state = 0 add_shield = 0 dispel_mode = 3
+BEGIN
+  LPF cbmagic_spl_valid RET valid reason END
+  PATCH_IF valid BEGIN
+    READ_SHORT 0x68 ab_cnt
+    FOR (a = 0; a < ab_cnt; ++a) BEGIN
+      READ_LONG 0x64 ab_off
+      READ_SHORT (ab_off + a * 0x28 + 0x1e) n
+      READ_SHORT (ab_off + a * 0x28 + 0x20) first
+      FOR (i = n - 1; i >= 0; --i) BEGIN
+        READ_LONG 0x6a fx_off
+        SET fx = fx_off + (first + i) * 0x30
+        READ_SHORT fx op
+        READ_LONG (fx + 0x08) p2
+        READ_ASCII (fx + 0x14) res (8) NULL
+        TO_UPPER res
+        SET kill = 0
+        PATCH_IF (op = 321) AND (
+          (~%res%~ STRING_EQUAL ~SPPR319A~) OR (~%res%~ STRING_EQUAL ~SPPR319B~) OR (~%res%~ STRING_EQUAL ~SPPR319C~) OR
+          (~%res%~ STRING_EQUAL ~SPPR517A~) OR (~%res%~ STRING_EQUAL ~SPPR517B~) OR (~%res%~ STRING_EQUAL ~SPPR517C~) OR
+          (~%res%~ STRING_EQUAL ~SPPR717A~) OR (~%res%~ STRING_EQUAL ~SPPR717B~) OR (~%res%~ STRING_EQUAL ~SPPR717C~)
+        ) BEGIN
+          SET kill = 1
+        END
+        PATCH_IF (add_shield != 0) AND (
+          ((op = 206) AND ((~%res%~ STRING_EQUAL ~SPPR319A~) OR (~%res%~ STRING_EQUAL ~SPPR517A~) OR (~%res%~ STRING_EQUAL ~SPPR717A~))) OR
+          ((op = 233) AND (p2 = 125)) OR
+          ((op = 328) AND (p2 = state))
+        ) BEGIN
+          SET kill = 1
+        END
+        PATCH_IF kill BEGIN
+          LPF cbmagic_delete_effect INT_VAR index = (first + i) END
+        END
+      END
+      SET shield_timing = 9
+      SET shield_dur = 0
+      PATCH_IF (add_shield != 0) BEGIN
+        READ_LONG 0x64 ab_off
+        READ_LONG 0x6a fx_off
+        READ_SHORT (ab_off + a * 0x28 + 0x1e) n
+        READ_SHORT (ab_off + a * 0x28 + 0x20) first
+        SET max_dur = 0
+        FOR (i = 0; i < n; ++i) BEGIN
+          SET fx = fx_off + (first + i) * 0x30
+          READ_BYTE (fx + 0x0c) tim
+          READ_LONG (fx + 0x0e) dur
+          PATCH_IF (tim = 0) AND (dur > max_dur) BEGIN
+            SET max_dur = dur
+          END
+        END
+        PATCH_IF (max_dur > 0) BEGIN
+          SET shield_timing = 0
+          SET shield_dur = max_dur
+        END
+      END
+      SET pos = 0
+      PATCH_FOR_EACH res IN ~SPPR717c~ ~SPPR717b~ ~SPPR717a~ ~SPPR517c~ ~SPPR517b~ ~SPPR517a~ ~SPPR319c~ ~SPPR319b~ ~SPPR319a~ BEGIN
+        LPF cbmagic_insert_effect INT_VAR ability = a position = pos opcode = 321 target = 1 timing = 1 resist_dispel = dispel_mode probability1 = 100 STR_VAR resource = EVAL ~%res%~ END
+        SET pos += 1
+      END
+      PATCH_IF (add_shield != 0) BEGIN
+        LPF cbmagic_insert_effect INT_VAR ability = a position = 9999 opcode = 233 target = 1 parameter1 = fire_val parameter2 = 125 timing = shield_timing resist_dispel = dispel_mode duration = shield_dur probability1 = 100 END
+        LPF cbmagic_insert_effect INT_VAR ability = a position = 9999 opcode = 328 target = 1 parameter1 = 0 parameter2 = state timing = shield_timing resist_dispel = dispel_mode duration = shield_dur probability1 = 100 special = 1 END
+        PATCH_FOR_EACH res IN ~SPPR319a~ ~SPPR517a~ ~SPPR717a~ BEGIN
+          LPF cbmagic_insert_effect INT_VAR ability = a position = 9999 opcode = 206 target = 1 timing = shield_timing resist_dispel = dispel_mode duration = shield_dur probability1 = 100 STR_VAR resource = EVAL ~%res%~ END
+        END
+      END
+    END
+  END
+END
+
+DEFINE_ACTION_FUNCTION cbmagic_fireshield_insects
+BEGIN
+  LAF cbmagic_state_value STR_VAR symbol = ~RED_FIRESHIELD~ RET red = state END
+  LAF cbmagic_state_value STR_VAR symbol = ~BLUE_FIRESHIELD~ RET blue = state END
+
+  ACTION_FOR_EACH item IN ~plysala~ ~bdsalf01~ ~dw#shsal~ ~dw#shnsa~ ~dw#shfir~ ~dw#shnfi~ ~dw#skrng~ ~cdidrfe~ BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN
+      COPY_EXISTING ~%item%.itm~ ~override~
+        LPF cbmagic_equip_fireshield_insects INT_VAR fire_val = 1 state = red add_shield = 1 END
+      BUT_ONLY
+    END
+  END
+  ACTION_IF FILE_EXISTS_IN_GAME ~cdidree.itm~ BEGIN
+    COPY_EXISTING ~cdidree.itm~ ~override~
+      LPF cbmagic_equip_fireshield_insects INT_VAR add_shield = 0 END
+    BUT_ONLY
+  END
+
+  ACTION_FOR_EACH spell IN ~spcl634~ ~sppr731~ ~sppr732~ ~cdidrfe~ ~cdidree~ BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%spell%.spl~ BEGIN
+      COPY_EXISTING ~%spell%.spl~ ~override~
+        LPF cbmagic_spell_fireshield_insects INT_VAR add_shield = 0 dispel_mode = 2 END
+      BUT_ONLY
+    END
+  END
+
+  ACTION_IF FILE_EXISTS_IN_GAME ~1tarss.spl~ BEGIN
+    COPY_EXISTING ~1tarss.spl~ ~override~
+      LPF cbmagic_spell_fireshield_insects INT_VAR fire_val = 2 state = blue add_shield = 1 dispel_mode = 3 END
+    BUT_ONLY
+  END
+  ACTION_IF FILE_EXISTS_IN_GAME ~finbalor.spl~ BEGIN
+    COPY_EXISTING ~finbalor.spl~ ~override~
+      LPF cbmagic_spell_fireshield_insects INT_VAR fire_val = 1 state = red add_shield = 1 dispel_mode = 2 END
+    BUT_ONLY
+  END
+  ACTION_FOR_EACH spell IN ~dwsw418~ ~dwsp730~ ~dwwp418~ ~dwwi418~ BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%spell%.spl~ BEGIN
+      COPY_EXISTING ~%spell%.spl~ ~override~
+        LPF cbmagic_spell_fireshield_insects INT_VAR fire_val = 1 state = red add_shield = 1 dispel_mode = 3 END
+      BUT_ONLY
+    END
+  END
+  ACTION_FOR_EACH spell IN ~dwsw403~ ~dwwp403~ ~dwwi403~ BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%spell%.spl~ BEGIN
+      COPY_EXISTING ~%spell%.spl~ ~override~
+        LPF cbmagic_spell_fireshield_insects INT_VAR fire_val = 2 state = blue add_shield = 1 dispel_mode = 3 END
+      BUT_ONLY
+    END
+  END
+END

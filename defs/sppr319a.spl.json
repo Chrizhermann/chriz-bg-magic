@@ -85,6 +85,58 @@
      "special": 0
     },
     {
+     "opcode": 318,
+     "target": 2,
+     "power": 0,
+     "p1": {
+      "state": "RED_FIRESHIELD"
+     },
+     "p2": {
+      "splprot": [
+       "0x112",
+       "-1",
+       "1"
+      ]
+     },
+     "timing": 0,
+     "dispel": 0,
+     "duration": 1,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "SPPR319a",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 318,
+     "target": 2,
+     "power": 0,
+     "p1": {
+      "state": "BLUE_FIRESHIELD"
+     },
+     "p2": {
+      "splprot": [
+       "0x112",
+       "-1",
+       "1"
+      ]
+     },
+     "timing": 0,
+     "dispel": 0,
+     "duration": 1,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "SPPR319a",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
      "opcode": 233,
      "target": 2,
      "power": 0,

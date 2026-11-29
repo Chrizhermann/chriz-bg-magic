@@ -34,6 +34,7 @@ LAM cbmagic_load_ini
 LAF cbmagic_write_resources END
 LAF cbmagic_elemental_names END
 LAF cbmagic_nishruu_hakeashar END
+LAF cbmagic_fireshield_insects END
 LAM cbmagic_index_scrolls
 ACTION_IF (cbm_ini_rework_find_familiar != 0) BEGIN
   LAF cbmagic_find_familiar END

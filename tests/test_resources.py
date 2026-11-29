@@ -960,3 +960,161 @@ def iwd_spells_are_patched_on_top_of_what_ships(work, weidu):
     check(g.tree() == installed, "a second install changed the game")
     check("SUCCESSFULLY REMOVED" in g.uninstall(), "uninstall")
     check(g.tree() == before, "the uninstall did not give back what stood there")
+
+
+@test
+def fireshield_salamander_and_transformation_insect_protections(work, weidu):
+    """Every Fire/Frost shield, salamander shield, and elemental/salamander transformation blocks
+    and disperses insect swarms; Black Dragon Insect Plague shares SPPR717a; missing optional-mod
+    and EET-only files are never created, and existing foreign effects survive idempotently."""
+    defs = definitions()
+    swarm_subs = ("SPPR717C", "SPPR717B", "SPPR717A", "SPPR517C", "SPPR517B", "SPPR517A",
+                  "SPPR319C", "SPPR319B", "SPPR319A")
+    swarm_bases = {"SPPR319A", "SPPR517A", "SPPR717A"}
+
+    # 1. Definitions: CBHFSIN, SPPR*a/b, SPIN689, SPCL237, BALSHLD, SPIN644, DRUFIR, FIRERN,
+    #    SALGRFIR, SALGRICE, HGSALF, ELEMIMIX, ELEMZAAM, ELEMCRYO, ELEMHYDR.
+    cbhfsin_321 = [e["resource"].upper() for e in defs["cbhfsin.spl"]["abilities"][0]["effects"] if e["opcode"] == 321]
+    check(cbhfsin_321 == list(swarm_subs), f"cbhfsin 321s: {cbhfsin_321}")
+
+    for base in ("sppr319", "sppr517", "sppr717"):
+        a_fx = defs[f"{base}a.spl"]["abilities"][0]["effects"]
+        b_fx = defs[f"{base}b.spl"]["abilities"][0]["effects"]
+        a_318 = [e for e in a_fx if e["opcode"] == 318 and e["resource"].upper() == f"{base.upper()}A"]
+        check(len(a_318) == 4, f"{base}a 318 count: {len(a_318)}")
+        check({e["p1"].get("state") for e in a_318 if isinstance(e["p1"], dict)} == {"RED_FIRESHIELD", "BLUE_FIRESHIELD"},
+              f"{base}a SPLSTATE guards: {a_318}")
+        b_326 = [e for e in b_fx if e["opcode"] == 326 and e["resource"].upper() == "CBHFSIN"]
+        b_318 = [e for e in b_fx if e["opcode"] == 318 and e["resource"].upper() == f"{base.upper()}B"]
+        check(len(b_326) == 3 and len(b_318) == 3, f"{base}b mid-swarm cleanup/abort: {len(b_326)}/{len(b_318)}")
+
+    check([(e["opcode"], e["resource"].upper()) for e in defs["spin689.spl"]["abilities"][0]["effects"]] ==
+          [(146, "SPPR717A")], "Black Dragon Insect Plague routes through SPPR717a")
+
+    for name, fire_val, state_name in (
+        ("drufir.itm", 1, "RED_FIRESHIELD"), ("firern.itm", 1, "RED_FIRESHIELD"),
+        ("salgrfir.itm", 1, "RED_FIRESHIELD"), ("hgsalf.itm", 1, "RED_FIRESHIELD"),
+        ("elemimix.itm", 1, "RED_FIRESHIELD"), ("elemzaam.itm", 1, "RED_FIRESHIELD"),
+        ("salgrice.itm", 2, "BLUE_FIRESHIELD"), ("elemcryo.itm", 2, "BLUE_FIRESHIELD"),
+        ("elemhydr.itm", 2, "BLUE_FIRESHIELD"),
+    ):
+        cast = defs[name]["casting"]
+        check(any(e["opcode"] == 233 and e["p2"] == 125 and e["p1"] == fire_val for e in cast), f"{name}: stat 125={fire_val}")
+        check(any(e["opcode"] == 328 and e["p2"] == {"state": state_name} and e["special"] == 1 for e in cast),
+              f"{name}: state {state_name}")
+        check({e["resource"].upper() for e in cast if e["opcode"] == 206} >= swarm_bases, f"{name}: op206")
+    check(any(e["opcode"] == 232 and e["resource"].upper() == "SPWI418D" for e in defs["hgsalf.itm"]["casting"]),
+          "hgsalf: op232 SPWI418D")
+
+    for name in ("spcl237.spl", "balshld.spl", "spin644.spl"):
+        for idx, ab in enumerate(defs[name]["abilities"]):
+            efx = ab["effects"]
+            check([e["resource"].upper() for e in efx[:9] if e["opcode"] == 321] == list(swarm_subs),
+                  f"{name} ab[{idx}]: leading 321 dispersal")
+            check(any(e["opcode"] == 233 and e["p2"] == 125 and e["p1"] == 1 for e in efx), f"{name} ab[{idx}]: stat 125")
+            check(any(e["opcode"] == 328 and e["p2"] == {"state": "RED_FIRESHIELD"} for e in efx), f"{name} ab[{idx}]: RED_FIRESHIELD")
+            check({e["resource"].upper() for e in efx if e["opcode"] == 206} >= swarm_bases, f"{name} ab[{idx}]: op206")
+
+    def make_itm_eq(casting=(), abilities=()):
+        return rf.build_resource({
+            "format": "itm",
+            "header": {"signature": "ITM V1  ", "name": -1, "name_identified": -1, "raw_10": "00" * 64,
+                       "description": -1, "description_identified": -1, "raw_58": "00" * 12},
+            "casting": [fx.fx(**e) for e in casting],
+            "abilities": [{"raw_00": "00" * 30, "raw_22": "00" * 8, "projectile": 1, "raw_2c": "00" * 12,
+                           "effects": [fx.fx(**e) for e in ab]} for ab in abilities],
+        })[0]
+
+    def fx_full(**kw):
+        return {"opcode": 0, "target": 1, "power": 0, "p1": 0, "p2": 0, "timing": 2, "dispel": 0, "duration": 0,
+                "prob1": 100, "prob2": 0, "resource": "", "dice": 0, "sides": 0, "save": 0, "bonus": 0, "special": 0, **kw}
+
+    # 2. Plain BG2:EE game: patches PLYSALA, SPCL634, SPPR731, SPPR732; never creates missing EET/SCS files.
+    plain_biff = fx.game(
+        PLYSALA_ITM=make_itm_eq(casting=[fx_full(opcode=135, resource="PLYSALA")],
+                                abilities=[[fx_full(opcode=12, target=2, timing=1, dice=1, sides=8)]]),
+        SPCL634_SPL=ie.make_spl(4, 1, [{"target": 5, "effects": [fx.fx(opcode=111, target=1, timing=1, resource="PLYSALA")]}]),
+        SPPR731_SPL=ie.make_spl(2, 7, [{"target": 5, "effects": [fx.fx(opcode=111, target=1, timing=1, resource="DRUFIR")]}]),
+        SPPR732_SPL=ie.make_spl(2, 7, [{"target": 5, "effects": [fx.fx(opcode=111, target=1, timing=1, resource="DRUEAR")]}]),
+    )
+    plain = fg.FakeGame(work / "plain", weidu, tlk=fx.tlk(), biff=plain_biff)
+    install(plain)
+    nums_p = check_every_resource(plain)
+    red_p = nums_p.states["RED_FIRESHIELD"]
+    plysala_p = rf.read_resource("PLYSALA.ITM", plain.file("override/plysala.itm"))
+    check(any(e["opcode"] == 233 and e["p2"] == 125 and e["p1"] == 1 for e in plysala_p["casting"]), "plain plysala: stat 125")
+    check(any(e["opcode"] == 328 and e["p2"] == red_p and e["special"] == 1 for e in plysala_p["casting"]), "plain plysala: RED_FIRESHIELD")
+    check({e["resource"].upper() for e in plysala_p["casting"] if e["opcode"] == 206} == swarm_bases, "plain plysala: op206")
+    check(len(plysala_p["abilities"][0]["effects"]) == 1, "plain plysala: ability effect preserved")
+    for spl_name in ("SPCL634", "SPPR731", "SPPR732"):
+        spl_fx = plain.spl(spl_name)["abilities"][0]["effects"]
+        check([e["resource"] for e in spl_fx[:9] if e["opcode"] == 321] == list(swarm_subs), f"plain {spl_name}: 321 dispersal")
+        check(any(e["opcode"] == 111 for e in spl_fx), f"plain {spl_name}: weapon kept")
+    for missing in ("1tarss.spl", "bdsalf01.itm", "dw#shsal.itm", "dw#shnsa.itm", "finbalor.spl", "cdidrfe.spl"):
+        check(plain.file(f"override/{missing}") is None, f"plain game created absent {missing}")
+
+    # 3. Modded / EET variation: preserves foreign effects, adds shields/immunities, idempotent, byte-exact uninstall.
+    mod_biff = fx.game(
+        PLYSALA_ITM=make_itm_eq(casting=[fx_full(opcode=335, p1=247, p2=0xFFFFFFFF, resource="SPINHUM"),
+                                         fx_full(opcode=135, resource="PLYSALA")],
+                                abilities=[[fx_full(opcode=12, target=2, timing=1)]]),
+        BDSALF01_ITM=make_itm_eq(casting=[fx_full(opcode=232, p2=9, resource="BDSALF01")]),
+        **{"DW#SHSAL_ITM": make_itm_eq(casting=[fx_full(opcode=232, p1=1, resource="SPPR952D")]),
+           "DW#SHNSA_ITM": make_itm_eq(casting=[fx_full(opcode=232, p1=1, resource="SPPR952D")]),
+           "DW#SHFIR_ITM": make_itm_eq(casting=[fx_full(opcode=120, p2=2)]),
+           "DW#SHNFI_ITM": make_itm_eq(casting=[fx_full(opcode=120, p2=2)]),
+           "DW#SKRNG_ITM": make_itm_eq(casting=[fx_full(opcode=232, p1=1, resource="BALAURA")]),
+           "1TARSS_SPL": ie.make_spl(1, 4, [{"target": 5, "effects": [fx.fx(opcode=28, target=1, p1=50, timing=0, duration=60),
+                                                                       fx.fx(opcode=232, target=1, p1=1, timing=0, duration=60, resource="SPPR951D")]}])},
+        CDIDRFE_ITM=make_itm_eq(casting=[fx_full(opcode=135, resource="CDIDRFE")]),
+        CDIDREE_ITM=make_itm_eq(casting=[fx_full(opcode=135, resource="CDIDREE")]),
+        SPCL634_SPL=ie.make_spl(4, 1, [{"target": 5, "effects": [fx.fx(opcode=146, target=1, p2=1, timing=1, resource="SPINHUMR"),
+                                                                  fx.fx(opcode=111, target=1, timing=1, resource="PLYSALA")]}]),
+        FINBALOR_SPL=ie.make_spl(4, 1, [{"target": 5, "effects": [fx.fx(opcode=232, target=1, p1=1, timing=1, resource="BALAURA")]}]),
+        DWSW418_SPL=ie.make_spl(1, 4, [{"target": 5, "effects": [fx.fx(opcode=30, target=1, p1=50, timing=0, duration=72)]}]),
+        DWSW403_SPL=ie.make_spl(1, 4, [{"target": 5, "effects": [fx.fx(opcode=28, target=1, p1=50, timing=0, duration=72)]}]),
+        CDIDRFE_SPL=ie.make_spl(4, 1, [{"target": 5, "effects": [fx.fx(opcode=111, target=1, timing=1, resource="CDIDRFE")]}]),
+        CDIDREE_SPL=ie.make_spl(4, 1, [{"target": 5, "effects": [fx.fx(opcode=111, target=1, timing=1, resource="CDIDREE")]}]),
+    )
+    modded = fg.FakeGame(work / "modded", weidu, game="eet", tlk=fx.tlk(), biff=mod_biff)
+    before = modded.tree()
+    install(modded)
+    nums_m = check_every_resource(modded)
+    red_m, blue_m = nums_m.states["RED_FIRESHIELD"], nums_m.states["BLUE_FIRESHIELD"]
+
+    plysala_m = rf.read_resource("PLYSALA.ITM", modded.file("override/plysala.itm"))
+    check(any(e["opcode"] == 335 and e["resource"].upper() == "SPINHUM" for e in plysala_m["casting"]),
+          "modded plysala: SPINHUM preserved")
+    for itm_name in ("bdsalf01.itm", "dw#shsal.itm", "dw#shnsa.itm", "dw#shfir.itm", "dw#shnfi.itm", "dw#skrng.itm", "cdidrfe.itm"):
+        parsed_itm = rf.read_resource(itm_name.upper(), modded.file(f"override/{itm_name}"))
+        check(any(e["opcode"] == 233 and e["p2"] == 125 and e["p1"] == 1 for e in parsed_itm["casting"]), f"{itm_name}: stat 125")
+        check(any(e["opcode"] == 328 and e["p2"] == red_m and e["special"] == 1 for e in parsed_itm["casting"]), f"{itm_name}: red state")
+        check({e["resource"].upper() for e in parsed_itm["casting"] if e["opcode"] == 206} >= swarm_bases, f"{itm_name}: op206")
+    cdidree_m = rf.read_resource("CDIDREE.ITM", modded.file("override/cdidree.itm"))
+    check({e["resource"].upper() for e in cdidree_m["casting"] if e["opcode"] == 206} >= swarm_bases, "cdidree: op206")
+    check(not any(e["opcode"] == 233 and e["p2"] == 125 for e in cdidree_m["casting"]), "cdidree: no fire shield stat")
+
+    for spl_name, fire_val, state_id, dur, tim in (
+        ("1TARSS", 2, blue_m, 60, 0), ("DWSW418", 1, red_m, 72, 0),
+        ("DWSW403", 2, blue_m, 72, 0), ("FINBALOR", 1, red_m, 0, 9),
+    ):
+        ef = modded.spl(spl_name)["abilities"][0]["effects"]
+        check([e["resource"] for e in ef[:9] if e["opcode"] == 321] == list(swarm_subs), f"{spl_name}: 321 dispersal")
+        check(any(e["opcode"] == 233 and e["p2"] == 125 and e["p1"] == fire_val and e["timing"] == tim and e["duration"] == dur for e in ef),
+              f"{spl_name}: stat 125={fire_val} tim={tim} dur={dur}")
+        check(any(e["opcode"] == 328 and e["p2"] == state_id and e["timing"] == tim and e["duration"] == dur and e["special"] == 1 for e in ef),
+              f"{spl_name}: state {state_id}")
+        check({e["resource"] for e in ef if e["opcode"] == 206 and e["timing"] == tim and e["duration"] == dur} == swarm_bases,
+              f"{spl_name}: op206")
+    check(any(e["opcode"] == 146 and e["resource"] == "SPINHUMR" for e in modded.spl("SPCL634")["abilities"][0]["effects"]),
+          "SPCL634: SPINHUMR preserved")
+    check([e["resource"] for e in modded.spl("CDIDRFE")["abilities"][0]["effects"][:9] if e["opcode"] == 321] == list(swarm_subs),
+          "CDIDRFE: 321 dispersal")
+    check([e["resource"] for e in modded.spl("CDIDREE")["abilities"][0]["effects"][:9] if e["opcode"] == 321] == list(swarm_subs),
+          "CDIDREE: 321 dispersal")
+
+    installed_m = modded.tree()
+    install(modded)
+    check(modded.tree() == installed_m, "second install on modded/EET game changed files")
+    check("SUCCESSFULLY REMOVED" in modded.uninstall(), "uninstall on modded/EET game")
+    check(modded.tree() == before, "uninstall did not restore original files byte-for-byte")

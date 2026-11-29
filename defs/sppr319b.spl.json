@@ -43,6 +43,30 @@
    "projectile": 1,
    "effects": [
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 0,
+     "p1": 0,
+     "p2": {
+      "splprot": [
+       "125",
+       "1",
+       "4"
+      ]
+     },
+     "timing": 1,
+     "dispel": 0,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHFSIN",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
      "opcode": 318,
      "target": 2,
      "power": 0,
@@ -52,6 +76,110 @@
        "125",
        "1",
        "4"
+      ]
+     },
+     "timing": 0,
+     "dispel": 0,
+     "duration": 1,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "SPPR319b",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 326,
+     "target": 2,
+     "power": 0,
+     "p1": {
+      "state": "RED_FIRESHIELD"
+     },
+     "p2": {
+      "splprot": [
+       "0x112",
+       "-1",
+       "1"
+      ]
+     },
+     "timing": 1,
+     "dispel": 0,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHFSIN",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 318,
+     "target": 2,
+     "power": 0,
+     "p1": {
+      "state": "RED_FIRESHIELD"
+     },
+     "p2": {
+      "splprot": [
+       "0x112",
+       "-1",
+       "1"
+      ]
+     },
+     "timing": 0,
+     "dispel": 0,
+     "duration": 1,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "SPPR319b",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 326,
+     "target": 2,
+     "power": 0,
+     "p1": {
+      "state": "BLUE_FIRESHIELD"
+     },
+     "p2": {
+      "splprot": [
+       "0x112",
+       "-1",
+       "1"
+      ]
+     },
+     "timing": 1,
+     "dispel": 0,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHFSIN",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 318,
+     "target": 2,
+     "power": 0,
+     "p1": {
+      "state": "BLUE_FIRESHIELD"
+     },
+     "p2": {
+      "splprot": [
+       "0x112",
+       "-1",
+       "1"
       ]
      },
      "timing": 0,
