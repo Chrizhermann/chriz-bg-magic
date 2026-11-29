@@ -359,7 +359,7 @@ BEGIN
   COPY ~chriz-bg-magic/res/ax1h19.itm~ ~override/ax1h19.itm~
     WRITE_LONG 0x3e2 cbm_DispelScreen
   COPY ~chriz-bg-magic/res/balshld.spl~ ~override/balshld.spl~
-    WRITE_LONG 0x282 cbm_state_RED_FIRESHIELD
+    WRITE_LONG 0x252 cbm_state_RED_FIRESHIELD
   COPY ~chriz-bg-magic/res/balth07.spl~ ~override/balth07.spl~
     WRITE_LONG 0x2ae cbm_state_SLOW_IMMUNITY
     WRITE_LONG 0x312 cbm_Haste
@@ -1583,7 +1583,7 @@ BEGIN
     WRITE_LONG 0xa2 cbm_Slow
     WRITE_LONG 0x12e cbm_state_HASTE_IMMUNITY
   COPY ~chriz-bg-magic/res/spin644.spl~ ~override/spin644.spl~
-    WRITE_LONG 0x282 cbm_state_RED_FIRESHIELD
+    WRITE_LONG 0x252 cbm_state_RED_FIRESHIELD
   COPY ~chriz-bg-magic/res/spin646.spl~ ~override/spin646.spl~
     WRITE_LONG 0x282 cbm_DispelScreen
   COPY ~chriz-bg-magic/res/spin647.spl~ ~override/spin647.spl~

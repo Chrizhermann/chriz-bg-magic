@@ -304,10 +304,13 @@ BEGIN
         SET pos += 1
       END
       PATCH_IF (add_shield != 0) BEGIN
-        LPF cbmagic_insert_effect INT_VAR ability = a position = 9999 opcode = 233 target = 1 parameter1 = fire_val parameter2 = 125 timing = shield_timing resist_dispel = dispel_mode duration = shield_dur probability1 = 100 END
-        LPF cbmagic_insert_effect INT_VAR ability = a position = 9999 opcode = 328 target = 1 parameter1 = 0 parameter2 = state timing = shield_timing resist_dispel = dispel_mode duration = shield_dur probability1 = 100 special = 1 END
+        LPF cbmagic_insert_effect INT_VAR ability = a position = pos opcode = 233 target = 1 parameter1 = fire_val parameter2 = 125 timing = shield_timing resist_dispel = dispel_mode duration = shield_dur probability1 = 100 END
+        SET pos += 1
+        LPF cbmagic_insert_effect INT_VAR ability = a position = pos opcode = 328 target = 1 parameter1 = 0 parameter2 = state timing = shield_timing resist_dispel = dispel_mode duration = shield_dur probability1 = 100 special = 1 END
+        SET pos += 1
         PATCH_FOR_EACH res IN ~SPPR319a~ ~SPPR517a~ ~SPPR717a~ BEGIN
-          LPF cbmagic_insert_effect INT_VAR ability = a position = 9999 opcode = 206 target = 1 timing = shield_timing resist_dispel = dispel_mode duration = shield_dur probability1 = 100 STR_VAR resource = EVAL ~%res%~ END
+          LPF cbmagic_insert_effect INT_VAR ability = a position = pos opcode = 206 target = 1 timing = shield_timing resist_dispel = dispel_mode duration = shield_dur probability1 = 100 STR_VAR resource = EVAL ~%res%~ END
+          SET pos += 1
         END
       END
     END

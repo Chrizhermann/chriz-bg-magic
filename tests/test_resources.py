@@ -1014,6 +1014,10 @@ def fireshield_salamander_and_transformation_insect_protections(work, weidu):
             check(any(e["opcode"] == 233 and e["p2"] == 125 and e["p1"] == 1 for e in efx), f"{name} ab[{idx}]: stat 125")
             check(any(e["opcode"] == 328 and e["p2"] == {"state": "RED_FIRESHIELD"} for e in efx), f"{name} ab[{idx}]: RED_FIRESHIELD")
             check({e["resource"].upper() for e in efx if e["opcode"] == 206} >= swarm_bases, f"{name} ab[{idx}]: op206")
+            idx_232 = [i for i, e in enumerate(efx) if e["opcode"] == 232]
+            if idx_232:
+                shield_idx = [i for i, e in enumerate(efx) if e["opcode"] in (233, 328, 206)]
+                check(max(shield_idx) < min(idx_232), f"{name} ab[{idx}]: shield effects must precede op232")
 
     def make_itm_eq(casting=(), abilities=()):
         return rf.build_resource({
@@ -1106,6 +1110,10 @@ def fireshield_salamander_and_transformation_insect_protections(work, weidu):
               f"{spl_name}: state {state_id}")
         check({e["resource"] for e in ef if e["opcode"] == 206 and e["timing"] == tim and e["duration"] == dur} == swarm_bases,
               f"{spl_name}: op206")
+        idx_232 = [i for i, e in enumerate(ef) if e["opcode"] == 232]
+        if idx_232:
+            shield_idx = [i for i, e in enumerate(ef) if e["opcode"] in (233, 328, 206)]
+            check(max(shield_idx) < min(idx_232), f"{spl_name}: shield effects must precede op232")
     check(any(e["opcode"] == 146 and e["resource"] == "SPINHUMR" for e in modded.spl("SPCL634")["abilities"][0]["effects"]),
           "SPCL634: SPINHUMR preserved")
     check([e["resource"] for e in modded.spl("CDIDRFE")["abilities"][0]["effects"][:9] if e["opcode"] == 321] == list(swarm_subs),

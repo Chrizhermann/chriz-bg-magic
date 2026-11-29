@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2] - 2026-11-30
+
+- **Fire/Frost Shield, Salamander & Elemental Insect-Swarm Immunity (`cbmagic_fireshield_insects`):**
+  - Hardened *Summon Insects* (`SPPR319a/b`), *Insect Plague* (`SPPR517a/b`), *Creeping Doom* (`SPPR717a/b`), and *Black Dragon Insect Plague* (`SPIN689`, routed through `SPPR717a`) so all Fire and Frost Shields block incoming swarms (`SPLPROT stat 125 >= 1`, `RED_FIRESHIELD`, and `BLUE_FIRESHIELD`) and disperse active swarms mid-duration on the next round tick via `op326 -> CBHFSIN`.
+  - Extended coverage beyond *Fireshield (Red/Blue)* and *Aura of Flaming Death* to *Greater Sun* (`SPCL237`), innate/Balor Fire Shields (`SPIN644`, `BALSHLD`, `FINBALOR`, `DW#SKRNG`), BG1/SoD shields (`1TARSS`, `BDSALF01`), wild/summoned/noble Fire & Frost Salamanders (`SALGRFIR`, `SALGRICE`, `HGSALF`, including missing `op232 -> SPWI418D` on `HGSALF`), Elemental Princes (`ELEMIMIX`, `ELEMZAAM`, `ELEMCRYO`, `ELEMHYDR`), Avenger Fire Salamander (`SPCL634` / `PLYSALA`), Druid Elemental transformations (`SPPR731` / `SPPR732`, `DRUFIR`, `FIRERN`, `CDIDRFE`, `CDIDREE`), and SCS prebuff/shapeshift clones (`DWSW418`/`403`, `DWSP730`, `DWWP*`, `DWWI*`, `DW#SHSAL`, `DW#SHNSA`, `DW#SHFIR`, `DW#SHNFI`).
+  - Placed injected shield/immunity opcodes before any `op232` (*Cast Spell on Condition*) in `SPIN644`, `BALSHLD`, and `cbmagic_spell_fireshield_insects` so engine self-immunity never suppresses `stat 125`, `RED_FIRESHIELD`, or `op206`.
+
 ## [0.2.1] - 2026-11-15
 
 - **INI Toggle Isolation & Configurator Accuracy:**
