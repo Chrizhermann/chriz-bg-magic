@@ -21,7 +21,7 @@
   "ground_icon": "",
   "weight": 0,
   "description": {
-   "text": "Invisibility\n(Illusion/Phantasm)\n\nLevel: 2\nRange: Touch\nDuration: Special\nCasting Time: 2\nArea of Effect: 1 creature\nSaving Throw: None\n\nThis spell causes the creature touched to vanish from sight and be undetectable by normal vision or even infravision. Of course, the invisible creature is not magically silenced, and certain other conditions can render the creature detectable. Even allies cannot see the invisible creature or its gear, unless these allies can normally see invisible things or employ magic to do so. Items dropped or put down by the invisible creature become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature. The spell remains in effect until it is magically broken or dispelled, until the recipient attacks any creature, or until 8 hours have passed. The caster cannot perform any actions that manipulate the environment around <PRO_HIMHER>, such as opening doors, disarming a trap, or opening a chest. The caster can, however, cast defensive spells on <PRO_HIMHER>self and fellow party members. And if <PRO_HESHE> attacks, <PRO_HESHE> immediately becomes visible, although the invisibility enables <PRO_HIMHER> to attack first.",
+   "text": "Invisibility\n(Illusion/Phantasm)\n\nLevel: 2\nRange: Touch\nDuration: 1 turn\nCasting Time: 2\nArea of Effect: 1 creature\nSaving Throw: None\n\nThis spell causes the creature touched to vanish from sight and be undetectable by normal vision or even infravision. Of course, the invisible creature is not magically silenced, and certain other conditions can render the creature detectable. Even allies cannot see the invisible creature or its gear, unless these allies can normally see invisible things or employ magic to do so. Items dropped or put down by the invisible creature become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature. The spell remains in effect until it is magically broken or dispelled, until the recipient attacks any creature, or until 1 turn has passed. The caster cannot perform any actions that manipulate the environment around <PRO_HIMHER>, such as opening doors, disarming a trap, or opening a chest. The caster can, however, cast defensive spells on <PRO_HIMHER>self and fellow party members. And if <PRO_HESHE> attacks, <PRO_HESHE> immediately becomes visible, although the invisibility enables <PRO_HIMHER> to attack first.",
    "old": 2969
   },
   "description_identified": 9999999,
@@ -71,7 +71,7 @@
      "p2": 142,
      "timing": 4,
      "dispel": 3,
-     "duration": 7197,
+     "duration": 59,
      "prob1": 100,
      "prob2": 0,
      "resource": "CBHINVEX",
@@ -89,7 +89,7 @@
      "p2": 0,
      "timing": 0,
      "dispel": 3,
-     "duration": 2400,
+     "duration": 60,
      "prob1": 100,
      "prob2": 0,
      "resource": "",

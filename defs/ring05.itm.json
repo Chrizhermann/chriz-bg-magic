@@ -1,0 +1,44 @@
+{
+ "format": "itm",
+ "header": {
+  "signature": "ITM V1  ",
+  "name": 6348,
+  "name_identified": 6835,
+  "raw_10": "000000a08c4000056c0000000a0000000000202000000000000000000000000200000000b80b000001004952494e4730350041004752494e4730310000000000",
+  "description": 17054,
+  "description_identified": {
+   "text": "Ring of Invisibility: Sandthief's Ring \nHeld by a master Thief for the better part of a generation, this ring was put to bold use in the markets of Waterdeep. Working a crowd in broad daylight, the rogue would steal countless numbers of purses from nobles, replacing them with bags of sand so the theft would go unnoticed. His identity was never known, but the name \"Sandthief\" was cursed loudly in its stead. It is rumored he retired, and now lives among the nobles he used to rob.\n\nSTATISTICS:\n\nCharge abilities:\n– Invisibility once per day\n  Duration: 1 turn\n  Area of Effect: The wearer\n\nWeight: 0",
+   "old": 7363
+  },
+  "raw_58": "4352494e4730350000000000"
+ },
+ "casting": [],
+ "abilities": [
+  {
+   "raw_00": "030103004952494e47303500050001000000000000000605000300000100",
+   "raw_22": "0100030000080000",
+   "projectile": 1,
+   "raw_2c": "220021002100000000000000",
+   "effects": [
+    {
+     "opcode": 20,
+     "target": 1,
+     "power": 0,
+     "p1": 0,
+     "p2": 0,
+     "timing": 0,
+     "dispel": 1,
+     "duration": 60,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    }
+   ]
+  }
+ ]
+}

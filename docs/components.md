@@ -217,8 +217,9 @@ stay. Chain Lightning, mind and transmutation spells keep their save vs. spell.
 
 ## Damage wakes sleepers (`cbmagic_fix_wake_on_damage`)
 
-The magical sleep of Sleep, Color Spray, Stinking Cloud, Power Word: Sleep, Command,
-Greater Command and Emotion: Hopelessness ends when the sleeper takes damage.
+The magical sleep of Sleep, Color Spray, Stinking Cloud, Power Word: Sleep and
+Emotion: Hopelessness ends when the sleeper takes damage. Command and Greater Command
+do not wake on damage.
 
 - How: their sleep effects (opcode 39) get "wake on damage" (parameter 2 = 0; the base
   game uses 1, no waking). Power Word: Sleep (opcode 217) passes its setting on and has
@@ -478,10 +479,9 @@ at levels 1-5, 18 s at 6-7, 24 s at 8-9, 30 s at 10+), instead of the base game'
 
 ## Finger of Death (`cbmagic_vanilla_wizard_finger_of_death_save`, `cbmagic_vanilla_priest_finger_of_death_save`)
 
-Both wizard and priest Finger of Death allow a save vs. death with no penalty on the slay
-effect (and effects that share its save roll), instead of the base game's save vs. spell
-at -2. The damage on a successful save stays as in the base game; descriptions and the
-wizard scroll are updated.
+Both wizard and priest Finger of Death allow a save vs. death at -2 on the slay
+effect (and effects that share its save roll). The 2d8 + 1/level damage on a
+successful save stays as in the base game; descriptions and wizard scrolls are updated.
 
 ## Disintegrate vs. Mordenkainen's Sword (`cbmagic_vanilla_mordenkainens_sword_disintegrate`)
 
@@ -581,8 +581,10 @@ abilities from other mods are preserved) and descriptions are updated:
 
 ### Arcane spells
 
-- **Invisibility (`cbmagic_kept_invisibility`)**: lasts 8 hours (2400 seconds) instead of
-  24 hours.
+- **Invisibility (`cbmagic_kept_invisibility`)**: lasts 1 turn (60 seconds) instead of
+  24 hours (with Pixie Dust, Potion of Invisibility, Sandthief's Ring, Ring of Gaxx's
+  invisibility ability, and The Specter's Ring also lasting 1 turn; Staff of the Magi stays
+  as in the base game).
 - **Luck (`cbmagic_kept_luck`)**: keeps the base game's +1 bonus to luck and skill checks,
   lasts 15 rounds (90 seconds) instead of 3 rounds, and replaces an earlier casting on the
   same target.
@@ -591,7 +593,7 @@ abilities from other mods are preserved) and descriptions are updated:
   per 2 caster levels (up to 10 rounds at level 19) instead of revealing the outdoor map.
 - **Invisibility Sphere (`cbmagic_kept_invisibility_sphere`)**: renames Invisibility, 10'
   Radius to Invisibility Sphere in spell and scroll names and descriptions, sets casting
-  time to 1 (from 9), duration to 1 turn (60 seconds, from 24 hours), and uses an
+  time to 2 (from 9), duration to 3 rounds (18 seconds, from 24 hours), and uses an
   ally-only radius-110 area (`cbminv10.pro` via `ADD_PROJECTILE`).
 - **Confusion (`cbmagic_kept_confusion`)**: lasts 4 rounds at levels 1-14, 5 rounds at
   levels 15-19, and 6 rounds at level 20+, preserving existing ability breakpoints. Save
@@ -628,8 +630,11 @@ abilities from other mods are preserved) and descriptions are updated:
   negate, scaling from no penalty at level 1 to -4 at level 9 (steps at levels 1, 3, 5, 7,
   and 9).
 - **Command:** one creature within 30 feet falls asleep for one round unless it makes a Save
-  vs. Spell. Damage wakes the target. The saving-throw penalty is -1 for each two caster levels
-  after 1st, to a maximum of -4 at 9th level.
+  vs. Spell, and cannot be awakened by damage. The saving-throw penalty is -1 for each two
+  caster levels after 1st, to a maximum of -4 at 9th level.
+- **Greater Command:** casting time 1, 15-ft. enemy-only radius (`projectile = 170`), fixed
+  2-round (12 seconds) duration regardless of caster level; commanded targets cannot be
+  awakened by damage.
 - **Faerie Fire (`cbmagic_kept_faerie_fire`)**: new level-1 druid-only spell added via
   `ADD_SPELL` (`CLERIC_CBMAGIC_FAERIE_FIRE`), using ability location 2 and base-game
   Invisibility Purge icons (`SPPR309C` / `SPPR309B`). In a hostile 5-ft (radius 75)
@@ -716,10 +721,17 @@ Every decided SCS-style spell change is implemented in our own library (`cbmagic
   - **Protection From Cold** (`CLERIC_CBMAGIC_PROTECTION_FROM_COLD`, Priest level 3): built with the same duration scaling (`3 rounds + 1 round/level`, levels 1-20, 24-138 seconds), casting time (6), touch range (1), school (Abjuration), secondary type (`SpecificProtections`), self-refresh (`opcode 321`), spell state (`BUFF_PRO_EFFECTS` = 65), visuals (`ICrmpari` + RGB fade `61`), and expiry sound (`EFF_E04`) as Priest level 3 Protection From Fire (`SPPR306`), granting +100% normal cold resistance (`opcode 28`) and +80% magical cold resistance (`opcode 85`), with base-game cold icons (`SPWI320C` / `SPWI320B`), portrait icon `25` (`Protection From Cold`), and status string `7565`.
   - **Protection From Acid** (`CLERIC_CBMAGIC_PROTECTION_FROM_ACID`, Priest level 4): built with the same duration scaling (`5 rounds/level`, abilities at level 1 and levels 8-18, 210-540 seconds), casting time (7), touch range (1), school (Abjuration), secondary type (`SpecificProtections`), spell state (`BUFF_PRO_EFFECTS` = 65), visuals (`ICrmpari` + RGB fade `61`), and expiry sound (`EFF_E04`) as Priest level 4 Protection From Lightning (`SPPR407`), setting acid resistance to 100% (`opcode 27`, `parameter2 = 1`, which covers both normal and magical acid since the engine has no separate magical acid stat), with base-game acid icons (`SPWI517C` / `SPWI517B`) and portrait icon `24` (`Protection From Acid`).
 - **Dispelling Screen (`cbmagic_more_dispelling_screen`):**
-  - Replaces Spell Immunity (`SPWI510`) on Wizard level 5 (and its scroll `SCRL6S.ITM`, adding `2510 WIZARD_DISPELLING_SCREEN` to `SPELL.IDS` alongside `WIZARD_SPELL_IMMUNITY`) with Spell Revisions' Dispelling Screen: lasts 5 turns (300 seconds), affects the caster and allies in a 15-ft party-only area (`projectile = 158`, `INAREAPA`), and protects each recipient against one Dispel/Remove Magic (`opcode 101` against `opcode 58` plus string suppression for `14056`) or one Breach (`opcode 206` against `SPWI513B`).
-  - Breach (`SPWI513`, and Wish Breach `SPWISH26` / `SPWISH38` if present) is split into `SPWI513B.SPL` (original Breach payload) + `SPWI513C.SPL` (`opcode 221` removing secondary type `cbm_DispelScreen`), and non-self Dispel/Remove Magic abilities on spells and items receive a trailing `opcode 221` for `cbm_DispelScreen`, so one Breach or one Dispel Magic is absorbed and then strips the screen.
-  - Pierce Shield (`SPWI805`) and Spellstrike (`SPWI903`) strip `cbm_DispelScreen` via `opcode 221` without being absorbed, and their descriptions and scrolls (`SCRL9A`, `SCRL9M`) name Dispelling Screen instead of Spell Immunity.
+  - Replaces Spell Immunity (`SPWI510`) on Wizard level 5 (and its scroll `SCRL6S.ITM`, adding `2510 WIZARD_DISPELLING_SCREEN` to `SPELL.IDS` alongside `WIZARD_SPELL_IMMUNITY`) with Spell Revisions' Dispelling Screen: lasts 5 turns (300 seconds), affects the caster and allies in a 15-ft party-only area (`projectile = 158`, `INAREAPA`), and protects each recipient against Dispel/Remove Magic and Breach.
+  - When a Breach (`SPWI513`, `SPWISH26`, `SPWISH38`) or a Dispel/Remove Magic spell/item hits a creature carrying `CBM_DISPEL_SCREEN`, it triggers helper `CBHDSRM.SPL` which schedules `SPWI513C.SPL` (`opcode 221` removing `cbm_DispelScreen`) with a 2-second delay instead of stripping immediately, so multiple Breach/Dispel effects in the same instant (e.g. Sequencers) cannot strip both the screen and the buffs behind it. Refreshing Dispelling Screen cancels any pending `CBHDSRM` dissipation.
+  - Pierce Shield (`SPWI805`) and Spellstrike (`SPWI903`) still strip `cbm_DispelScreen` immediately (`0s`) via `opcode 221` without being absorbed, and their descriptions and scrolls (`SCRL9A`, `SCRL9M`) name Dispelling Screen instead of Spell Immunity.
   - Spell Immunity's school-selection menu (`opcode 214` / `SPWI510.2DA`) is removed, and its 8 hidden school subspells (`SPWI590`..`SPWI597`) are redirected to cast `SPWI510` (`opcode 146`), so any creature or AI script that memorised or casts `SPWI510` or `SPWI590`..`SPWI597` casts Dispelling Screen.
+- **Spell Shield & Breach separation (`cbmagic_spell_shield`, `lua/M_CBMSH.lua`):**
+  - Breach (`SPWI513`, `SPWISH26`, `SPWISH38`) uses secondary type `0` so it is absorbed only by Dispelling Screen and never by Spell Shield.
+  - Spell Shield (`SPWI519`) refreshes itself on recast, protects against one spell-protection attack (`Spell Thrust`, `Secret Word`, `Pierce Magic`, `Ruby Ray of Reversal`, `Khelben's Warding Whip`, `Pierce Shield`, `Spellstrike`, and Beholder anti-magic rays), and explicitly documents that it does not block Breach or Lower Resistance. Spell-protection breakers (`SPWI321`, `SPWI419`, `SPWI608`, `SPWI704`, `SPWI705`, `SPWI805`, `SPWI903`, `SPIN550`, `SPIN992`) are written cleanly with secondary type 4.
+  - With EEex, `M_CBMSH.lua` stamps each decoded projectile cast with a unique token and handles `opcode 226` decrement/expiration synchronously in `CGameEffect::CheckAdd`, so a Sequencer or Trigger firing multiple spell-protection attacks in the same tick consumes Spell Shield on the first spell and lets the second land immediately.
+- **Cone AoE templates and projectiles (`cbmagic_cone_aoe`, `lua/M_CBMCON.lua`):**
+  - Aligns cone projectile sizes (`CSPRAY.PRO` explosion size `426 -> 250` matching 15-ft. range; `CONECOLD.PRO` trap size `250 -> 300`).
+  - With EEex (`cone_aoe_templates = 1`), `M_CBMCON.lua` fixes `CInfinity::RenderAOE` and `CVidMode::DrawEllipseArc` so cone targeting overlays aim continuously toward the cursor (no 16-direction snapping), keep the true 3:4 isometric vertical radius ratio, project screen ray boundaries onto ellipse parameters, and draw smooth 2-degree arc segments.
 - **Nahal's Reckless Dweomer (`cbmagic_more_nahals_reckless_dweomer`):**
   - Stays a very strong spell as in the base game, except it loses Aura Cleansing: ability target is changed from `7` (caster-instant, bypassing `CGameSprite::Spell`'s round aura check) to `5` (caster, normal spell action) across all abilities so casting Nahal's Reckless Dweomer obeys the normal 1-spell-per-round aura timer, and any explicit `opcode 188` (Cleanse Aura) effect is removed while preserving all other effects and ability breakpoints.
 - **Improved Haste (`cbmagic_more_improved_haste`) and Haste / Slow mutual cancellation (`cbmagic_more_haste_cancels_slow`):**

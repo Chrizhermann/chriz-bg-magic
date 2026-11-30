@@ -21,7 +21,7 @@
   "ground_icon": "",
   "weight": 0,
   "description": {
-   "text": "Finger of Death\n(Necromancy)\n\nLevel: 7\nSphere: War\nRange: Visual range of the caster\nDuration: Permanent\nCasting Time: 5\nArea of Effect: 1 creature\nSaving Throw: Neg.\n\nThe Finger of Death spell snuffs out the victim's life force. The caster points <PRO_HISHER> finger at the victim after the incantation is complete and, unless the victim saves vs. Death, he dies. A creature successfully making the Saving Throw still receives 2d8 points of damage + 1 per level of the caster.",
+   "text": "Finger of Death\n(Necromancy)\n\nLevel: 7\nSphere: War\nRange: Visual range of the caster\nDuration: Permanent\nCasting Time: 5\nArea of Effect: 1 creature\nSaving Throw: Neg.\n\nThe Finger of Death spell snuffs out the victim's life force. The caster points <PRO_HISHER> finger at the victim after the incantation is complete and, unless the victim saves vs. Death at -2, <PRO_HESHE> dies. A creature successfully making the Saving Throw still receives 2d8 points of damage + 1 per level of the caster.",
    "old": 10897
   },
   "description_identified": 9999999,
@@ -80,7 +80,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -98,7 +98,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -116,7 +116,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -134,7 +134,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -207,7 +207,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -225,7 +225,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -243,7 +243,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -261,7 +261,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -334,7 +334,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -352,7 +352,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -370,7 +370,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -388,7 +388,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -461,7 +461,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -479,7 +479,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -497,7 +497,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -515,7 +515,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -588,7 +588,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -606,7 +606,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -624,7 +624,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -642,7 +642,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -715,7 +715,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -733,7 +733,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -751,7 +751,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -769,7 +769,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -842,7 +842,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -860,7 +860,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -878,7 +878,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {
@@ -896,7 +896,7 @@
      "dice": 0,
      "sides": 0,
      "save": 4,
-     "bonus": 0,
+     "bonus": -2,
      "special": 0
     },
     {

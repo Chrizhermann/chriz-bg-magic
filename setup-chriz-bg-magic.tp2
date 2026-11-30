@@ -10,6 +10,8 @@ ALWAYS
   INCLUDE ~chriz-bg-magic/lib/cbmagic_healing.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_fixes.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_bonus.tpa~
+  INCLUDE ~chriz-bg-magic/lib/cbmagic_cone.tpa~
+  INCLUDE ~chriz-bg-magic/lib/cbmagic_spell_shield.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_iwd.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_live.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_player1.tpa~
@@ -56,5 +58,9 @@ END
 ACTION_IF (cbm_ini_live_record_icons != 0) BEGIN
   LAF cbmagic_record_live END
 END
+ACTION_IF (cbm_ini_cone_aoe_templates != 0) BEGIN
+  LAF cbmagic_cone_aoe END
+END
+LAF cbmagic_spell_shield END
 LAF cbmagic_bonus END
 LAF cbmagic_apply_ini_tuning END

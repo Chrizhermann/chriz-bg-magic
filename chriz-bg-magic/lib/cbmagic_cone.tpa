@@ -1,0 +1,13 @@
+// Cone AoE template engine fix (lua/M_CBMCON.lua, eeex/CBMCON.db). Needs EEex; without it,
+// cone projectile definitions (cspray.pro, conecold.pro) still apply normally.
+DEFINE_ACTION_FUNCTION cbmagic_cone_aoe
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
+    COPY ~chriz-bg-magic/lua/M_CBMCON.lua~ ~override/M_CBMCON.lua~
+    ACTION_IF DIRECTORY_EXISTS ~EEex_scripts/extra_pattern_dbs~ BEGIN
+      COPY ~chriz-bg-magic/eeex/CBMCON.db~ ~EEex_scripts/extra_pattern_dbs/CBMCON.db~
+    END
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: without EEex the cone template alignment stays as in the base game.~
+  END
+END

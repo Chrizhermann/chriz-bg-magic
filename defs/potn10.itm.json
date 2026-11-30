@@ -1,0 +1,116 @@
+{
+ "format": "itm",
+ "header": {
+  "signature": "ITM V1  ",
+  "name": 6976,
+  "name_identified": 6993,
+  "raw_10": "000000a08c4000056c000000090000000000202000000000000000000000000200000000fa000000180049504f544e313000000047504f544e30310001000000",
+  "description": 16264,
+  "description_identified": {
+   "text": "This potion confers invisibility similar to the 2nd-level wizard spell of the same name. Entering combat terminates invisibility. Barring that, the effects will last for 1 turn.\n\nSTATISTICS:\n\nSpecial: Invisibility\nDuration: 1 turn\n\nWeight: 1",
+   "old": 17852
+  },
+  "raw_58": "43504f544e34310000000000"
+ },
+ "casting": [],
+ "abilities": [
+  {
+   "raw_00": "0300030049504f544e313000050001000000000000000605000300000100",
+   "raw_22": "0100010000000000",
+   "projectile": 1,
+   "raw_2c": "220021002100000000000000",
+   "effects": [
+    {
+     "opcode": 20,
+     "target": 1,
+     "power": 4,
+     "p1": 0,
+     "p2": 0,
+     "timing": 0,
+     "dispel": 1,
+     "duration": 60,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 139,
+     "target": 1,
+     "power": 0,
+     "p1": 16233,
+     "p2": 0,
+     "timing": 1,
+     "dispel": 0,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 141,
+     "target": 1,
+     "power": 4,
+     "p1": 0,
+     "p2": 16,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 61,
+     "target": 1,
+     "power": 4,
+     "p1": 1511938560,
+     "p2": 1638400,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 174,
+     "target": 1,
+     "power": 4,
+     "p1": 0,
+     "p2": 0,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CAS_M01",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    }
+   ]
+  }
+ ]
+}

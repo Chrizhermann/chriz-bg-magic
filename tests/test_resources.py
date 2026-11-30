@@ -266,7 +266,7 @@ def decided_phase_one_spell_definitions(work, weidu):
               f"Command level {ability['min_level']}: delivery")
         payload = [(e["opcode"], e["target"], e["p1"], e["p2"], e["timing"], e["duration"],
                     e["save"], e["bonus"], e["resource"]) for e in ability["effects"]]
-        check(payload == [(39, 2, 0, 0, 0, 6, 1, penalty, ""),
+        check(payload == [(39, 2, 0, 1, 0, 6, 1, penalty, ""),
                           (174, 2, 0, 0, 4, 6, 1, penalty, "EFF_E05"),
                           (215, 1, 0, 0, 1, 0, 0, 0, "SPCOMSTT"),
                           (215, 2, 0, 0, 1, 0, 1, penalty, "SPCOMEND")],

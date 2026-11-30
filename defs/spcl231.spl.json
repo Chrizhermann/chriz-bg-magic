@@ -187,19 +187,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -368,19 +368,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -549,19 +549,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -730,19 +730,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -911,19 +911,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -1092,19 +1092,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -1273,19 +1273,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -1454,19 +1454,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -1635,19 +1635,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -1816,19 +1816,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -1997,19 +1997,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -2178,19 +2178,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -2359,19 +2359,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -2540,19 +2540,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -2721,19 +2721,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -2902,19 +2902,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -3083,19 +3083,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -3264,19 +3264,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -3445,19 +3445,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
@@ -3626,19 +3626,19 @@
      "special": 0
     },
     {
-     "opcode": 221,
+     "opcode": 326,
      "target": 2,
      "power": 0,
-     "p1": 9,
-     "p2": {
-      "sectype": "cbm_DispelScreen"
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
      },
+     "p2": 110,
      "timing": 1,
      "dispel": 0,
      "duration": 0,
      "prob1": 100,
      "prob2": 0,
-     "resource": "",
+     "resource": "CBHDSRM",
      "dice": 0,
      "sides": 0,
      "save": 0,
