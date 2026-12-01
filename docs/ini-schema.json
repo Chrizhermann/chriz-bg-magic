@@ -145,16 +145,36 @@
         },
         {
           "key": "cone_aoe_templates",
-          "label": "Accurate Cone Targeting Templates",
+          "label": "Accurate Isometric Cone Targeting & Hit Geometry",
           "type": "bool",
           "default": 1,
           "requiresEeex": true,
-          "summary": "Align cone area-of-effect targeting templates continuously with the spell cursor and actual isometric hit geometry.",
+          "summary": "Align cone area-of-effect hit detection and targeting templates to true 4:3 isometric ground angles centered on the caster with close-range forward grace.",
           "ownedFiles": [],
           "spellSlugs": [
             "wizard-color-spray",
             "wizard-cone-of-cold"
           ]
+        },
+        {
+          "key": "ranged_weapon_safety",
+          "label": "Ranged & Summoned Weapon Depletion Safety",
+          "type": "bool",
+          "default": 1,
+          "requiresEeex": true,
+          "summary": "Stop ranged party members from charging into melee when magical weapons or quiver stacks run out, auto-switch to another usable ranged weapon or quiver when available, and keep attack targets across manual quick-weapon switches.",
+          "ownedFiles": [],
+          "spellSlugs": []
+        },
+        {
+          "key": "item_round_cancel_refund",
+          "label": "Interrupted Item Windup Round Refund",
+          "type": "bool",
+          "default": 1,
+          "requiresEeex": true,
+          "summary": "Refund the 6-second personal action round when a wand, scroll, or item windup is cancelled or interrupted before firing.",
+          "ownedFiles": [],
+          "spellSlugs": []
         }
       ]
     },

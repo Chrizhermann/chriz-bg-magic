@@ -207,6 +207,20 @@ function CBMSH_CheckSecType(list, secType, effect, sprite)
     return -1
 end
 
+local function with_jit_headroom(minBytes, fn)
+    local skipped = {}
+    if EEex_Assembly_Private_AllocNearItr then
+        for _, _, entry in EEex_Assembly_Private_AllocNearItr() do
+            if entry.size >= minBytes then break end
+            entry.reserved = true
+            skipped[#skipped + 1] = entry
+        end
+    end
+    local ok, err = pcall(fn)
+    for _, entry in ipairs(skipped) do entry.reserved = false end
+    if not ok then error(err, 0) end
+end
+
 (function()
     if S.hook.done then return end
     S.hook.done = true
@@ -226,7 +240,8 @@ end
 
     EEex_DisableCodeProtection()
     local ok, err = pcall(function()
-        EEex_HookBeforeCallWithLabels(callAddr, {},
+        with_jit_headroom(2400, function()
+            EEex_HookBeforeCallWithLabels(callAddr, {},
             EEex_FlattenTable({
                 {[[
                     ; Fast-path: no secondary type or empty protection list.
@@ -305,6 +320,7 @@ end
                 EEex_HookIntegrityWatchdogRegister.R11,
             })
         end
+        end)
     end)
     EEex_EnableCodeProtection()
 

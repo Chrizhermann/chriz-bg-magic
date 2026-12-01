@@ -11,6 +11,8 @@ ALWAYS
   INCLUDE ~chriz-bg-magic/lib/cbmagic_fixes.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_bonus.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_cone.tpa~
+  INCLUDE ~chriz-bg-magic/lib/cbmagic_ranged.tpa~
+  INCLUDE ~chriz-bg-magic/lib/cbmagic_useitem.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_spell_shield.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_iwd.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_live.tpa~
@@ -60,6 +62,12 @@ ACTION_IF (cbm_ini_live_record_icons != 0) BEGIN
 END
 ACTION_IF (cbm_ini_cone_aoe_templates != 0) BEGIN
   LAF cbmagic_cone_aoe END
+END
+ACTION_IF (cbm_ini_ranged_weapon_safety != 0) BEGIN
+  LAF cbmagic_ranged_safety END
+END
+ACTION_IF (cbm_ini_item_round_cancel_refund != 0) BEGIN
+  LAF cbmagic_item_aura_refund END
 END
 LAF cbmagic_spell_shield END
 LAF cbmagic_bonus END

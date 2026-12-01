@@ -51,6 +51,16 @@ BEGIN
   OUTER_SET $cbm_ini_min(~cone_aoe_templates~) = 0
   OUTER_SET $cbm_ini_max(~cone_aoe_templates~) = 1
   OUTER_SET $cbm_ini_default(~cone_aoe_templates~) = 1
+  OUTER_SET cbm_ini_ranged_weapon_safety = 1
+  OUTER_SPRINT $cbm_ini_type(~ranged_weapon_safety~) ~bool~
+  OUTER_SET $cbm_ini_min(~ranged_weapon_safety~) = 0
+  OUTER_SET $cbm_ini_max(~ranged_weapon_safety~) = 1
+  OUTER_SET $cbm_ini_default(~ranged_weapon_safety~) = 1
+  OUTER_SET cbm_ini_item_round_cancel_refund = 1
+  OUTER_SPRINT $cbm_ini_type(~item_round_cancel_refund~) ~bool~
+  OUTER_SET $cbm_ini_min(~item_round_cancel_refund~) = 0
+  OUTER_SET $cbm_ini_max(~item_round_cancel_refund~) = 1
+  OUTER_SET $cbm_ini_default(~item_round_cancel_refund~) = 1
   OUTER_SET cbm_ini_new_faerie_fire = 1
   OUTER_SPRINT $cbm_ini_type(~new_faerie_fire~) ~bool~
   OUTER_SET $cbm_ini_min(~new_faerie_fire~) = 0

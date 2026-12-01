@@ -23,6 +23,7 @@ import test_player1  # noqa: E402,F401
 import test_site_catalog  # noqa: E402,F401
 import test_ini  # noqa: E402,F401
 import test_block_a  # noqa: E402,F401
+import test_engine_qol  # noqa: E402,F401
 from harness import TESTS  # noqa: E402
 
 

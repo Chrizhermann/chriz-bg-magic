@@ -9,12 +9,13 @@ return function(cone_src, shield_src)
     assert(loadstring or load)(cone_src, "M_CBMCON.lua")()
     assert(loadstring or load)(shield_src, "M_CBMSH.lua")()
 
-    -- A1: CBMCON.compute_arc continuous aiming, 3:4 ellipse ratio, and ray boundary projection
+    -- A1: CBMCON.compute_arc continuous aiming, 4:3 isometric ground-space symmetry & CBMCON.point_in_cone
     local atan2 = math.atan2 or math.atan
     local PI = math.pi
-    local function screen_angle(rx, ry, theta_deg)
+    local ISO_Y = 4 / 3
+    local function ground_angle(rx, ry, theta_deg)
         local rad = theta_deg * PI / 180
-        return atan2(ry * math.sin(rad), rx * math.cos(rad)) * 180 / PI
+        return atan2((ry * math.sin(rad)) * ISO_Y, rx * math.cos(rad)) * 180 / PI
     end
     local function norm180(d)
         while d > 180 do d = d - 360 end
@@ -27,8 +28,10 @@ return function(cone_src, shield_src)
         { 0, 0, 100,    0, 192, 0,  90 }, -- East
         { 0, 0,   0, -100, 192, 0,  90 }, -- North
         { 0, 0, -100,   0, 192, 0,  90 }, -- West
-        { 100, 200, 100 + 89, 200 + 46, 225, 2, 90 },   -- arbitrary ~27.3 deg diagonal
-        { 100, 200, 100 - 73, 200 - 68, 96, -1, 120 },  -- arbitrary -137 deg, Burning Hands width
+        { 100, 200, 100 + 89, 200 + 46, 225, 2, 90 },   -- NE diagonal
+        { 100, 200, 100 - 89, 200 + 46, 225, 0, 90 },   -- NW diagonal
+        { 100, 200, 100 + 89, 200 - 46, 225, 0, 90 },   -- SE diagonal
+        { 100, 200, 100 - 73, 200 - 68, 96, -1, 120 },  -- SW diagonal, Burning Hands width
     }
     for i, c in ipairs(cases) do
         local ox, oy, ax, ay, baseR, pulse, cw = c[1], c[2], c[3], c[4], c[5], c[6], c[7]
@@ -36,15 +39,32 @@ return function(cone_src, shield_src)
         check(rx == baseR + pulse, "rx mismatch on case " .. i)
         check(math.abs(ry - rx * 0.75) < 1e-6, "ry not 3/4 of rx on case " .. i)
         check(sweep % 2 == 0 and sweep >= 2 and sweep <= 358, "sweep step mismatch on case " .. i)
-        local aimDeg = atan2(ay - oy, ax - ox) * 180 / PI
+        local aimDeg = atan2((ay - oy) * ISO_Y, ax - ox) * 180 / PI
         local half = math.floor(cw / 2)
-        local s1 = screen_angle(rx, ry, rot)
-        local s2 = screen_angle(rx, ry, rot + sweep)
-        local err1 = math.abs(norm180(s1 - (aimDeg - half)))
-        local err2 = math.abs(norm180(s2 - (aimDeg + half)))
-        check(err1 <= 1.5, string.format("case %d start ray error %.3f", i, err1))
-        check(err2 <= 1.5, string.format("case %d end ray error %.3f", i, err2))
+        local g1 = ground_angle(rx, ry, rot)
+        local g2 = ground_angle(rx, ry, rot + sweep)
+        local err1 = math.abs(norm180(g1 - (aimDeg - half)))
+        local err2 = math.abs(norm180(g2 - (aimDeg + half)))
+        check(err1 <= 2.0, string.format("case %d ground start ray error %.3f", i, err1))
+        check(err2 <= 2.0, string.format("case %d ground end ray error %.3f", i, err2))
+        local mid = ground_angle(rx, ry, rot + sweep * 0.5)
+        local errMid = math.abs(norm180(mid - aimDeg))
+        check(errMid <= 1.5, string.format("case %d ground midpoint error %.3f", i, errMid))
     end
+
+    -- Verify C.point_in_cone 4:3 ground symmetry, point-blank forward grace, and behind-caster exclusion
+    check(CBMCON.point_in_cone(1470, 456, 1470, 580, 1556, 531, 90, 24) == true,
+        "Due South cone must hit ~40.7 deg ground target (previously missed in raw screen space)")
+    check(CBMCON.point_in_cone(1470, 456, 1470, 580, 1600, 506, 90, 24) == false,
+        "Due South cone must miss ~62.8 deg ground target")
+    check(CBMCON.point_in_cone(1470, 456, 1650, 456, 1492, 466, 90, 24) == true,
+        "Point-blank melee target inside 24 px forward grace must hit")
+    check(CBMCON.point_in_cone(1470, 456, 1650, 456, 1435, 456, 90, 24) == false,
+        "Behind-caster target must miss")
+    check(CBMCON.point_in_cone(1470, 456, 1650, 456, 1470, 560, 220, 24) == true,
+        "Reflex >180 deg cone must hit wide side target")
+    check(CBMCON.point_in_cone(1470, 456, 1650, 456, 1410, 456, 220, 24) == false,
+        "Reflex >180 deg cone must miss rear exclusion wedge")
 
     -- Verify float32 packing for exact binary values
     check(CBMCON.float32_bits(1.0) == 0x3F800000, "float32(1.0)")
