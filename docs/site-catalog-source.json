@@ -644,20 +644,6 @@
       "changeType": "nerf"
     },
     {
-      "slug": "wizard-clairvoyance",
-      "resref": "SPWI301",
-      "tradition": "wizard",
-      "level": 3,
-      "levelLabel": "Level 3",
-      "source": "defs:spwi301",
-      "origin": "modified",
-      "tags": [
-        "dispel-protection"
-      ],
-      "summary": "Now works indoors as well as outdoors, and grants dispellable immunity to backstabs for 3 rounds + 1 round per 2 caster levels (up to 10 rounds at level 19).",
-      "changeType": "rework"
-    },
-    {
       "slug": "wizard-remove-magic",
       "resref": "SPWI302",
       "tradition": "wizard",

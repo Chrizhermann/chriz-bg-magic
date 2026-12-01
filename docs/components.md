@@ -588,9 +588,6 @@ abilities from other mods are preserved) and descriptions are updated:
 - **Luck (`cbmagic_kept_luck`)**: keeps the base game's +1 bonus to luck and skill checks,
   lasts 15 rounds (90 seconds) instead of 3 rounds, and replaces an earlier casting on the
   same target.
-- **Clairvoyance (`cbmagic_kept_clairvoyance`)**: works indoors as well as outdoors and
-  grants the caster dispellable immunity to backstab for 3 rounds at level 5 plus 1 round
-  per 2 caster levels (up to 10 rounds at level 19) instead of revealing the outdoor map.
 - **Invisibility Sphere (`cbmagic_kept_invisibility_sphere`)**: renames Invisibility, 10'
   Radius to Invisibility Sphere in spell and scroll names and descriptions, sets casting
   time to 2 (from 9), duration to 3 rounds (18 seconds, from 24 hours), and uses an
