@@ -77,7 +77,7 @@ BEGIN
   LAF cbmagic_state_value STR_VAR symbol = ~STUN_IMMUNITY~ RET cbm_state_STUN_IMMUNITY = state END
   LAF cbmagic_state_value STR_VAR symbol = ~TENSERS_TRANSFORMATION~ RET cbm_state_TENSERS_TRANSFORMATION = state END
   LAF cbmagic_state_value STR_VAR symbol = ~WEB_IMMUNITY~ RET cbm_state_WEB_IMMUNITY = state END
-  ADD_SECTYPE ~cbm_DispelScreen~ @70224
+  ADD_SECTYPE ~cbm_DispelScreen~ @70230
   ADD_SECTYPE ~cbm_Haste~ ~~
   ADD_SECTYPE ~cbm_Slow~ ~~
   ADD_PROJECTILE ~chriz-bg-magic/pro/cbmffir.pro~
@@ -128,61 +128,61 @@ BEGIN
   OUTER_SET cbm_proj_cbmgr19 = cbmgr19
   ADD_PROJECTILE ~chriz-bg-magic/pro/cbmgr20.pro~
   OUTER_SET cbm_proj_cbmgr20 = cbmgr20
-  OUTER_SET ref = RESOLVE_STR_REF (@70118)
+  OUTER_SET ref = RESOLVE_STR_REF (@70121)
   LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIFAF~ RET cbm_stat_209 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70225)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~SPPR150D~ RET cbm_stat_210 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70136)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDVP~ RET cbm_stat_211 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70226)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIPAN~ RET cbm_stat_212 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70227)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIINS~ RET cbm_stat_213 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70059)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~SPWI510D~ RET cbm_stat_214 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70228)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIINV~ RET cbm_stat_215 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70229)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIIMP~ RET cbm_stat_216 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70230)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISAN~ RET cbm_stat_217 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70231)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMIR~ RET cbm_stat_218 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~SPPR150D~ RET cbm_stat_210 = icon_row END
+  OUTER_SET ref = RESOLVE_STR_REF (@70139)
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDVP~ RET cbm_stat_211 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70232)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMIR~ RET cbm_stat_219 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIPAN~ RET cbm_stat_212 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70233)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISOA~ RET cbm_stat_220 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIINS~ RET cbm_stat_213 = icon_row END
+  OUTER_SET ref = RESOLVE_STR_REF (@70061)
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~SPWI510D~ RET cbm_stat_214 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70234)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMSD~ RET cbm_stat_221 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIINV~ RET cbm_stat_215 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70235)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMST~ RET cbm_stat_222 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIIMP~ RET cbm_stat_216 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70236)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIWRF~ RET cbm_stat_223 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISAN~ RET cbm_stat_217 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70237)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIPFG~ RET cbm_stat_224 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMIR~ RET cbm_stat_218 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70238)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISHF~ RET cbm_stat_225 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMIR~ RET cbm_stat_219 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70239)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDFS~ RET cbm_stat_226 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISOA~ RET cbm_stat_220 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70240)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIBLR~ RET cbm_stat_227 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMSD~ RET cbm_stat_221 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70241)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDVF~ RET cbm_stat_228 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMST~ RET cbm_stat_222 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70242)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMILFR~ RET cbm_stat_229 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIWRF~ RET cbm_stat_223 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70243)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMILER~ RET cbm_stat_230 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIPFG~ RET cbm_stat_224 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70244)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISEL~ RET cbm_stat_231 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISHF~ RET cbm_stat_225 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70245)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIWAT~ RET cbm_stat_232 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDFS~ RET cbm_stat_226 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70246)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIHPL~ RET cbm_stat_233 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIBLR~ RET cbm_stat_227 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70247)
-  LAF cbmagic_statdesc_text INT_VAR row = 8 text = ref END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDVF~ RET cbm_stat_228 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70248)
-  LAF cbmagic_statdesc_text INT_VAR row = 55 text = ref END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMILFR~ RET cbm_stat_229 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70249)
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMILER~ RET cbm_stat_230 = icon_row END
+  OUTER_SET ref = RESOLVE_STR_REF (@70250)
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISEL~ RET cbm_stat_231 = icon_row END
+  OUTER_SET ref = RESOLVE_STR_REF (@70251)
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIWAT~ RET cbm_stat_232 = icon_row END
+  OUTER_SET ref = RESOLVE_STR_REF (@70252)
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIHPL~ RET cbm_stat_233 = icon_row END
+  OUTER_SET ref = RESOLVE_STR_REF (@70253)
+  LAF cbmagic_statdesc_text INT_VAR row = 8 text = ref END
+  OUTER_SET ref = RESOLVE_STR_REF (@70254)
+  LAF cbmagic_statdesc_text INT_VAR row = 55 text = ref END
+  OUTER_SET ref = RESOLVE_STR_REF (@70255)
   LAF cbmagic_statdesc_text INT_VAR row = 112 text = ref END
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     APPEND ~spell.ids~ ~2510 WIZARD_DISPELLING_SCREEN~ UNLESS ~WIZARD_DISPELLING_SCREEN~
@@ -224,6 +224,12 @@ BEGIN
   END ELSE BEGIN
     OUTER_SPRINT cbm_res_CLERIC_CBMAGIC_PROTECTION_FROM_COLD ~CBMNONE~
   END
+  ACTION_IF (cbm_ini_new_lesser_breach != 0) BEGIN
+    ADD_SPELL ~chriz-bg-magic/res/cbmlbrch.spl~ 2 3 ~WIZARD_CBMAGIC_LESSER_BREACH~
+    LAF cbmagic_spell_resref STR_VAR symbol = ~WIZARD_CBMAGIC_LESSER_BREACH~ RET cbm_res_WIZARD_CBMAGIC_LESSER_BREACH = resref END
+  END ELSE BEGIN
+    OUTER_SPRINT cbm_res_WIZARD_CBMAGIC_LESSER_BREACH ~CBMNONE~
+  END
   ACTION_IF (cbm_ini_new_conjure_air_elemental != 0) BEGIN
     COPY_EXISTING ~%cbm_res_CLERIC_CBMAGIC_CONJURE_AIR_ELEMENTAL%.spl~ ~override~
       SAY 0x8 @70002
@@ -234,18 +240,24 @@ BEGIN
       SAY 0x8 @70005
       SAY 0x50 @70006
   END
+  ACTION_IF (cbm_ini_new_lesser_breach != 0) BEGIN
+    COPY_EXISTING ~%cbm_res_WIZARD_CBMAGIC_LESSER_BREACH%.spl~ ~override~
+      SAY 0x8 @70007
+      SAY 0x50 @70008
+      WRITE_LONG 0xce cbm_state_CBM_DISPEL_SCREEN
+  END
   ACTION_IF (cbm_ini_new_faerie_fire != 0) BEGIN
     COPY_EXISTING ~%cbm_res_CLERIC_CBMAGIC_FAERIE_FIRE%.spl~ ~override~
-      SAY 0x8 @70118
-      SAY 0x50 @70119
+      SAY 0x8 @70121
+      SAY 0x50 @70122
       WRITE_SHORT 0x98 cbm_proj_cbmffir
       WRITE_ASCIIE 0xde ~%cbm_res_CLERIC_CBMAGIC_FAERIE_FIRE%~ #8
       WRITE_LONG 0x312 cbm_stat_209
   END
   ACTION_IF (cbm_ini_new_protection_from_cold != 0) BEGIN
     COPY_EXISTING ~%cbm_res_CLERIC_CBMAGIC_PROTECTION_FROM_COLD%.spl~ ~override~
-      SAY 0x8 @70132
-      SAY 0x50 @70133
+      SAY 0x8 @70135
+      SAY 0x50 @70136
       WRITE_ASCIIE 0x3a6 ~%cbm_res_CLERIC_CBMAGIC_PROTECTION_FROM_COLD%~ #8
       WRITE_LONG 0x45a cbm_state_BUFF_PRO_DAMAGE
       WRITE_ASCIIE 0x556 ~%cbm_res_CLERIC_CBMAGIC_PROTECTION_FROM_COLD%~ #8
@@ -289,8 +301,8 @@ BEGIN
   END
   ACTION_IF (cbm_ini_new_protection_from_acid != 0) BEGIN
     COPY_EXISTING ~%cbm_res_CLERIC_CBMAGIC_PROTECTION_FROM_ACID%.spl~ ~override~
-      SAY 0x8 @70141
-      SAY 0x50 @70142
+      SAY 0x8 @70144
+      SAY 0x50 @70145
       WRITE_ASCIIE 0x266 ~%cbm_res_CLERIC_CBMAGIC_PROTECTION_FROM_ACID%~ #8
       WRITE_LONG 0x2ea cbm_state_BUFF_PRO_DAMAGE
       WRITE_ASCIIE 0x3b6 ~%cbm_res_CLERIC_CBMAGIC_PROTECTION_FROM_ACID%~ #8
@@ -318,8 +330,8 @@ BEGIN
   END
   ACTION_IF (cbm_ini_new_mass_regenerate != 0) BEGIN
     COPY_EXISTING ~%cbm_res_CLERIC_CBMAGIC_MASS_REGENERATE%.spl~ ~override~
-      SAY 0x8 @70154
-      SAY 0x50 @70155
+      SAY 0x8 @70157
+      SAY 0x50 @70158
       WRITE_SHORT 0x98 cbm_proj_cbmmreg
       WRITE_ASCIIE 0x216 ~%cbm_res_CLERIC_CBMAGIC_MASS_REGENERATE%~ #8
       WRITE_SHORT 0xc0 cbm_proj_cbmmreg
@@ -348,10 +360,18 @@ BEGIN
     WRITE_BYTE 0x27 cbm_Slow
     WRITE_LONG 0xa2 cbm_Slow
     WRITE_LONG 0x12e cbm_state_HASTE_IMMUNITY
+  ACTION_IF (FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND cbm_ini_group_dispel_system != 0) BEGIN
   COPY ~chriz-bg-magic/res/arow07.itm~ ~override/arow07.itm~
     SAY 0xc @70000
     SAY 0x54 @70001
-    WRITE_LONG 0x28e cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1fe cbm_state_CBM_DISPEL_SCREEN
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: arow07.itm is written without its new rule (without EEex or with group_dispel_system = 0).~
+  COPY ~chriz-bg-magic/res/without-eeex/arow07.itm~ ~override/arow07.itm~
+    SAY 0xc @70000
+    SAY 0x54 @70001
+    WRITE_LONG 0x2be cbm_state_CBM_DISPEL_SCREEN
+  END
   COPY ~chriz-bg-magic/res/aurstaf.itm~ ~override/aurstaf.itm~
     WRITE_LONG 0x5ee cbm_state_SLOW_IMMUNITY
     WRITE_LONG 0x6e2 cbm_Haste
@@ -674,12 +694,20 @@ BEGIN
   COPY ~chriz-bg-magic/res/cbmgnb1.spl~ ~override/cbmgnb1.spl~
   COPY ~chriz-bg-magic/res/cbmiwhe.spl~ ~override/cbmiwhe.spl~
   COPY ~chriz-bg-magic/res/cbmiwhs.spl~ ~override/cbmiwhs.spl~
+  ACTION_IF (cbm_ini_new_lesser_breach != 0) BEGIN
+    ACTION_IF (FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND cbm_ini_group_dispel_system != 0) BEGIN
+    COPY ~chriz-bg-magic/res/cbmlbrb.spl~ ~override/cbmlbrb.spl~
+    END ELSE BEGIN
+      PRINT ~chriz-bg-magic: cbmlbrb.spl is written without its new rule (without EEex or with group_dispel_system = 0).~
+    COPY ~chriz-bg-magic/res/without-eeex/cbmlbrb.spl~ ~override/cbmlbrb.spl~
+    END
+  END
   COPY ~chriz-bg-magic/res/cbmlwat.spl~ ~override/cbmlwat.spl~
-    SAY 0x50 @70007
+    SAY 0x50 @70009
   COPY ~chriz-bg-magic/res/cbmneg16.spl~ ~override/cbmneg16.spl~
-    SAY 0x9e @70008
+    SAY 0x9e @70010
   COPY ~chriz-bg-magic/res/cbmneg40.spl~ ~override/cbmneg40.spl~
-    SAY 0x9e @70009
+    SAY 0x9e @70011
   COPY ~chriz-bg-magic/res/cbmp1cu.spl~ ~override/cbmp1cu.spl~
   COPY ~chriz-bg-magic/res/cbmp1fr.spl~ ~override/cbmp1fr.spl~
   COPY ~chriz-bg-magic/res/cbmp1im.spl~ ~override/cbmp1im.spl~
@@ -692,18 +720,18 @@ BEGIN
     WRITE_LONG 0x2b2 cbm_state_CBM_P1_STATUE
   COPY ~chriz-bg-magic/res/cbmpend.spl~ ~override/cbmpend.spl~
   COPY ~chriz-bg-magic/res/cbmphg.spl~ ~override/cbmphg.spl~
-    SAY 0x8 @70010
-    SAY 0x50 @70011
+    SAY 0x8 @70012
+    SAY 0x50 @70013
   COPY ~chriz-bg-magic/res/cbmphgc.cre~ ~override/cbmphgc.cre~
   COPY ~chriz-bg-magic/res/cbmphgg.spl~ ~override/cbmphgg.spl~
   COPY ~chriz-bg-magic/res/cbmphgr.spl~ ~override/cbmphgr.spl~
   COPY ~chriz-bg-magic/res/cbmphgw.itm~ ~override/cbmphgw.itm~
   COPY ~chriz-bg-magic/res/cbmphh.spl~ ~override/cbmphh.spl~
-    SAY 0x8 @70012
-    SAY 0x50 @70013
-  COPY ~chriz-bg-magic/res/cbmphhb.spl~ ~override/cbmphhb.spl~
     SAY 0x8 @70014
     SAY 0x50 @70015
+  COPY ~chriz-bg-magic/res/cbmphhb.spl~ ~override/cbmphhb.spl~
+    SAY 0x8 @70016
+    SAY 0x50 @70017
   COPY ~chriz-bg-magic/res/cbmphhc.cre~ ~override/cbmphhc.cre~
   COPY ~chriz-bg-magic/res/cbmphhg.spl~ ~override/cbmphhg.spl~
   COPY ~chriz-bg-magic/res/cbmphhw.itm~ ~override/cbmphhw.itm~
@@ -721,53 +749,60 @@ BEGIN
   COPY ~chriz-bg-magic/res/cbmplngw.itm~ ~override/cbmplngw.itm~
   COPY ~chriz-bg-magic/res/cbmpnat.spl~ ~override/cbmpnat.spl~
   COPY ~chriz-bg-magic/res/cbmpom.spl~ ~override/cbmpom.spl~
-    SAY 0x8 @70016
-    SAY 0x50 @70017
+    SAY 0x8 @70018
+    SAY 0x50 @70019
   COPY ~chriz-bg-magic/res/cbmpomc.cre~ ~override/cbmpomc.cre~
   COPY ~chriz-bg-magic/res/cbmpomw.itm~ ~override/cbmpomw.itm~
   COPY ~chriz-bg-magic/res/cbmprt.spl~ ~override/cbmprt.spl~
-    SAY 0x8 @70018
-    SAY 0x50 @70019
+    SAY 0x8 @70020
+    SAY 0x50 @70021
   COPY ~chriz-bg-magic/res/cbmprtc.cre~ ~override/cbmprtc.cre~
   COPY ~chriz-bg-magic/res/cbmprtg.spl~ ~override/cbmprtg.spl~
   COPY ~chriz-bg-magic/res/cbmprth.spl~ ~override/cbmprth.spl~
-    SAY 0x8 @70020
-    SAY 0x50 @70021
+    SAY 0x8 @70022
+    SAY 0x50 @70023
   COPY ~chriz-bg-magic/res/cbmprtw.itm~ ~override/cbmprtw.itm~
   COPY ~chriz-bg-magic/res/cbmpspg.spl~ ~override/cbmpspg.spl~
   COPY ~chriz-bg-magic/res/cbmpspw.spl~ ~override/cbmpspw.spl~
-    SAY 0x50 @70022
-  COPY ~chriz-bg-magic/res/cbmsba.spl~ ~override/cbmsba.spl~
-    SAY 0x8 @70023
     SAY 0x50 @70024
+  COPY ~chriz-bg-magic/res/cbmsba.spl~ ~override/cbmsba.spl~
+    SAY 0x8 @70025
+    SAY 0x50 @70026
   COPY ~chriz-bg-magic/res/cbmsbac.cre~ ~override/cbmsbac.cre~
   COPY ~chriz-bg-magic/res/cbmsbag.spl~ ~override/cbmsbag.spl~
   COPY ~chriz-bg-magic/res/cbmsbaw.itm~ ~override/cbmsbaw.itm~
   COPY ~chriz-bg-magic/res/cbmsbaz.spl~ ~override/cbmsbaz.spl~
-    SAY 0x8 @70025
-    SAY 0x50 @70026
+    SAY 0x8 @70027
+    SAY 0x50 @70028
   COPY ~chriz-bg-magic/res/cbmsend.spl~ ~override/cbmsend.spl~
   COPY ~chriz-bg-magic/res/cbmsflg.spl~ ~override/cbmsflg.spl~
   COPY ~chriz-bg-magic/res/cbmsflh.spl~ ~override/cbmsflh.spl~
   COPY ~chriz-bg-magic/res/cbmsfpb.spl~ ~override/cbmsfpb.spl~
-    SAY 0x50 @70027
+    SAY 0x50 @70029
   COPY ~chriz-bg-magic/res/cbmsgob.spl~ ~override/cbmsgob.spl~
   COPY ~chriz-bg-magic/res/cbmsgoc.spl~ ~override/cbmsgoc.spl~
-    SAY 0x50 @70028
+    SAY 0x50 @70030
   COPY ~chriz-bg-magic/res/cbmsgog.spl~ ~override/cbmsgog.spl~
   COPY ~chriz-bg-magic/res/cbmsis.spl~ ~override/cbmsis.spl~
-    SAY 0x8 @70029
-    SAY 0x50 @70030
+    SAY 0x8 @70031
+    SAY 0x50 @70032
   COPY ~chriz-bg-magic/res/cbmsisi.spl~ ~override/cbmsisi.spl~
   COPY ~chriz-bg-magic/res/cbmsisl.spl~ ~override/cbmsisl.spl~
   COPY ~chriz-bg-magic/res/cbmsisw.itm~ ~override/cbmsisw.itm~
+  ACTION_IF (cbm_ini_new_lesser_breach != 0) BEGIN
+    COPY ~chriz-bg-magic/res/cbmslbr.itm~ ~override/cbmslbr.itm~
+      SAY 0xc @70007
+      SAY 0x54 @70008
+      WRITE_ASCIIE 0xf6 ~%cbm_res_WIZARD_CBMAGIC_LESSER_BREACH%~ #8
+      WRITE_ASCIIE 0x126 ~%cbm_res_WIZARD_CBMAGIC_LESSER_BREACH%~ #8
+  END
   COPY ~chriz-bg-magic/res/cbmsma.spl~ ~override/cbmsma.spl~
-    SAY 0x8 @70031
-    SAY 0x50 @70032
+    SAY 0x8 @70033
+    SAY 0x50 @70034
   COPY ~chriz-bg-magic/res/cbmsmac.cre~ ~override/cbmsmac.cre~
   COPY ~chriz-bg-magic/res/cbmsmag.spl~ ~override/cbmsmag.spl~
   COPY ~chriz-bg-magic/res/cbmsmat.spl~ ~override/cbmsmat.spl~
-    SAY 0x50 @70033
+    SAY 0x50 @70035
   COPY ~chriz-bg-magic/res/cbmsmaw.itm~ ~override/cbmsmaw.itm~
     WRITE_LONG 0x412 cbm_state_STUN_IMMUNITY
     WRITE_LONG 0x5f2 cbm_state_PANIC_IMMUNITY
@@ -776,7 +811,7 @@ BEGIN
   COPY ~chriz-bg-magic/res/cbmwa2.eff~ ~override/cbmwa2.eff~
   COPY ~chriz-bg-magic/res/cbmwa3.eff~ ~override/cbmwa3.eff~
   COPY ~chriz-bg-magic/res/cbmwater.spl~ ~override/cbmwater.spl~
-    SAY 0x50 @70034
+    SAY 0x50 @70036
   COPY ~chriz-bg-magic/res/cbmwe1.eff~ ~override/cbmwe1.eff~
   COPY ~chriz-bg-magic/res/cbmwe2.eff~ ~override/cbmwe2.eff~
   COPY ~chriz-bg-magic/res/cbmwe3.eff~ ~override/cbmwe3.eff~
@@ -792,9 +827,9 @@ BEGIN
   COPY ~chriz-bg-magic/res/cbmww3.eff~ ~override/cbmww3.eff~
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/cdgoliro.itm~ ~override/cdgoliro.itm~
-      SAY 0x5ee @70035
-      SAY 0x61e @70035
-      SAY 0x64e @70035
+      SAY 0x5ee @70037
+      SAY 0x61e @70037
+      SAY 0x64e @70037
   END
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/cdmindfl.itm~ ~override/cdmindfl.itm~
@@ -1008,8 +1043,14 @@ BEGIN
   COPY ~chriz-bg-magic/res/ohbresto.spl~ ~override/ohbresto.spl~
   COPY ~chriz-bg-magic/res/ohbsuza1.spl~ ~override/ohbsuza1.spl~
     WRITE_LONG 0x48e cbm_state_CBM_DISPEL_SCREEN
+  ACTION_IF (FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND cbm_ini_group_dispel_system != 0) BEGIN
   COPY ~chriz-bg-magic/res/ohbwi302.spl~ ~override/ohbwi302.spl~
+    WRITE_LONG 0x1be cbm_state_CBM_DISPEL_SCREEN
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: ohbwi302.spl is written without its new rule (without EEex or with group_dispel_system = 0).~
+  COPY ~chriz-bg-magic/res/without-eeex/ohbwi302.spl~ ~override/ohbwi302.spl~
     WRITE_LONG 0x24e cbm_state_CBM_DISPEL_SCREEN
+  END
   COPY ~chriz-bg-magic/res/ohbwi308.spl~ ~override/ohbwi308.spl~
   COPY ~chriz-bg-magic/res/ohhphrey.itm~ ~override/ohhphrey.itm~
     WRITE_LONG 0x1fe cbm_state_SLOW_IMMUNITY
@@ -1070,9 +1111,9 @@ BEGIN
   END
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/plyjelly.itm~ ~override/plyjelly.itm~
-      SAY 0xafe @70035
-      SAY 0xb2e @70035
-      SAY 0xb5e @70035
+      SAY 0xafe @70037
+      SAY 0xb2e @70037
+      SAY 0xb5e @70037
       WRITE_LONG 0xbc2 cbm_Haste
   END
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
@@ -1096,7 +1137,7 @@ BEGIN
   END
   COPY ~chriz-bg-magic/res/potn10.itm~ ~override/potn10.itm~
     WRITE_LONG 0x54 17852
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70036 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70038 END
   COPY ~chriz-bg-magic/res/potn14.itm~ ~override/potn14.itm~
     WRITE_LONG 0xae cbm_state_HASTE_IMMUNITY
     WRITE_LONG 0x112 cbm_Slow
@@ -1121,10 +1162,10 @@ BEGIN
     WRITE_LONG 0x49e cbm_state_CBM_DISPEL_SCREEN
   COPY ~chriz-bg-magic/res/ring05.itm~ ~override/ring05.itm~
     WRITE_LONG 0x54 7363
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70037 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70039 END
   COPY ~chriz-bg-magic/res/ring39.itm~ ~override/ring39.itm~
     WRITE_LONG 0x54 5695
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70038 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70040 END
     WRITE_LONG 0x506 cbm_state_HASTE_IMMUNITY
     WRITE_LONG 0x56a cbm_Slow
   COPY ~chriz-bg-magic/res/ring39.spl~ ~override/ring39.spl~
@@ -1134,7 +1175,7 @@ BEGIN
     WRITE_LONG 0x162 cbm_state_HASTE_IMMUNITY
   COPY ~chriz-bg-magic/res/ring42.itm~ ~override/ring42.itm~
     WRITE_LONG 0x54 66412
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70039 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70041 END
   COPY ~chriz-bg-magic/res/ringdemn.itm~ ~override/ringdemn.itm~
     WRITE_LONG 0x7a cbm_state_FEEBLEMIND_IMMUNITY
     WRITE_LONG 0xaa cbm_state_CONFUSION_IMMUNITY
@@ -1155,235 +1196,235 @@ BEGIN
     WRITE_LONG 0xf4e cbm_state_CBM_DISPEL_SCREEN
   COPY ~chriz-bg-magic/res/scrl1j.itm~ ~override/scrl1j.itm~
     WRITE_LONG 0xc 13056
-    PATCH_IF cbm_english BEGIN SAY 0xc @70040 END
+    PATCH_IF cbm_english BEGIN SAY 0xc @70042 END
     WRITE_LONG 0x54 32429
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70041 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70043 END
   COPY ~chriz-bg-magic/res/scrl1k.itm~ ~override/scrl1k.itm~
     WRITE_LONG 0x54 12179
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70042 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70044 END
   ACTION_IF (cbm_ini_rework_skull_trap != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl1p.itm~ ~override/scrl1p.itm~
       WRITE_LONG 0x54 17647
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70043 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70045 END
   END
   COPY ~chriz-bg-magic/res/scrl1u.itm~ ~override/scrl1u.itm~
     WRITE_LONG 0x54 12166
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70044 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70046 END
   COPY ~chriz-bg-magic/res/scrl2e.itm~ ~override/scrl2e.itm~
     WRITE_LONG 0x54 12175
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70045 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70047 END
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl56.itm~ ~override/scrl56.itm~
       WRITE_LONG 0x54 12325
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70046 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70048 END
   END
   COPY ~chriz-bg-magic/res/scrl58.itm~ ~override/scrl58.itm~
     WRITE_LONG 0x54 17645
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70047 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70049 END
   COPY ~chriz-bg-magic/res/scrl59.itm~ ~override/scrl59.itm~
     WRITE_LONG 0x54 17646
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70048 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70050 END
   COPY ~chriz-bg-magic/res/scrl5b.itm~ ~override/scrl5b.itm~
     WRITE_LONG 0x54 22830
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70049 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70051 END
   COPY ~chriz-bg-magic/res/scrl5k.itm~ ~override/scrl5k.itm~
     WRITE_LONG 0x54 22609
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70050 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70052 END
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl61.itm~ ~override/scrl61.itm~
       WRITE_LONG 0x54 18729
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70051 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70053 END
   END
   COPY ~chriz-bg-magic/res/scrl62.itm~ ~override/scrl62.itm~
     WRITE_LONG 0x54 12319
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70052 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70054 END
   COPY ~chriz-bg-magic/res/scrl66.itm~ ~override/scrl66.itm~
     WRITE_LONG 0x54 12154
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70053 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70055 END
   ACTION_IF (cbm_ini_rework_find_familiar != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl6d.itm~ ~override/scrl6d.itm~
       WRITE_LONG 0x54 45889
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70054 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70056 END
   END
   ACTION_IF (cbm_ini_rework_wake_on_damage != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl6e.itm~ ~override/scrl6e.itm~
       WRITE_LONG 0x54 7481
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70055 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70057 END
   END
   COPY ~chriz-bg-magic/res/scrl6g.itm~ ~override/scrl6g.itm~
     WRITE_LONG 0x54 10862
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70056 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70058 END
   COPY ~chriz-bg-magic/res/scrl6p.itm~ ~override/scrl6p.itm~
     WRITE_LONG 0x54 25890
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70057 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70059 END
   COPY ~chriz-bg-magic/res/scrl6q.itm~ ~override/scrl6q.itm~
     WRITE_LONG 0x54 25894
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70058 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70060 END
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl6s.itm~ ~override/scrl6s.itm~
       WRITE_LONG 0xc 5019
-      PATCH_IF cbm_english BEGIN SAY 0xc @70059 END
+      PATCH_IF cbm_english BEGIN SAY 0xc @70061 END
       WRITE_LONG 0x54 25913
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70060 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70062 END
   END
   COPY ~chriz-bg-magic/res/scrl6v.itm~ ~override/scrl6v.itm~
     WRITE_LONG 0x54 29221
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70061 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70063 END
   COPY ~chriz-bg-magic/res/scrl6w.itm~ ~override/scrl6w.itm~
     WRITE_LONG 0x54 25922
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70062 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70064 END
   ACTION_IF (cbm_ini_rework_wake_on_damage != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl70.itm~ ~override/scrl70.itm~
       WRITE_LONG 0x54 12191
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70063 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70065 END
   END
   COPY ~chriz-bg-magic/res/scrl71.itm~ ~override/scrl71.itm~
     WRITE_LONG 0x54 6622
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70064 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70066 END
   ACTION_IF (cbm_ini_rework_pierce_magic != 0) BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/scrl7l.itm~ ~override/scrl7l.itm~
       WRITE_LONG 0x54 25935
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70065 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70067 END
     END ELSE BEGIN
       PRINT ~chriz-bg-magic: scrl7l.itm stays as it is: its new rule needs EEex.~
     END
   END
   COPY ~chriz-bg-magic/res/scrl7m.itm~ ~override/scrl7m.itm~
     WRITE_LONG 0x54 25936
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70066 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70068 END
   COPY ~chriz-bg-magic/res/scrl7p.itm~ ~override/scrl7p.itm~
     WRITE_LONG 0x54 7779
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70067 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70069 END
   ACTION_IF (cbm_ini_rework_improved_haste != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl7q.itm~ ~override/scrl7q.itm~
       WRITE_LONG 0xc 34583
-      PATCH_IF cbm_english BEGIN SAY 0xc @70068 END
+      PATCH_IF cbm_english BEGIN SAY 0xc @70070 END
       WRITE_LONG 0x54 25938
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70069 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70071 END
   END
   COPY ~chriz-bg-magic/res/scrl7r.itm~ ~override/scrl7r.itm~
     WRITE_LONG 0x54 7622
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70070 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70072 END
   COPY ~chriz-bg-magic/res/scrl7u.itm~ ~override/scrl7u.itm~
     WRITE_LONG 0x54 25943
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70071 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70073 END
   COPY ~chriz-bg-magic/res/scrl7x.itm~ ~override/scrl7x.itm~
     WRITE_LONG 0x54 24838
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70072 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70074 END
   COPY ~chriz-bg-magic/res/scrl7y.itm~ ~override/scrl7y.itm~
     WRITE_LONG 0x54 24840
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70073 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70075 END
   COPY ~chriz-bg-magic/res/scrl7z.itm~ ~override/scrl7z.itm~
     WRITE_LONG 0x54 24842
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70074 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70076 END
   ACTION_IF (cbm_ini_rework_chromatic_orb != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl83.itm~ ~override/scrl83.itm~
       WRITE_LONG 0x54 12174
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70075 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70077 END
   END
   COPY ~chriz-bg-magic/res/scrl85.itm~ ~override/scrl85.itm~
     WRITE_LONG 0x54 6619
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70076 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70078 END
   ACTION_IF (cbm_ini_rework_gate_fiends != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl8i.itm~ ~override/scrl8i.itm~
       WRITE_LONG 0x54 17348
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70077 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70079 END
   END
   COPY ~chriz-bg-magic/res/scrl8j.itm~ ~override/scrl8j.itm~
     WRITE_LONG 0x54 7613
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70078 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70080 END
   COPY ~chriz-bg-magic/res/scrl8l.itm~ ~override/scrl8l.itm~
     WRITE_LONG 0x54 25952
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70079 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70081 END
   COPY ~chriz-bg-magic/res/scrl8m.itm~ ~override/scrl8m.itm~
     WRITE_LONG 0x54 25954
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70080 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70082 END
   COPY ~chriz-bg-magic/res/scrl8n.itm~ ~override/scrl8n.itm~
     WRITE_LONG 0x54 25959
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70081 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70083 END
   COPY ~chriz-bg-magic/res/scrl8o.itm~ ~override/scrl8o.itm~
     WRITE_LONG 0x54 7672
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70082 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70084 END
   COPY ~chriz-bg-magic/res/scrl8q.itm~ ~override/scrl8q.itm~
     WRITE_LONG 0x54 7782
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70083 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70085 END
   COPY ~chriz-bg-magic/res/scrl90.itm~ ~override/scrl90.itm~
     WRITE_LONG 0x54 2969
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70084 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70086 END
   COPY ~chriz-bg-magic/res/scrl93.itm~ ~override/scrl93.itm~
     WRITE_LONG 0x54 12171
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70085 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70087 END
   COPY ~chriz-bg-magic/res/scrl97.itm~ ~override/scrl97.itm~
     WRITE_LONG 0x54 12181
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70086 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70088 END
   ACTION_IF (cbm_ini_strength_floors != 0) BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/scrl98.itm~ ~override/scrl98.itm~
       WRITE_LONG 0x54 12197
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70087 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70089 END
     END ELSE BEGIN
       PRINT ~chriz-bg-magic: scrl98.itm is written without its new rule, which needs EEex.~
     COPY ~chriz-bg-magic/res/without-eeex/scrl98.itm~ ~override/scrl98.itm~
       WRITE_LONG 0x54 12197
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70221 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70224 END
     END
   END
   COPY ~chriz-bg-magic/res/scrl99.itm~ ~override/scrl99.itm~
     WRITE_LONG 0x54 12184
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70088 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70090 END
   COPY ~chriz-bg-magic/res/scrl9a.itm~ ~override/scrl9a.itm~
     WRITE_LONG 0x54 26242
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70089 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70091 END
   ACTION_IF (cbm_ini_rework_gate_fiends != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl9b.itm~ ~override/scrl9b.itm~
       WRITE_LONG 0x54 17361
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70090 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70092 END
   END
   COPY ~chriz-bg-magic/res/scrl9c.itm~ ~override/scrl9c.itm~
     WRITE_LONG 0x54 7618
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70091 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70093 END
   COPY ~chriz-bg-magic/res/scrl9d.itm~ ~override/scrl9d.itm~
     WRITE_LONG 0x54 26244
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70092 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70094 END
   COPY ~chriz-bg-magic/res/scrl9e.itm~ ~override/scrl9e.itm~
     WRITE_LONG 0x54 7664
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70093 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70095 END
   COPY ~chriz-bg-magic/res/scrl9f.itm~ ~override/scrl9f.itm~
     WRITE_LONG 0x54 17362
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70094 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70096 END
   COPY ~chriz-bg-magic/res/scrl9j.itm~ ~override/scrl9j.itm~
     WRITE_LONG 0x54 7784
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70095 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70097 END
   COPY ~chriz-bg-magic/res/scrl9m.itm~ ~override/scrl9m.itm~
     WRITE_LONG 0x54 26315
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70096 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70098 END
   ACTION_IF (cbm_ini_rework_gate_fiends != 0) BEGIN
     COPY ~chriz-bg-magic/res/scrl9n.itm~ ~override/scrl9n.itm~
       WRITE_LONG 0x54 17352
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70097 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70099 END
   END
   COPY ~chriz-bg-magic/res/scrl9p.itm~ ~override/scrl9p.itm~
     WRITE_LONG 0x54 7620
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70098 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70100 END
   COPY ~chriz-bg-magic/res/scrl9q.itm~ ~override/scrl9q.itm~
     WRITE_LONG 0x54 26330
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70099 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70101 END
   COPY ~chriz-bg-magic/res/scrl9u.itm~ ~override/scrl9u.itm~
     WRITE_LONG 0x54 18140
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70100 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70102 END
   COPY ~chriz-bg-magic/res/scrlam.itm~ ~override/scrlam.itm~
     WRITE_LONG 0x54 39967
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70101 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70103 END
   COPY ~chriz-bg-magic/res/scrlan.itm~ ~override/scrlan.itm~
     WRITE_LONG 0x54 39957
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70102 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70104 END
   COPY ~chriz-bg-magic/res/scrlao.itm~ ~override/scrlao.itm~
     WRITE_LONG 0x54 39967
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70101 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70103 END
   COPY ~chriz-bg-magic/res/scrlap.itm~ ~override/scrlap.itm~
     WRITE_LONG 0x54 39957
-    PATCH_IF cbm_english BEGIN SAY 0x54 @70102 END
+    PATCH_IF cbm_english BEGIN SAY 0x54 @70104 END
   COPY ~chriz-bg-magic/res/sendai.itm~ ~override/sendai.itm~
     WRITE_LONG 0x172 cbm_Haste
   COPY ~chriz-bg-magic/res/sendai.spl~ ~override/sendai.spl~
@@ -1410,30 +1451,79 @@ BEGIN
     WRITE_LONG 0x1a6 cbm_state_HASTE_IMMUNITY
     WRITE_LONG 0x20a cbm_Slow
     WRITE_LONG 0x296 cbm_state_HASTE_IMMUNITY
+  ACTION_IF (FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND cbm_ini_group_dispel_system != 0) BEGIN
   COPY ~chriz-bg-magic/res/spcl231.spl~ ~override/spcl231.spl~
-    WRITE_LONG 0x516 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x6c6 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x876 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0xa26 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0xbd6 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0xd86 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0xf36 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x10e6 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x1296 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x1446 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x15f6 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x17a6 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x1956 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x1b06 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x1cb6 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x1e66 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x2016 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x21c6 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x2376 cbm_state_CBM_DISPEL_SCREEN
-    WRITE_LONG 0x2526 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x50 103007
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70105 END
+    WRITE_LONG 0x616 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x736 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x856 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x976 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0xa96 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0xbb6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0xcd6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0xdf6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0xf16 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1036 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1156 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1276 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1396 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x14b6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x15d6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x16f6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1816 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1936 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1a56 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1b76 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1c96 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1db6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1ed6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1ff6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2116 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2236 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2356 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2476 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2596 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x26b6 cbm_state_CBM_DISPEL_SCREEN
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: spcl231.spl is written without its new rule (without EEex or with group_dispel_system = 0).~
+  COPY ~chriz-bg-magic/res/without-eeex/spcl231.spl~ ~override/spcl231.spl~
+    WRITE_LONG 0x50 103007
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70105 END
+    WRITE_LONG 0x6a6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x856 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0xa06 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0xbb6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0xd66 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0xf16 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x10c6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1276 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1426 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x15d6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1786 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1936 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1ae6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1c96 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1e46 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x1ff6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x21a6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2356 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2506 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x26b6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2866 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2a16 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2bc6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2d76 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x2f26 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x30d6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x3286 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x3436 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x35e6 cbm_state_CBM_DISPEL_SCREEN
+    WRITE_LONG 0x3796 cbm_state_CBM_DISPEL_SCREEN
+  END
   COPY ~chriz-bg-magic/res/spcl237.spl~ ~override/spcl237.spl~
     WRITE_LONG 0x50 100351
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70103 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70106 END
     WRITE_LONG 0x51a cbm_state_BUFF_PRO_DAMAGE
     WRITE_LONG 0x54a cbm_state_RED_FIRESHIELD
     WRITE_LONG 0x96a cbm_state_BUFF_PRO_DAMAGE
@@ -1464,7 +1554,7 @@ BEGIN
     WRITE_LONG 0x3d5a cbm_state_RED_FIRESHIELD
   COPY ~chriz-bg-magic/res/spcl415.spl~ ~override/spcl415.spl~
     WRITE_LONG 0x8 103612
-    PATCH_IF cbm_english BEGIN SAY 0x8 @70104 END
+    PATCH_IF cbm_english BEGIN SAY 0x8 @70107 END
     WRITE_LONG 0x1aa cbm_Haste
   COPY ~chriz-bg-magic/res/spcl415a.spl~ ~override/spcl415a.spl~
   COPY ~chriz-bg-magic/res/spcl415b.spl~ ~override/spcl415b.spl~
@@ -1500,16 +1590,16 @@ BEGIN
   ACTION_IF (cbm_ini_rework_celestials != 0) BEGIN
     COPY ~chriz-bg-magic/res/spcl923.spl~ ~override/spcl923.spl~
       WRITE_LONG 0x50 63829
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70105 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70108 END
       WRITE_LONG 0x54 63829
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70105 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70108 END
   END
   ACTION_IF (cbm_ini_rework_celestials != 0) BEGIN
     COPY ~chriz-bg-magic/res/spcl935.spl~ ~override/spcl935.spl~
       WRITE_LONG 0x50 63831
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70106 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70109 END
       WRITE_LONG 0x54 63831
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70106 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70109 END
   END
   COPY ~chriz-bg-magic/res/spcl938.spl~ ~override/spcl938.spl~
     WRITE_LONG 0x2b2 cbm_stat_225
@@ -1546,25 +1636,31 @@ BEGIN
   COPY ~chriz-bg-magic/res/spec02.itm~ ~override/spec02.itm~
     WRITE_LONG 0x7a cbm_state_PANIC_IMMUNITY
   COPY ~chriz-bg-magic/res/spin102.spl~ ~override/spin102.spl~
+  ACTION_IF (FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND cbm_ini_group_dispel_system != 0) BEGIN
   COPY ~chriz-bg-magic/res/spin112.spl~ ~override/spin112.spl~
+    WRITE_LONG 0x21e cbm_state_CBM_DISPEL_SCREEN
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: spin112.spl is written without its new rule (without EEex or with group_dispel_system = 0).~
+  COPY ~chriz-bg-magic/res/without-eeex/spin112.spl~ ~override/spin112.spl~
     WRITE_LONG 0x2ae cbm_state_CBM_DISPEL_SCREEN
+  END
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/spin152.spl~ ~override/spin152.spl~
       WRITE_LONG 0x8 18626
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70107 END
-      SAY 0x50 @70108
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70110 END
+      SAY 0x50 @70111
   END
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/spin153.spl~ ~override/spin153.spl~
       WRITE_LONG 0x8 18628
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70109 END
-      SAY 0x50 @70110
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70112 END
+      SAY 0x50 @70113
   END
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/spin154.spl~ ~override/spin154.spl~
       WRITE_LONG 0x8 18630
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70111 END
-      SAY 0x50 @70112
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70114 END
+      SAY 0x50 @70115
   END
   COPY ~chriz-bg-magic/res/spin201.spl~ ~override/spin201.spl~
   COPY ~chriz-bg-magic/res/spin532.spl~ ~override/spin532.spl~
@@ -1746,7 +1842,7 @@ BEGIN
   END
   COPY ~chriz-bg-magic/res/sppr101.spl~ ~override/sppr101.spl~
     WRITE_LONG 0x50 12216
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70113 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70116 END
     WRITE_LONG 0x3fa cbm_state_CBM_BONUS_TYPED
     WRITE_LONG 0x45a cbm_state_CBM_BONUS_TYPED
     WRITE_LONG 0x60a cbm_state_CBM_BONUS_TYPED
@@ -1789,20 +1885,20 @@ BEGIN
     WRITE_LONG 0x2b8a cbm_state_CBM_BONUS_TYPED
   COPY ~chriz-bg-magic/res/sppr102.spl~ ~override/sppr102.spl~
     WRITE_LONG 0x50 12224
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70114 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70117 END
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr103.spl~ ~override/sppr103.spl~
       WRITE_LONG 0x50 12323
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70115 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70118 END
   END
   COPY ~chriz-bg-magic/res/sppr105.spl~ ~override/sppr105.spl~
     WRITE_LONG 0x50 12208
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70116 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70119 END
     WRITE_LONG 0x2ae cbm_state_MINOR_GLOBE
     WRITE_LONG 0x2de cbm_state_ENTANGLE_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr106.spl~ ~override/sppr106.spl~
     WRITE_LONG 0x50 12317
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70117 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70120 END
   COPY ~chriz-bg-magic/res/sppr110.spl~ ~override/sppr110.spl~
     WRITE_LONG 0x39a cbm_prot_59_1_1
     WRITE_LONG 0x42a cbm_prot_59_1_1
@@ -1827,7 +1923,7 @@ BEGIN
   ACTION_IF (cbm_ini_rework_doom != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr113.spl~ ~override/sppr113.spl~
       WRITE_LONG 0x50 3352
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70120 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70123 END
       WRITE_LONG 0x232 cbm_state_CBM_BONUS_TYPED
       WRITE_LONG 0x292 cbm_state_CBM_BONUS_TYPED
       WRITE_LONG 0x2f2 cbm_state_CBM_BONUS_TYPED
@@ -1871,7 +1967,7 @@ BEGIN
   END
   COPY ~chriz-bg-magic/res/sppr201.spl~ ~override/sppr201.spl~
     WRITE_LONG 0x50 12322
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70121 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70124 END
     WRITE_LONG 0x51a cbm_stat_210
     WRITE_LONG 0x6ca cbm_stat_210
     WRITE_LONG 0x87a cbm_stat_210
@@ -1894,7 +1990,7 @@ BEGIN
     WRITE_LONG 0x252a cbm_stat_210
   COPY ~chriz-bg-magic/res/sppr202.spl~ ~override/sppr202.spl~
     WRITE_LONG 0x50 12209
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70122 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70125 END
     WRITE_LONG 0x3da cbm_state_CBM_BONUS_TYPED
     WRITE_LONG 0x43a cbm_state_CBM_BONUS_TYPED
     WRITE_LONG 0x49a cbm_state_CBM_BONUS_TYPED
@@ -1987,7 +2083,7 @@ BEGIN
     WRITE_LONG 0x460a cbm_state_BARKSKIN
   COPY ~chriz-bg-magic/res/sppr206.spl~ ~override/sppr206.spl~
     WRITE_LONG 0x50 12318
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70123 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70126 END
     WRITE_LONG 0x232 cbm_prot_59_1_1
     WRITE_LONG 0x2c2 cbm_prot_59_1_1
     WRITE_LONG 0x352 cbm_prot_59_1_1
@@ -2001,7 +2097,7 @@ BEGIN
     WRITE_LONG 0x7d2 cbm_prot_59_1_1
   COPY ~chriz-bg-magic/res/sppr211.spl~ ~override/sppr211.spl~
     WRITE_LONG 0x50 12211
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70124 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70127 END
     WRITE_LONG 0x396 cbm_state_MINOR_GLOBE
     WRITE_LONG 0x3c6 cbm_state_SILENCE_IMMUNITY
     WRITE_LONG 0x546 cbm_state_MINOR_GLOBE
@@ -2052,7 +2148,7 @@ BEGIN
     WRITE_LONG 0x12e cbm_state_HASTE_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr302.spl~ ~override/sppr302.spl~
     WRITE_LONG 0x50 12212
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70125 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70128 END
     WRITE_LONG 0x2f6 cbm_state_MINOR_GLOBE
     WRITE_LONG 0x356 cbm_state_MINOR_GLOBE
     WRITE_LONG 0x3b6 cbm_state_MINOR_GLOBE
@@ -2069,13 +2165,21 @@ BEGIN
     WRITE_LONG 0x7d6 cbm_state_MINOR_GLOBE
     WRITE_LONG 0x836 cbm_state_MINOR_GLOBE
     WRITE_LONG 0x896 cbm_state_MINOR_GLOBE
+  ACTION_IF (FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND cbm_ini_group_dispel_system != 0) BEGIN
   COPY ~chriz-bg-magic/res/sppr303.spl~ ~override/sppr303.spl~
     WRITE_LONG 0x50 12199
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70126 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70129 END
+    WRITE_LONG 0x1be cbm_state_CBM_DISPEL_SCREEN
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: sppr303.spl is written without its new rule (without EEex or with group_dispel_system = 0).~
+  COPY ~chriz-bg-magic/res/without-eeex/sppr303.spl~ ~override/sppr303.spl~
+    WRITE_LONG 0x50 12199
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70225 END
     WRITE_LONG 0x24e cbm_state_CBM_DISPEL_SCREEN
+  END
   COPY ~chriz-bg-magic/res/sppr304.spl~ ~override/sppr304.spl~
     WRITE_LONG 0x50 12200
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70127 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70130 END
     WRITE_LONG 0x2f6 cbm_state_MINOR_GLOBE
     WRITE_LONG 0x356 cbm_state_MINOR_GLOBE
     WRITE_LONG 0x3b6 cbm_state_MINOR_GLOBE
@@ -2095,26 +2199,26 @@ BEGIN
   COPY ~chriz-bg-magic/res/sppr308.spl~ ~override/sppr308.spl~
   COPY ~chriz-bg-magic/res/sppr309.spl~ ~override/sppr309.spl~
     WRITE_LONG 0x50 12221
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70128 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70131 END
   ACTION_IF (cbm_ini_strength_floors != 0) BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/sppr312.spl~ ~override/sppr312.spl~
       WRITE_LONG 0x50 12213
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70129 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70132 END
       WRITE_LONG 0x162 cbm_state_CBM_STR_FLOOR
       WRITE_LONG 0x1f2 cbm_state_BUFF_ENHANCEMENT
     END ELSE BEGIN
       PRINT ~chriz-bg-magic: sppr312.spl is written without its new rule, which needs EEex.~
     COPY ~chriz-bg-magic/res/without-eeex/sppr312.spl~ ~override/sppr312.spl~
       WRITE_LONG 0x50 12213
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70222 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70226 END
       WRITE_LONG 0x132 cbm_prot_36_18_3
       WRITE_LONG 0x162 cbm_prot_37_75_4
     END
   END
   COPY ~chriz-bg-magic/res/sppr314.spl~ ~override/sppr314.spl~
     WRITE_LONG 0x50 4350
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70130 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70133 END
     WRITE_LONG 0x2fe cbm_state_MINOR_GLOBE
     WRITE_LONG 0x422 cbm_state_CBM_BONUS_TYPED
     WRITE_LONG 0x482 cbm_state_CBM_BONUS_TYPED
@@ -2163,11 +2267,11 @@ BEGIN
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr315.spl~ ~override/sppr315.spl~
       WRITE_LONG 0x50 3807
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70131 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70134 END
   END
   COPY ~chriz-bg-magic/res/sppr319.spl~ ~override/sppr319.spl~
     WRITE_LONG 0x50 45047
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70134 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70137 END
   COPY ~chriz-bg-magic/res/sppr319a.spl~ ~override/sppr319a.spl~
     WRITE_LONG 0xd2 cbm_prot_125_1_4
     WRITE_LONG 0xfe cbm_state_RED_FIRESHIELD
@@ -2193,12 +2297,12 @@ BEGIN
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr401.spl~ ~override/sppr401.spl~
       WRITE_LONG 0x50 12325
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70046 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70048 END
   END
   COPY ~chriz-bg-magic/res/sppr402.spl~ ~override/sppr402.spl~
   COPY ~chriz-bg-magic/res/sppr403.spl~ ~override/sppr403.spl~
     WRITE_LONG 0x50 17645
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70047 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70049 END
     WRITE_LONG 0x2aa cbm_state_SLOW_IMMUNITY
     WRITE_LONG 0x2da cbm_state_HASTE_IMMUNITY
     WRITE_LONG 0x30a cbm_state_ENTANGLE_IMMUNITY
@@ -2285,14 +2389,14 @@ BEGIN
     WRITE_LONG 0x7b3a cbm_state_BUFF_PRO_EFFECTS
   COPY ~chriz-bg-magic/res/sppr404.spl~ ~override/sppr404.spl~
     WRITE_LONG 0x50 17646
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70048 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70050 END
   COPY ~chriz-bg-magic/res/sppr406.spl~ ~override/sppr406.spl~
     WRITE_LONG 0x50 22830
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70049 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70051 END
     WRITE_LONG 0x192 cbm_state_CBM_BONUS_TYPED
   COPY ~chriz-bg-magic/res/sppr409.spl~ ~override/sppr409.spl~
     WRITE_LONG 0x50 5790
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70135 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70138 END
     WRITE_LONG 0x2aa cbm_state_DEATH_IMMUNITY
     WRITE_LONG 0x2da cbm_state_DISINTEGRATE_IMMUNITY
     WRITE_LONG 0x3ca cbm_state_BUFF_PRO_EFFECTS
@@ -2353,9 +2457,9 @@ BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/sppr412.spl~ ~override/sppr412.spl~
       WRITE_LONG 0x8 6087
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70136 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70139 END
       WRITE_LONG 0x50 6088
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70137 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70140 END
       WRITE_LONG 0x39a cbm_state_CBM_STR_FLOOR
       WRITE_LONG 0x42a cbm_stat_211
       WRITE_LONG 0x45a cbm_state_BUFF_ENHANCEMENT
@@ -2416,9 +2520,9 @@ BEGIN
       PRINT ~chriz-bg-magic: sppr412.spl is written without its new rule, which needs EEex.~
     COPY ~chriz-bg-magic/res/without-eeex/sppr412.spl~ ~override/sppr412.spl~
       WRITE_LONG 0x8 6087
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70136 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70139 END
       WRITE_LONG 0x50 6088
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70223 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70227 END
       WRITE_LONG 0x42a cbm_stat_211
       WRITE_LONG 0x45a cbm_state_BUFF_ENHANCEMENT
       WRITE_LONG 0x48a cbm_state_HOLY_POWER
@@ -2465,18 +2569,18 @@ BEGIN
   END
   COPY ~chriz-bg-magic/res/sppr413.spl~ ~override/sppr413.spl~
     WRITE_LONG 0x50 55843
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70138 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70141 END
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr414.spl~ ~override/sppr414.spl~
       WRITE_LONG 0x50 11185
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70139 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70142 END
       WRITE_LONG 0xa2 cbm_prot_59_1_1
   END
   ACTION_IF (cbm_ini_lesser_restoration_no_fatigue != 0) BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/sppr417.spl~ ~override/sppr417.spl~
       WRITE_LONG 0x50 55845
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70140 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70143 END
     END ELSE BEGIN
       PRINT ~chriz-bg-magic: sppr417.spl stays as it is: its new rule needs EEex.~
     END
@@ -2485,25 +2589,25 @@ BEGIN
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr502.spl~ ~override/sppr502.spl~
       WRITE_LONG 0x50 18729
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70051 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70053 END
   END
   COPY ~chriz-bg-magic/res/sppr503.spl~ ~override/sppr503.spl~
     WRITE_LONG 0x50 12319
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70052 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70054 END
   COPY ~chriz-bg-magic/res/sppr505.spl~ ~override/sppr505.spl~
     WRITE_LONG 0x50 25623
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70143 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70146 END
     WRITE_LONG 0x462 cbm_state_CANNOT_TURN_INVISIBLE
   COPY ~chriz-bg-magic/res/sppr506.spl~ ~override/sppr506.spl~
     WRITE_LONG 0x8 44941
-    PATCH_IF cbm_english BEGIN SAY 0x8 @70144 END
+    PATCH_IF cbm_english BEGIN SAY 0x8 @70147 END
     WRITE_LONG 0x50 44943
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70145 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70148 END
   ACTION_IF (cbm_ini_strength_floors != 0) BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/sppr507.spl~ ~override/sppr507.spl~
       WRITE_LONG 0x50 22834
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70146 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70149 END
       WRITE_LONG 0x34a cbm_state_CBM_STR_FLOOR
       WRITE_LONG 0x3aa cbm_state_BUFF_ENHANCEMENT
       WRITE_LONG 0x64a cbm_state_CBM_STR_FLOOR
@@ -2547,20 +2651,20 @@ BEGIN
   END
   COPY ~chriz-bg-magic/res/sppr509.spl~ ~override/sppr509.spl~
     WRITE_LONG 0x50 26784
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70147 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70150 END
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr510.spl~ ~override/sppr510.spl~
       WRITE_LONG 0x50 11194
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70148 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70151 END
       WRITE_LONG 0xa2 cbm_prot_59_1_1
   END
   COPY ~chriz-bg-magic/res/sppr512.spl~ ~override/sppr512.spl~
     WRITE_LONG 0x50 6939
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70149 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70152 END
     WRITE_LONG 0x9e cbm_state_SLEEP_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr513.spl~ ~override/sppr513.spl~
     WRITE_LONG 0x50 7080
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70150 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70153 END
     WRITE_LONG 0x46a cbm_state_BUFF_ENHANCEMENT
     WRITE_LONG 0x70a cbm_state_BUFF_ENHANCEMENT
     WRITE_LONG 0x9aa cbm_state_BUFF_ENHANCEMENT
@@ -2576,14 +2680,14 @@ BEGIN
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr514.spl~ ~override/sppr514.spl~
       WRITE_LONG 0x50 7469
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70151 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70154 END
   END
   COPY ~chriz-bg-magic/res/sppr516.spl~ ~override/sppr516.spl~
     WRITE_LONG 0x50 45007
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70152 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70155 END
   COPY ~chriz-bg-magic/res/sppr517.spl~ ~override/sppr517.spl~
     WRITE_LONG 0x50 45051
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70153 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70156 END
     WRITE_LONG 0x9e cbm_state_PANIC_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr517a.spl~ ~override/sppr517a.spl~
     WRITE_LONG 0xd2 cbm_prot_125_1_4
@@ -2610,25 +2714,25 @@ BEGIN
   COPY ~chriz-bg-magic/res/sppr602.spl~ ~override/sppr602.spl~
   COPY ~chriz-bg-magic/res/sppr603.spl~ ~override/sppr603.spl~
     WRITE_LONG 0x50 25743
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70156 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70159 END
     WRITE_LONG 0x102 cbm_state_BUFF_ENHANCEMENT
   COPY ~chriz-bg-magic/res/sppr603d.spl~ ~override/sppr603d.spl~
   COPY ~chriz-bg-magic/res/sppr604.spl~ ~override/sppr604.spl~
   COPY ~chriz-bg-magic/res/sppr605.spl~ ~override/sppr605.spl~
     WRITE_LONG 0x50 15212
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70157 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70160 END
   COPY ~chriz-bg-magic/res/sppr606.spl~ ~override/sppr606.spl~
     WRITE_LONG 0x50 14254
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70158 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70161 END
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr607.spl~ ~override/sppr607.spl~
       WRITE_LONG 0x50 8788
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70159 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70162 END
   END
   ACTION_IF (cbm_ini_rework_divine_healing != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr608.spl~ ~override/sppr608.spl~
       WRITE_LONG 0x50 11202
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70160 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70163 END
       WRITE_LONG 0xa2 cbm_prot_59_1_1
   END
   COPY ~chriz-bg-magic/res/sppr609.spl~ ~override/sppr609.spl~
@@ -2641,31 +2745,31 @@ BEGIN
     WRITE_LONG 0x12e cbm_state_HASTE_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr612.spl~ ~override/sppr612.spl~
     WRITE_LONG 0x50 38576
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70161 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70164 END
   COPY ~chriz-bg-magic/res/sppr613.spl~ ~override/sppr613.spl~
     WRITE_LONG 0x642 cbm_state_BUFF_PRO_WEAPONS
   COPY ~chriz-bg-magic/res/sppr698d.spl~ ~override/sppr698d.spl~
   COPY ~chriz-bg-magic/res/sppr702.spl~ ~override/sppr702.spl~
     WRITE_LONG 0x50 15181
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70162 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70165 END
   ACTION_IF (cbm_ini_rework_gate_fiends != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr703.spl~ ~override/sppr703.spl~
       WRITE_LONG 0x50 14315
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70163 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70166 END
   END
   COPY ~chriz-bg-magic/res/sppr704.spl~ ~override/sppr704.spl~
     WRITE_LONG 0x50 44946
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70164 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70167 END
   COPY ~chriz-bg-magic/res/sppr706.spl~ ~override/sppr706.spl~
     WRITE_LONG 0x50 14320
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70165 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70168 END
     WRITE_LONG 0x116 cbm_state_PANIC_IMMUNITY
     WRITE_LONG 0x266 cbm_state_PANIC_IMMUNITY
     WRITE_LONG 0x3b6 cbm_state_PANIC_IMMUNITY
     WRITE_LONG 0x506 cbm_state_PANIC_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr708.spl~ ~override/sppr708.spl~
     WRITE_LONG 0x50 10897
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70166 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70169 END
     WRITE_LONG 0x18e cbm_state_DEATH_IMMUNITY
     WRITE_LONG 0x2ae cbm_state_DEATH_IMMUNITY
     WRITE_LONG 0x3ce cbm_state_DEATH_IMMUNITY
@@ -2674,8 +2778,8 @@ BEGIN
     WRITE_LONG 0x72e cbm_state_DEATH_IMMUNITY
     WRITE_LONG 0x84e cbm_state_DEATH_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr709.spl~ ~override/sppr709.spl~
-    SAY 0x8 @70167
-    SAY 0x50 @70168
+    SAY 0x8 @70170
+    SAY 0x50 @70171
   COPY ~chriz-bg-magic/res/sppr710.spl~ ~override/sppr710.spl~
     WRITE_LONG 0xd2 cbm_prot_0x104_37_1
     WRITE_LONG 0x1c2 cbm_Haste
@@ -2685,7 +2789,7 @@ BEGIN
     WRITE_LONG 0x12e cbm_state_HASTE_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr711.spl~ ~override/sppr711.spl~
     WRITE_LONG 0x50 10997
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70169 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70172 END
     WRITE_ASCIIE 0x1ce ~%cbm_res_CLERIC_CBMAGIC_MASS_REGENERATE%~ #8
     WRITE_ASCIIE 0x1fe ~%cbm_res_CLERIC_CBMAGIC_MASS_REGENERATE%~ #8
     WRITE_ASCIIE 0x3ae ~%cbm_res_CLERIC_CBMAGIC_MASS_REGENERATE%~ #8
@@ -2702,7 +2806,7 @@ BEGIN
     WRITE_ASCIIE 0xd3e ~%cbm_res_CLERIC_CBMAGIC_MASS_REGENERATE%~ #8
   COPY ~chriz-bg-magic/res/sppr713.spl~ ~override/sppr713.spl~
     WRITE_LONG 0x50 35604
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70170 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70173 END
   COPY ~chriz-bg-magic/res/sppr715.spl~ ~override/sppr715.spl~
     WRITE_LONG 0x1c2 cbm_Haste
   COPY ~chriz-bg-magic/res/sppr715a.spl~ ~override/sppr715a.spl~
@@ -2711,7 +2815,7 @@ BEGIN
     WRITE_LONG 0x12e cbm_state_HASTE_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr717.spl~ ~override/sppr717.spl~
     WRITE_LONG 0x50 25751
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70171 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70174 END
   COPY ~chriz-bg-magic/res/sppr717a.spl~ ~override/sppr717a.spl~
     WRITE_LONG 0xd2 cbm_prot_125_1_4
     WRITE_LONG 0xfe cbm_state_RED_FIRESHIELD
@@ -2736,7 +2840,7 @@ BEGIN
     WRITE_LONG 0x102 cbm_stat_213
   COPY ~chriz-bg-magic/res/sppr718.spl~ ~override/sppr718.spl~
     WRITE_LONG 0x50 45059
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70172 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70175 END
     WRITE_LONG 0x14a cbm_prot_131_1_4
     WRITE_LONG 0x176 cbm_state_STUN_IMMUNITY
     WRITE_LONG 0x32a cbm_prot_131_1_4
@@ -2747,29 +2851,29 @@ BEGIN
     WRITE_LONG 0x716 cbm_state_STUN_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr719.spl~ ~override/sppr719.spl~
     WRITE_LONG 0x50 45058
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70173 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70176 END
     WRITE_LONG 0x9e cbm_state_DEATH_IMMUNITY
   COPY ~chriz-bg-magic/res/sppr725.spl~ ~override/sppr725.spl~
     WRITE_LONG 0x50 63802
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70174 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70177 END
   COPY ~chriz-bg-magic/res/sppr725d.spl~ ~override/sppr725d.spl~
   ACTION_IF (cbm_ini_rework_celestials != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr726.spl~ ~override/sppr726.spl~
       WRITE_LONG 0x50 63829
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70105 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70108 END
       WRITE_LONG 0x54 63829
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70105 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70108 END
   END
   ACTION_IF (cbm_ini_rework_celestials != 0) BEGIN
     COPY ~chriz-bg-magic/res/sppr727.spl~ ~override/sppr727.spl~
       WRITE_LONG 0x50 63831
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70106 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70109 END
       WRITE_LONG 0x54 63831
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70106 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70109 END
   END
   COPY ~chriz-bg-magic/res/sppr730.spl~ ~override/sppr730.spl~
     WRITE_LONG 0x50 63843
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70175 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70178 END
     WRITE_LONG 0x3b2 cbm_state_BUFF_ENHANCEMENT
     WRITE_LONG 0x3e2 cbm_state_BUFF_PRO_DAMAGE
     WRITE_LONG 0x532 cbm_state_CBM_BONUS_TYPED
@@ -2856,7 +2960,7 @@ BEGIN
     WRITE_LONG 0x27e cbm_state_CBM_DISPEL_SCREEN
   COPY ~chriz-bg-magic/res/spwi101.spl~ ~override/spwi101.spl~
     WRITE_LONG 0x50 12154
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70053 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70055 END
     WRITE_SHORT 0x98 cbm_proj_cbmgr01
     WRITE_LONG 0x516 cbm_state_CBM_GREASED
     WRITE_LONG 0x57a cbm_state_CBM_GREASED
@@ -2920,15 +3024,15 @@ BEGIN
   ACTION_IF (cbm_ini_rework_wake_on_damage != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi105.spl~ ~override/spwi105.spl~
       WRITE_LONG 0x50 12191
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70063 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70065 END
   END
   COPY ~chriz-bg-magic/res/spwi106.spl~ ~override/spwi106.spl~
     WRITE_LONG 0x50 6622
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70064 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70066 END
   ACTION_IF (cbm_ini_rework_wake_on_damage != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi116.spl~ ~override/spwi116.spl~
       WRITE_LONG 0x50 12172
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70176 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70179 END
       WRITE_LONG 0x396 cbm_state_SLEEP_IMMUNITY
       WRITE_LONG 0x516 cbm_state_SLEEP_IMMUNITY
       WRITE_LONG 0x696 cbm_state_SLEEP_IMMUNITY
@@ -2953,7 +3057,7 @@ BEGIN
   ACTION_IF (cbm_ini_rework_chromatic_orb != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi118.spl~ ~override/spwi118.spl~
       WRITE_LONG 0x50 12174
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70075 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70077 END
       WRITE_LONG 0x31a cbm_stat_212
       WRITE_LONG 0x5ea cbm_prot_131_1_4
       WRITE_LONG 0x646 cbm_state_STUN_IMMUNITY
@@ -2962,12 +3066,12 @@ BEGIN
   ACTION_IF (cbm_ini_rework_mirror_image != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi120.spl~ ~override/spwi120.spl~
       WRITE_LONG 0x50 25867
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70177 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70180 END
   END
   COPY ~chriz-bg-magic/res/spwi124.spl~ ~override/spwi124.spl~
   COPY ~chriz-bg-magic/res/spwi125.spl~ ~override/spwi125.spl~
     WRITE_LONG 0x50 38587
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70178 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70181 END
     WRITE_LONG 0x192 cbm_prot_118_0_3
     WRITE_LONG 0x1ee cbm_state_PANIC_IMMUNITY
     WRITE_LONG 0x372 cbm_prot_118_0_3
@@ -2984,7 +3088,7 @@ BEGIN
     WRITE_LONG 0xd2e cbm_state_PANIC_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi201.spl~ ~override/spwi201.spl~
     WRITE_LONG 0x50 6619
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70076 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70078 END
     WRITE_LONG 0x3aa cbm_stat_227
     WRITE_LONG 0x43a cbm_state_CBM_BONUS_TYPED
     WRITE_LONG 0x49a cbm_state_CBM_BONUS_TYPED
@@ -3115,10 +3219,10 @@ BEGIN
     WRITE_LONG 0xce cbm_state_PANIC_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi206.spl~ ~override/spwi206.spl~
     WRITE_LONG 0x50 2969
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70084 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70086 END
   COPY ~chriz-bg-magic/res/spwi209.spl~ ~override/spwi209.spl~
     WRITE_LONG 0x50 12171
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70085 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70087 END
     WRITE_LONG 0x252 cbm_state_CBM_BONUS_TYPED
     WRITE_LONG 0x2b2 cbm_state_CBM_BONUS_TYPED
     WRITE_LONG 0x312 cbm_state_CBM_BONUS_TYPED
@@ -3128,17 +3232,17 @@ BEGIN
   ACTION_IF (cbm_ini_rework_mirror_image != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi212.spl~ ~override/spwi212.spl~
       WRITE_LONG 0x50 12142
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70179 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70182 END
   END
   COPY ~chriz-bg-magic/res/spwi213.spl~ ~override/spwi213.spl~
     WRITE_LONG 0x50 12181
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70086 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70088 END
     WRITE_LONG 0x15e cbm_state_MINOR_GLOBE
   ACTION_IF (cbm_ini_strength_floors != 0) BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/spwi214.spl~ ~override/spwi214.spl~
       WRITE_LONG 0x50 12197
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70087 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70089 END
       WRITE_LONG 0x3aa cbm_state_CBM_STR_FLOOR
       WRITE_LONG 0x46a cbm_state_BUFF_ENHANCEMENT
       WRITE_LONG 0x5ba cbm_state_CBM_STR_FLOOR
@@ -3179,7 +3283,7 @@ BEGIN
       PRINT ~chriz-bg-magic: spwi214.spl is written without its new rule, which needs EEex.~
     COPY ~chriz-bg-magic/res/without-eeex/spwi214.spl~ ~override/spwi214.spl~
       WRITE_LONG 0x50 12197
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70221 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70224 END
       WRITE_LONG 0x43a cbm_state_BUFF_ENHANCEMENT
       WRITE_LONG 0x61a cbm_state_BUFF_ENHANCEMENT
       WRITE_LONG 0x7fa cbm_state_BUFF_ENHANCEMENT
@@ -3202,7 +3306,7 @@ BEGIN
   END
   COPY ~chriz-bg-magic/res/spwi215.spl~ ~override/spwi215.spl~
     WRITE_LONG 0x50 12184
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70088 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70090 END
     WRITE_LONG 0x27e cbm_state_MINOR_GLOBE
     WRITE_LONG 0x2ae cbm_state_WEB_IMMUNITY
     WRITE_LONG 0x30e cbm_state_CBM_WEBBED
@@ -3210,22 +3314,30 @@ BEGIN
   ACTION_IF (cbm_ini_rework_wake_on_damage != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi220.spl~ ~override/spwi220.spl~
       WRITE_LONG 0x50 7481
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70055 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70057 END
       WRITE_LONG 0x18e cbm_state_SLEEP_IMMUNITY
   END
   ACTION_IF (cbm_ini_rework_mirror_image != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi298.spl~ ~override/spwi298.spl~
   END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND cbm_ini_group_dispel_system != 0) BEGIN
   COPY ~chriz-bg-magic/res/spwi302.spl~ ~override/spwi302.spl~
     WRITE_LONG 0x50 12145
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70180 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70183 END
+    WRITE_LONG 0x18e cbm_state_CBM_DISPEL_SCREEN
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: spwi302.spl is written without its new rule (without EEex or with group_dispel_system = 0).~
+  COPY ~chriz-bg-magic/res/without-eeex/spwi302.spl~ ~override/spwi302.spl~
+    WRITE_LONG 0x50 12145
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70228 END
     WRITE_LONG 0x21e cbm_state_CBM_DISPEL_SCREEN
+  END
   COPY ~chriz-bg-magic/res/spwi304.spl~ ~override/spwi304.spl~
     WRITE_LONG 0x50 12177
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70181 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70184 END
   COPY ~chriz-bg-magic/res/spwi305.spl~ ~override/spwi305.spl~
     WRITE_LONG 0x50 12193
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70182 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70185 END
     WRITE_LONG 0x2f6 cbm_state_HASTE_IMMUNITY
     WRITE_LONG 0x35a cbm_Slow
     WRITE_LONG 0x386 cbm_state_HASTE_IMMUNITY
@@ -3294,16 +3406,16 @@ BEGIN
     WRITE_LONG 0x24ea cbm_Haste
   COPY ~chriz-bg-magic/res/spwi307.spl~ ~override/spwi307.spl~
     WRITE_LONG 0x8 12019
-    PATCH_IF cbm_english BEGIN SAY 0x8 @70040 END
+    PATCH_IF cbm_english BEGIN SAY 0x8 @70042 END
     WRITE_LONG 0x50 32429
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70041 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70043 END
     WRITE_SHORT 0x98 cbm_proj_cbminv10
   COPY ~chriz-bg-magic/res/spwi308.spl~ ~override/spwi308.spl~
     WRITE_LONG 0x50 12179
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70042 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70044 END
   COPY ~chriz-bg-magic/res/spwi312.spl~ ~override/spwi312.spl~
     WRITE_LONG 0x50 12196
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70183 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70186 END
     WRITE_LONG 0x9e cbm_state_SLOW_IMMUNITY
     WRITE_LONG 0x102 cbm_Haste
   COPY ~chriz-bg-magic/res/spwi312a.spl~ ~override/spwi312a.spl~
@@ -3313,7 +3425,7 @@ BEGIN
   ACTION_IF (cbm_ini_rework_skull_trap != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi313.spl~ ~override/spwi313.spl~
       WRITE_LONG 0x50 17647
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70043 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70045 END
       WRITE_LONG 0x2f6 cbm_state_MINOR_GLOBE
       WRITE_LONG 0x3b6 cbm_state_MINOR_GLOBE
       WRITE_LONG 0x476 cbm_state_MINOR_GLOBE
@@ -3333,7 +3445,7 @@ BEGIN
   END
   COPY ~chriz-bg-magic/res/spwi315.spl~ ~override/spwi315.spl~
     WRITE_LONG 0x50 12144
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70184 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70187 END
     WRITE_LONG 0x7ba cbm_stat_223
     WRITE_LONG 0xd2a cbm_stat_223
     WRITE_LONG 0x129a cbm_stat_223
@@ -3356,7 +3468,7 @@ BEGIN
     WRITE_LONG 0x6f0a cbm_stat_223
   COPY ~chriz-bg-magic/res/spwi318.spl~ ~override/spwi318.spl~
     WRITE_LONG 0x50 10862
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70056 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70058 END
     WRITE_LONG 0x32a cbm_state_BUFF_PRO_SPELLS
     WRITE_LONG 0x50a cbm_state_BUFF_PRO_SPELLS
     WRITE_LONG 0x6ea cbm_state_BUFF_PRO_SPELLS
@@ -3374,13 +3486,21 @@ BEGIN
     WRITE_LONG 0x1d6a cbm_state_BUFF_PRO_SPELLS
     WRITE_LONG 0x1f4a cbm_state_BUFF_PRO_SPELLS
   COPY ~chriz-bg-magic/res/spwi321.spl~ ~override/spwi321.spl~
+  ACTION_IF (FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND cbm_ini_group_dispel_system != 0) BEGIN
   COPY ~chriz-bg-magic/res/spwi326.spl~ ~override/spwi326.spl~
     WRITE_LONG 0x50 45821
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70185 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70188 END
+    WRITE_LONG 0x18e cbm_state_CBM_DISPEL_SCREEN
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: spwi326.spl is written without its new rule (without EEex or with group_dispel_system = 0).~
+  COPY ~chriz-bg-magic/res/without-eeex/spwi326.spl~ ~override/spwi326.spl~
+    WRITE_LONG 0x50 45821
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70229 END
     WRITE_LONG 0x21e cbm_state_CBM_DISPEL_SCREEN
+  END
   COPY ~chriz-bg-magic/res/spwi401.spl~ ~override/spwi401.spl~
     WRITE_LONG 0x50 12166
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70044 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70046 END
     WRITE_LONG 0x166 cbm_state_CONFUSION_IMMUNITY
     WRITE_LONG 0x2b6 cbm_state_CONFUSION_IMMUNITY
     WRITE_LONG 0x406 cbm_state_CONFUSION_IMMUNITY
@@ -3389,7 +3509,7 @@ BEGIN
     WRITE_LONG 0x7f6 cbm_state_CONFUSION_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi403.spl~ ~override/spwi403.spl~
     WRITE_LONG 0x50 25879
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70186 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70189 END
     WRITE_LONG 0x51a cbm_state_BUFF_ENHANCEMENT
     WRITE_LONG 0x54a cbm_state_BUFF_PRO_DAMAGE
     WRITE_LONG 0x57a cbm_state_BLUE_FIRESHIELD
@@ -3467,16 +3587,16 @@ BEGIN
     WRITE_LONG 0x9a2 cbm_state_OTILUKES_RESILIENT_SPHERE
   COPY ~chriz-bg-magic/res/spwi414.spl~ ~override/spwi414.spl~
     WRITE_LONG 0x50 22609
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70050 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70052 END
     WRITE_LONG 0x252 cbm_state_CBM_BONUS_TYPED
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi416.spl~ ~override/spwi416.spl~
       WRITE_LONG 0x50 22322
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70187 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70190 END
   END
   COPY ~chriz-bg-magic/res/spwi418.spl~ ~override/spwi418.spl~
     WRITE_LONG 0x50 25881
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70188 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70191 END
     WRITE_LONG 0x51a cbm_state_BUFF_ENHANCEMENT
     WRITE_LONG 0x54a cbm_state_BUFF_PRO_DAMAGE
     WRITE_LONG 0x57a cbm_state_RED_FIRESHIELD
@@ -3522,48 +3642,48 @@ BEGIN
   COPY ~chriz-bg-magic/res/spwi419.spl~ ~override/spwi419.spl~
   COPY ~chriz-bg-magic/res/spwi420.spl~ ~override/spwi420.spl~
     WRITE_LONG 0x50 25890
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70057 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70059 END
   COPY ~chriz-bg-magic/res/spwi421.spl~ ~override/spwi421.spl~
     WRITE_LONG 0x50 25894
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70058 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70060 END
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi495.spl~ ~override/spwi495.spl~
       WRITE_LONG 0x8 23472
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70189 END
-      SAY 0x50 @70190
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70192 END
+      SAY 0x50 @70193
   END
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi496.spl~ ~override/spwi496.spl~
       WRITE_LONG 0x8 23471
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70191 END
-      SAY 0x50 @70192
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70194 END
+      SAY 0x50 @70195
   END
   COPY ~chriz-bg-magic/res/spwi502.spl~ ~override/spwi502.spl~
     WRITE_LONG 0x50 12175
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70045 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70047 END
     WRITE_LONG 0x12e cbm_state_DEATH_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi503.spl~ ~override/spwi503.spl~
     WRITE_LONG 0x50 12176
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70193 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70196 END
   COPY ~chriz-bg-magic/res/spwi508.spl~ ~override/spwi508.spl~
     WRITE_LONG 0x50 22611
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70194 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70197 END
     WRITE_LONG 0xee cbm_state_CONFUSION_IMMUNITY
     WRITE_LONG 0x35e cbm_state_CONFUSION_IMMUNITY
     WRITE_LONG 0x5ce cbm_state_CONFUSION_IMMUNITY
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi510.spl~ ~override/spwi510.spl~
       WRITE_LONG 0x8 25912
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70059 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70061 END
       WRITE_BYTE 0x27 cbm_DispelScreen
       WRITE_LONG 0x50 25913
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70060 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70062 END
       WRITE_LONG 0x102 cbm_state_CBM_DISPEL_SCREEN
-      WRITE_LONG 0x1c2 cbm_stat_214
+      WRITE_LONG 0x1f2 cbm_stat_214
   END
   COPY ~chriz-bg-magic/res/spwi511.spl~ ~override/spwi511.spl~
     WRITE_LONG 0x50 7607
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70195 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70198 END
     WRITE_LONG 0x5ea cbm_state_BUFF_PRO_WEAPONS
     WRITE_LONG 0x61a cbm_state_PROTECTION_FROM_NORMAL_WEAPONS
     WRITE_LONG 0x9da cbm_state_BUFF_PRO_WEAPONS
@@ -3590,87 +3710,87 @@ BEGIN
     WRITE_LONG 0x316a cbm_state_PROTECTION_FROM_NORMAL_WEAPONS
   COPY ~chriz-bg-magic/res/spwi513.spl~ ~override/spwi513.spl~
     WRITE_LONG 0x50 25915
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70196 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70199 END
     WRITE_LONG 0xce cbm_state_CBM_DISPEL_SCREEN
   COPY ~chriz-bg-magic/res/spwi513b.spl~ ~override/spwi513b.spl~
   COPY ~chriz-bg-magic/res/spwi513c.spl~ ~override/spwi513c.spl~
     WRITE_LONG 0xa2 cbm_DispelScreen
   COPY ~chriz-bg-magic/res/spwi514.spl~ ~override/spwi514.spl~
     WRITE_LONG 0x50 29221
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70061 END
-    SAY 0x316 @70197
-    SAY 0x406 @70198
-    SAY 0x526 @70199
-    SAY 0x646 @70200
-    SAY 0x766 @70201
-    SAY 0x886 @70202
-    SAY 0x9a6 @70203
-    SAY 0xac6 @70204
-    SAY 0xbe6 @70205
-    SAY 0xd06 @70206
-    SAY 0xe26 @70207
-    SAY 0xf46 @70208
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70063 END
+    SAY 0x316 @70200
+    SAY 0x406 @70201
+    SAY 0x526 @70202
+    SAY 0x646 @70203
+    SAY 0x766 @70204
+    SAY 0x886 @70205
+    SAY 0x9a6 @70206
+    SAY 0xac6 @70207
+    SAY 0xbe6 @70208
+    SAY 0xd06 @70209
+    SAY 0xe26 @70210
+    SAY 0xf46 @70211
   COPY ~chriz-bg-magic/res/spwi515.spl~ ~override/spwi515.spl~
     WRITE_LONG 0x50 25922
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70062 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70064 END
     WRITE_SHORT 0x98 cbm_proj_cbmoracl
   COPY ~chriz-bg-magic/res/spwi516.spl~ ~override/spwi516.spl~
     WRITE_LONG 0x50 24799
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70209 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70212 END
   COPY ~chriz-bg-magic/res/spwi519.spl~ ~override/spwi519.spl~
     WRITE_LONG 0x50 26229
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70210 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70213 END
   COPY ~chriz-bg-magic/res/spwi519b.spl~ ~override/spwi519b.spl~
   COPY ~chriz-bg-magic/res/spwi520.spl~ ~override/spwi520.spl~
     WRITE_LONG 0x50 24800
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70211 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70214 END
   COPY ~chriz-bg-magic/res/spwi521.spl~ ~override/spwi521.spl~
     WRITE_LONG 0x50 24797
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70212 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70215 END
   COPY ~chriz-bg-magic/res/spwi523d.spl~ ~override/spwi523d.spl~
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi590.spl~ ~override/spwi590.spl~
       WRITE_LONG 0x8 31671
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70059 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70061 END
   END
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi591.spl~ ~override/spwi591.spl~
       WRITE_LONG 0x8 31673
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70059 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70061 END
   END
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi592.spl~ ~override/spwi592.spl~
       WRITE_LONG 0x8 31677
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70059 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70061 END
   END
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi593.spl~ ~override/spwi593.spl~
       WRITE_LONG 0x8 31678
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70059 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70061 END
   END
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi594.spl~ ~override/spwi594.spl~
       WRITE_LONG 0x8 31675
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70059 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70061 END
   END
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi595.spl~ ~override/spwi595.spl~
       WRITE_LONG 0x8 31676
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70059 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70061 END
   END
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi596.spl~ ~override/spwi596.spl~
       WRITE_LONG 0x8 31672
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70059 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70061 END
   END
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi597.spl~ ~override/spwi597.spl~
       WRITE_LONG 0x8 31674
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70059 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70061 END
   END
   COPY ~chriz-bg-magic/res/spwi603.spl~ ~override/spwi603.spl~
     WRITE_LONG 0x50 7808
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70213 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70216 END
     WRITE_LONG 0x572 cbm_state_BUFF_ENHANCEMENT
     WRITE_LONG 0x5a2 cbm_state_TENSERS_TRANSFORMATION
     WRITE_LONG 0x9f2 cbm_state_BUFF_ENHANCEMENT
@@ -3692,31 +3812,31 @@ BEGIN
   ACTION_IF (cbm_ini_rework_death_spell != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi605.spl~ ~override/spwi605.spl~
       WRITE_LONG 0x50 7918
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70214 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70217 END
   END
   ACTION_IF (cbm_ini_rework_pierce_magic != 0) BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/spwi608.spl~ ~override/spwi608.spl~
       WRITE_LONG 0x50 25935
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70065 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70067 END
     END ELSE BEGIN
       PRINT ~chriz-bg-magic: spwi608.spl stays as it is: its new rule needs EEex.~
     END
   END
   COPY ~chriz-bg-magic/res/spwi609.spl~ ~override/spwi609.spl~
     WRITE_LONG 0x50 25936
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70066 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70068 END
     WRITE_LONG 0x432 cbm_state_CANNOT_TURN_INVISIBLE
   COPY ~chriz-bg-magic/res/spwi612.spl~ ~override/spwi612.spl~
     WRITE_LONG 0x50 7779
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70067 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70069 END
     WRITE_LONG 0x9e cbm_state_SILENCE_IMMUNITY
   ACTION_IF (cbm_ini_rework_improved_haste != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi613.spl~ ~override/spwi613.spl~
       WRITE_LONG 0x8 25937
-      PATCH_IF cbm_english BEGIN SAY 0x8 @70068 END
+      PATCH_IF cbm_english BEGIN SAY 0x8 @70070 END
       WRITE_LONG 0x50 25938
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70069 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70071 END
       WRITE_LONG 0x212 cbm_Slow
       WRITE_LONG 0x272 cbm_Haste
       WRITE_LONG 0x332 cbm_state_CBM_BONUS_TYPED
@@ -3756,51 +3876,51 @@ BEGIN
   END
   COPY ~chriz-bg-magic/res/spwi614.spl~ ~override/spwi614.spl~
     WRITE_LONG 0x50 7622
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70070 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70072 END
   COPY ~chriz-bg-magic/res/spwi616.spl~ ~override/spwi616.spl~
     WRITE_LONG 0x50 25941
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70215 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70218 END
     WRITE_LONG 0xfe cbm_state_DISINTEGRATE_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi617.spl~ ~override/spwi617.spl~
     WRITE_LONG 0x50 25943
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70071 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70073 END
   COPY ~chriz-bg-magic/res/spwi620.spl~ ~override/spwi620.spl~
     WRITE_LONG 0x50 24838
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70072 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70074 END
   COPY ~chriz-bg-magic/res/spwi621.spl~ ~override/spwi621.spl~
     WRITE_LONG 0x50 24840
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70073 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70075 END
   COPY ~chriz-bg-magic/res/spwi622.spl~ ~override/spwi622.spl~
     WRITE_LONG 0x50 24842
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70074 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70076 END
   COPY ~chriz-bg-magic/res/spwi704.spl~ ~override/spwi704.spl~
   COPY ~chriz-bg-magic/res/spwi705.spl~ ~override/spwi705.spl~
   ACTION_IF (cbm_ini_rework_gate_fiends != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi707.spl~ ~override/spwi707.spl~
       WRITE_LONG 0x50 17348
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70077 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70079 END
   END
   COPY ~chriz-bg-magic/res/spwi708.spl~ ~override/spwi708.spl~
     WRITE_LONG 0x50 7613
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70078 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70080 END
     WRITE_LONG 0x4c2 cbm_state_BUFF_PRO_WEAPONS
     WRITE_LONG 0x4f2 cbm_state_MANTLE
   COPY ~chriz-bg-magic/res/spwi710.spl~ ~override/spwi710.spl~
     WRITE_LONG 0x50 25952
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70079 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70081 END
   COPY ~chriz-bg-magic/res/spwi711.spl~ ~override/spwi711.spl~
     WRITE_LONG 0x50 25954
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70080 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70082 END
   COPY ~chriz-bg-magic/res/spwi712.spl~ ~override/spwi712.spl~
     WRITE_LONG 0x50 25959
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70081 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70083 END
   COPY ~chriz-bg-magic/res/spwi713.spl~ ~override/spwi713.spl~
     WRITE_LONG 0x50 7672
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70082 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70084 END
     WRITE_LONG 0x9e cbm_state_DEATH_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi715.spl~ ~override/spwi715.spl~
     WRITE_LONG 0x50 7782
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70083 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70085 END
     WRITE_LONG 0xd2 cbm_prot_131_1_4
     WRITE_LONG 0xfe cbm_state_STUN_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi802.spl~ ~override/spwi802.spl~
@@ -3808,14 +3928,14 @@ BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/spwi804.spl~ ~override/spwi804.spl~
       WRITE_LONG 0x50 26235
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70216 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70219 END
     END ELSE BEGIN
       PRINT ~chriz-bg-magic: spwi804.spl stays as it is: its new rule needs EEex.~
     END
   END
   COPY ~chriz-bg-magic/res/spwi805.spl~ ~override/spwi805.spl~
     WRITE_LONG 0x50 26242
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70089 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70091 END
     WRITE_LONG 0x262 cbm_DispelScreen
     WRITE_LONG 0x3b2 cbm_DispelScreen
     WRITE_LONG 0x502 cbm_DispelScreen
@@ -3824,34 +3944,34 @@ BEGIN
   ACTION_IF (cbm_ini_rework_gate_fiends != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi807.spl~ ~override/spwi807.spl~
       WRITE_LONG 0x50 17361
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70090 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70092 END
   END
   COPY ~chriz-bg-magic/res/spwi808.spl~ ~override/spwi808.spl~
     WRITE_LONG 0x50 7618
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70091 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70093 END
     WRITE_LONG 0x4f2 cbm_state_BUFF_PRO_WEAPONS
     WRITE_LONG 0x522 cbm_state_IMPROVED_MANTLE
   COPY ~chriz-bg-magic/res/spwi809.spl~ ~override/spwi809.spl~
     WRITE_LONG 0x50 26244
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70092 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70094 END
   COPY ~chriz-bg-magic/res/spwi810.spl~ ~override/spwi810.spl~
     WRITE_LONG 0x50 7664
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70093 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70095 END
   COPY ~chriz-bg-magic/res/spwi811.spl~ ~override/spwi811.spl~
     WRITE_LONG 0x50 17362
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70094 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70096 END
     WRITE_LONG 0xee cbm_state_PANIC_IMMUNITY
     WRITE_LONG 0x23e cbm_state_PANIC_IMMUNITY
     WRITE_LONG 0x38e cbm_state_PANIC_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi812.spl~ ~override/spwi812.spl~
     WRITE_LONG 0x50 7680
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70217 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70220 END
   COPY ~chriz-bg-magic/res/spwi815.spl~ ~override/spwi815.spl~
     WRITE_LONG 0x50 7784
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70095 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70097 END
   COPY ~chriz-bg-magic/res/spwi816.spl~ ~override/spwi816.spl~
     WRITE_LONG 0x50 39957
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70102 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70104 END
     WRITE_LONG 0x122 cbm_prot_131_1_4
     WRITE_LONG 0x14e cbm_state_STUN_IMMUNITY
     WRITE_LONG 0x302 cbm_prot_131_1_4
@@ -3860,47 +3980,47 @@ BEGIN
     WRITE_LONG 0x50e cbm_state_STUN_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi817.spl~ ~override/spwi817.spl~
     WRITE_LONG 0x50 39967
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70101 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70103 END
     WRITE_LONG 0x9e cbm_state_DEATH_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi903.spl~ ~override/spwi903.spl~
     WRITE_LONG 0x50 26315
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70096 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70098 END
     WRITE_LONG 0x162 cbm_DispelScreen
   ACTION_IF (cbm_ini_rework_gate_fiends != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi905.spl~ ~override/spwi905.spl~
       WRITE_LONG 0x50 17352
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70097 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70099 END
   END
   COPY ~chriz-bg-magic/res/spwi907.spl~ ~override/spwi907.spl~
     WRITE_LONG 0x50 7620
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70098 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70100 END
     WRITE_LONG 0x552 cbm_state_BUFF_PRO_WEAPONS
     WRITE_LONG 0x582 cbm_state_ABSOLUTE_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi908.spl~ ~override/spwi908.spl~
     WRITE_LONG 0x50 26330
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70099 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70101 END
   COPY ~chriz-bg-magic/res/spwi912.spl~ ~override/spwi912.spl~
     WRITE_LONG 0x50 18140
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70100 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70102 END
     WRITE_LONG 0x9e cbm_state_DEATH_IMMUNITY
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi916.spl~ ~override/spwi916.spl~
       WRITE_LONG 0x50 26362
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70218 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70221 END
   END
   ACTION_IF (cbm_ini_rework_celestials != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi923.spl~ ~override/spwi923.spl~
       WRITE_LONG 0x50 63232
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70219 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70222 END
       WRITE_LONG 0x54 63232
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70219 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70222 END
   END
   ACTION_IF (cbm_ini_rework_celestials != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi924.spl~ ~override/spwi924.spl~
       WRITE_LONG 0x50 63237
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70220 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70223 END
       WRITE_LONG 0x54 63237
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70220 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70223 END
   END
   COPY ~chriz-bg-magic/res/spwi954.spl~ ~override/spwi954.spl~
     WRITE_LONG 0xa2 cbm_state_MAJOR_GLOBE
@@ -4037,6 +4157,7 @@ BEGIN
   LAF cbmagic_text_to_scrolls STR_VAR spell = ~cbmsma~ END
   LAF cbmagic_text_to_scrolls STR_VAR spell = ~cbmsmat~ END
   LAF cbmagic_text_to_scrolls STR_VAR spell = ~cbmwater~ END
+  LAF cbmagic_text_to_scrolls STR_VAR spell = ~spcl231~ END
   LAF cbmagic_text_to_scrolls STR_VAR spell = ~spcl237~ END
   ACTION_IF (cbm_ini_rework_celestials != 0) BEGIN
     LAF cbmagic_text_to_scrolls STR_VAR spell = ~spcl923~ END

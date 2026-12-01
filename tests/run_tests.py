@@ -24,6 +24,7 @@ import test_site_catalog  # noqa: E402,F401
 import test_ini  # noqa: E402,F401
 import test_block_a  # noqa: E402,F401
 import test_sound  # noqa: E402,F401
+import test_dispel_system  # noqa: E402,F401
 from harness import TESTS  # noqa: E402
 
 

@@ -1,0 +1,90 @@
+{
+ "format": "spl",
+ "header": {
+  "signature": "SPL V1  ",
+  "name": {
+   "text": "Lesser Breach"
+  },
+  "name_identified": 9999999,
+  "sound": "CAS_M02",
+  "flags": 1536,
+  "type": 1,
+  "exclusion": 8192,
+  "animation": 12,
+  "min_level": 0,
+  "school": 1,
+  "min_strength": 0,
+  "sectype": 0,
+  "unused_28": "000000000000000000000000",
+  "level": 3,
+  "stack": 1,
+  "icon": "SPWI513C",
+  "lore": 0,
+  "ground_icon": "",
+  "weight": 0,
+  "description": {
+   "text": "Lesser Breach\n(Abjuration)\n\nLevel: 3\nRange: 40 ft.\nDuration: Instant\nCasting Time: 3\nArea of Effect: 1 creature\nSaving Throw: None\n\nWhen this spell is cast upon a target creature, it removes the highest-level active combat protection group of 6th level or lower (such as Protection From Magical Weapons, Stoneskin, Iron Skins, Spirit Armor, Ghost Armor, Armor, or Protection From Normal Missiles). Higher-level mantle protections of 7th level or above (Mantle, Improved Mantle, and Absolute Immunity), specific elemental protections, and spell protections are unaffected. The target's Magic Resistance does not affect this spell, and it cannot be blocked by Spell Shield. A Dispelling Screen absorbs the spell: the screen dissipates, and the target keeps its other protections."
+  },
+  "description_identified": 9999999,
+  "description_icon": "",
+  "enchantment": 0
+ },
+ "casting": [],
+ "abilities": [
+  {
+   "form": 1,
+   "ability_flags": 0,
+   "location": 2,
+   "icon": "SPWI513B",
+   "target": 1,
+   "target_count": 0,
+   "range": 40,
+   "min_level": 1,
+   "casting_time": 3,
+   "unused_14": "00000600000000000100",
+   "charges": 1,
+   "charge_depletion": 1,
+   "projectile": 221,
+   "effects": [
+    {
+     "opcode": 146,
+     "target": 2,
+     "power": 3,
+     "p1": 0,
+     "p2": 1,
+     "timing": 1,
+     "dispel": 0,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBMLBRB",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 326,
+     "target": 2,
+     "power": 3,
+     "p1": {
+      "state": "CBM_DISPEL_SCREEN"
+     },
+     "p2": 110,
+     "timing": 1,
+     "dispel": 0,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHDSRM",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    }
+   ]
+  }
+ ]
+}

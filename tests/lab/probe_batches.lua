@@ -716,6 +716,201 @@ function P.pro_cone_info(list)
     return out
 end
 
+function P.targets_with_op(key, targetOp)
+    local members = {}
+    for i = 0, 5 do local p = party(i); if p then members[p.m_id] = true end end
+    local out = {}
+    for _, s in ipairs(sprites()) do
+        if not members[s.m_id] and (EEex_Sprite_GetName(s) == key or s.m_scriptName:get():lower() == key:lower()) then
+            local has = false
+            EEex_Utility_IterateCPtrList(s.m_timedEffectList, function(e)
+                if e.m_effectId == targetOp then has = true return true end
+            end)
+            out[#out + 1] = { id = s.m_id, has_op = has }
+        end
+    end
+    return out
+end
+
+function P.dispel_meta(lesserRes)
+    local h231 = EEex_Resource_Demand("SPCL231", "SPL")
+    local inqAbs = {}
+    if h231 then
+        local p = EEex_UDToPtr(h231)
+        local ab_off = EEex_Read32(p + 0x64)
+        local ab_cnt = EEex_ReadU16(p + 0x68)
+        local fx_off = EEex_Read32(p + 0x6A)
+        for a = 0, ab_cnt - 1 do
+            local ap = p + ab_off + a * 0x28
+            local minLvl = EEex_ReadU16(ap + 0x10)
+            local proj = EEex_ReadU16(ap + 0x26)
+            local fx_cnt = EEex_ReadU16(ap + 0x1E)
+            local fx_idx = EEex_ReadU16(ap + 0x20)
+            local p1 = nil
+            for i = 0, fx_cnt - 1 do
+                local ep = p + fx_off + (fx_idx + i) * 0x30
+                if EEex_ReadU16(ep) == 402 then
+                    p1 = EEex_Read32(ep + 0x04)
+                    break
+                end
+            end
+            inqAbs[#inqAbs + 1] = { min_level = minLvl, proj = proj, p1 = p1 }
+        end
+    end
+    local harow = EEex_Resource_Demand("AROW07", "ITM")
+    local arowPrice, arowOp402 = nil, false
+    if harow then
+        local p = EEex_UDToPtr(harow)
+        arowPrice = EEex_Read32(p + 0x34)
+        local ab_off = EEex_Read32(p + 0x64)
+        local ab_cnt = EEex_ReadU16(p + 0x68)
+        local fx_off = EEex_Read32(p + 0x6A)
+        if ab_cnt >= 1 then
+            local fx_cnt = EEex_ReadU16(p + ab_off + 0x1E)
+            local fx_idx = EEex_ReadU16(p + ab_off + 0x20)
+            for i = 0, fx_cnt - 1 do
+                if EEex_ReadU16(p + fx_off + (fx_idx + i) * 0x30) == 402 then
+                    arowOp402 = true
+                end
+            end
+        end
+    end
+    local hlb = lesserRes and EEex_Resource_Demand(lesserRes, "SPL")
+    local lbInfo = nil
+    if hlb then
+        local p = EEex_UDToPtr(hlb)
+        local ab_off = EEex_Read32(p + 0x64)
+        lbInfo = {
+            level = EEex_Read32(p + 0x34),
+            sectype = EEex_ReadU8(p + 0x27),
+            ct = EEex_ReadU16(p + ab_off + 0x12),
+        }
+    end
+    return {
+        has_module = type(CBMDispel) == "table",
+        has_entry_disp = type(CBMDISP) == "function",
+        has_entry_arow = type(CBMAROW) == "function",
+        has_entry_lbrc = type(CBMLBRC) == "function",
+        chance_10_10 = CBMDispel and CBMDispel.dispelChance(10, 10) or nil,
+        chance_20_6 = CBMDispel and CBMDispel.dispelChance(20, 6) or nil,
+        chance_1_10 = CBMDispel and CBMDispel.dispelChance(1, 10) or nil,
+        chance_10_0 = CBMDispel and CBMDispel.dispelChance(10, 0) or nil,
+        spcl231_count = #inqAbs,
+        spcl231_l1 = inqAbs[1],
+        spcl231_l20 = inqAbs[20],
+        spcl231_l30 = inqAbs[30],
+        arow_price = arowPrice,
+        arow_op402 = arowOp402,
+        lesser_breach = lbInfo,
+    }
+end
+
+function P.clear_all_scripts(key)
+    local s = named(key)
+    if not s then return false end
+    for lvl = 0, 7 do
+        if EEex_AIBase_SetScriptLevelResRef then
+            EEex_AIBase_SetScriptLevelResRef(s, lvl, "", false)
+        end
+    end
+    return true
+end
+
+function P.shoot_single_arrow(shooterKey, item, targetDv)
+    local s = assert(named(shooterKey), "missing shooter: " .. tostring(shooterKey))
+    EEex_GameObject_ApplyEffect(s, {
+        effectID = 54, effectAmount = -20, dwFlags = 1, durationType = 0, duration = 60,
+        sourceID = s.m_id, sourceTarget = s.m_id,
+    })
+    local tgt = targetDv and ('"' .. targetDv .. '"') or "NearestEnemyOf(Myself)"
+    EEex_Action_QueueResponseStringOnAIBase(
+        string.format('XEquipItem("%s",Myself,SLOT_AMMO0,EQUIP) FillSlot(SLOT_AMMO0) EquipRanged() Attack(%s)', item, tgt),
+        s)
+    return true
+end
+
+function P.make_enemy(key)
+    local s = assert(named(key), "missing sprite: " .. tostring(key))
+    EEex_Action_QueueResponseStringOnAIBase('ChangeEnemyAlly(Myself,ENEMY)', s)
+    s.m_typeAI.m_EnemyAlly = 255
+    return s.m_typeAI.m_EnemyAlly
+end
+
+function P.give_arrow(shooterKey, item)
+    local s = assert(named(shooterKey), "missing shooter: " .. tostring(shooterKey))
+    EEex_Action_QueueResponseStringOnAIBase(string.format('CreateItem("%s",1,0,0)', item), s)
+    return true
+end
+
+function P.equip_arrow(shooterKey, item)
+    local s = assert(named(shooterKey), "missing shooter: " .. tostring(shooterKey))
+    EEex_Action_QueueResponseStringOnAIBase(string.format('XEquipItem("%s",Myself,SLOT_AMMO0,EQUIP)', item), s)
+    EEex_Action_QueueResponseStringOnAIBase('FillSlot(SLOT_AMMO0)', s)
+    return true
+end
+
+function P.fire_arrow_at_nearest(shooterKey)
+    local s = assert(named(shooterKey), "missing shooter: " .. tostring(shooterKey))
+    if worldScreen:CheckIfPaused() then
+        EEex_GameState_TogglePause()
+    end
+    EEex_Action_QueueResponseStringOnAIBase('EquipRanged()', s)
+    EEex_Action_QueueResponseStringOnAIBase('Attack(NearestEnemyOf(Myself))', s)
+    return true
+end
+
+function P.stop_actions(key)
+    local s = assert(named(key), "missing sprite: " .. tostring(key))
+    EEex_Action_QueueResponseStringOnAIBase('ClearActions(Myself)', s)
+    return true
+end
+
+function P.remove_creature(key)
+    local s = named(key)
+    if not s then return false end
+    EEex_GameObject_ApplyEffect(s, { effectID = 168, durationType = 1, sourceID = s.m_id, sourceTarget = s.m_id })
+    return true
+end
+
+function P.prep_mgketg_archer(dx, dy)
+    local s = named("mgketg02")
+    if not s then return false end
+    for lvl = 0, 7 do
+        if EEex_AIBase_SetScriptLevelResRef then
+            EEex_AIBase_SetScriptLevelResRef(s, lvl, "", false)
+        end
+    end
+    s.m_typeAI.m_EnemyAlly = 2
+    local p0 = party(0)
+    local acts = {
+        'ChangeAIScript("",OVERRIDE)',
+        'ChangeAIScript("",CLASS)',
+        'ChangeAIScript("",RACE)',
+        'ChangeAIScript("",GENERAL)',
+        'ChangeAIScript("",DEFAULT)',
+        'ChangeEnemyAlly(Myself,ALLY)',
+        'DestroyItem("AX1H01")',
+        'DestroyItem("AROW09")',
+        'DestroyItem("AROW07")',
+        'DestroyItem("AROW01")',
+        string.format('JumpToPoint([%d.%d])', p0.m_pos.x + dx, p0.m_pos.y + dy),
+    }
+    for _, act in ipairs(acts) do
+        EEex_Action_QueueResponseStringOnAIBase(act, s)
+    end
+    EEex_GameObject_ApplyEffect(s, { effectID = 208, effectAmount = 1, durationType = 0, duration = 600, sourceID = s.m_id, sourceTarget = s.m_id })
+    EEex_GameObject_ApplyEffect(s, { effectID = 54, effectAmount = -20, dwFlags = 1, durationType = 0, duration = 600, sourceID = s.m_id, sourceTarget = s.m_id })
+    return true
+end
+
+function P.set_ea(key, eaVal)
+    local s = assert(named(key), "missing sprite: " .. tostring(key))
+    local map = { ENEMY = 255, NEUTRAL = 128, ALLY = 2 }
+    local val = type(eaVal) == "number" and eaVal or assert(map[tostring(eaVal):upper()], "bad ea: " .. tostring(eaVal))
+    s.m_typeAI.m_EnemyAlly = val
+    return s.m_typeAI.m_EnemyAlly
+end
+
 CBMP.snd_calls = CBMP.snd_calls or {}
 
 function P.sound_hook_info()

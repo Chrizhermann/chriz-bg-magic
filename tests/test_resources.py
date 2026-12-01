@@ -156,10 +156,11 @@ def check_every_resource(g, derived=()):
     `derived`: files an install rightly builds from the spells of the game it finds."""
     numbers = Numbers(g)
     eeex = g.file("override/M___EEex.lua") is not None
+    derived_set = {"lich.itm", *derived}
     wrong = []
     alternatives = definitions(ALT)
     for name, defn in {**alternatives, **definitions()}.items():
-        if name in derived or (name in build_resources.NEEDS_EEEX and not eeex):
+        if name in derived_set or (name in build_resources.NEEDS_EEEX and not eeex):
             continue
         folder = ""
         if name in alternatives and not eeex:
@@ -172,8 +173,18 @@ def check_every_resource(g, derived=()):
         if actual != expected:
             wrong.append(f"{name}: {differs(expected, actual)}")
     check(not wrong, f"{len(wrong)} resources differ from defs/: {wrong[:12]}")
+    if "lich.itm" not in derived:
+        lich_bytes = g.file("override/lich.itm")
+        check(lich_bytes is not None, "lich.itm is not in override")
+        fx_off = struct.unpack_from("<I", lich_bytes, 0x6A)[0]
+        eq_first, eq_cnt = struct.unpack_from("<HH", lich_bytes, 0x6E)
+        lich_fx = [ie.unpack_fx(lich_bytes, fx_off + (eq_first + i) * 48) for i in range(eq_cnt)]
+        check(sorted(e["p1"] for e in lich_fx if e["opcode"] == 102) == [1, 2, 3, 4],
+              f"lich.itm op102 levels mismatch: {[e['p1'] for e in lich_fx if e['opcode'] == 102]}")
+        check(not any(e["opcode"] == 206 and e["resource"] in ("SPWI513", "SPWI513B", "SPWI513C", "SPWISH26", "SPWISH38")
+                      for e in lich_fx), "lich.itm blocks Breach")
     for path in sorted((fg.MOD / "files").iterdir()):
-        if path.name in derived:
+        if path.name in derived_set:
             continue
         actual, shipped = g.file(f"override/{path.name}"), path.read_bytes()
         if path.name in ELEMENTALS and g.lang == "en_US":
