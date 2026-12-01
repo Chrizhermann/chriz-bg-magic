@@ -1,0 +1,108 @@
+// Unified functional-group dispel & Lesser Breach support (lua/M_CBMDIS.lua).
+// Needs EEex for per-group runtime evaluation; without EEex (or when group_dispel_system = 0)
+// the installer keeps M_CBMDIS.lua out and writes the non-EEex opcode 58/230 fallback files.
+
+DEFINE_ACTION_FUNCTION cbmagic_dispel_runtime
+BEGIN
+  OUTER_SET _group_dispel = (VARIABLE_IS_SET cbm_ini_group_dispel_system) ? cbm_ini_group_dispel_system : 1
+  ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND (_group_dispel != 0) BEGIN
+    OUTER_SET CBM_DISPEL_SCREEN_STATE = IDS_OF_SYMBOL (~splstate~ ~CBM_DISPEL_SCREEN~)
+    OUTER_SET CBM_SECTYPE_HASTE = (0 - 1)
+    OUTER_SET CBM_SECTYPE_SLOW = (0 - 1)
+    ACTION_IF FILE_EXISTS_IN_GAME ~MSECTYPE.2DA~ BEGIN
+      COPY_EXISTING ~MSECTYPE.2DA~ ~override~
+        READ_2DA_ENTRIES_NOW cbm_ms_rows 2
+        SET cbm_ms_base = (0 - 1)
+        FOR (r = 0; r < cbm_ms_rows; ++r) BEGIN
+          READ_2DA_ENTRY_FORMER cbm_ms_rows r 0 ms_name
+          PATCH_IF (~%ms_name%~ STRING_EQUAL_CASE ~None~) AND (cbm_ms_base < 0) BEGIN
+            SET cbm_ms_base = r
+          END ELSE PATCH_IF (cbm_ms_base >= 0) BEGIN
+            PATCH_IF (~%ms_name%~ STRING_EQUAL_CASE ~cbm_Haste~) BEGIN
+              SET CBM_SECTYPE_HASTE = (r - cbm_ms_base)
+            END ELSE PATCH_IF (~%ms_name%~ STRING_EQUAL_CASE ~cbm_Slow~) BEGIN
+              SET CBM_SECTYPE_SLOW = (r - cbm_ms_base)
+            END
+          END
+        END
+      BUT_ONLY
+    END
+
+    ACTION_DEFINE_ASSOCIATIVE_ARRAY cbm_dispel_symbols BEGIN
+      EMOTION_COURAGE   => WIZARD_EMOTION_COURAGE
+      EMOTION_HOPE      => WIZARD_EMOTION_HOPE
+      RIGHTEOUS_WRATH   => CLERIC_RIGHTEOUS_WRATH_OF_THE_FAITHFUL
+      BLOOD_RAGE        => CLERIC_BLOOD_RAGE
+      ANIMAL_RAGE       => CLERIC_ANIMAL_RAGE
+      RECITATION        => CLERIC_RECITATION
+      CURSE             => CLERIC_CURSE
+      UNHOLY_BLIGHT     => CLERIC_UNHOLY_BLIGHT
+      ENTROPY_SHIELD    => CLERIC_ENTROPY_SHIELD
+      PROT_COLD_PRIEST  => CLERIC_CBMAGIC_PROTECTION_FROM_COLD
+      PROT_ACID_PRIEST  => CLERIC_CBMAGIC_PROTECTION_FROM_ACID
+      MASS_REGEN_CBM    => CLERIC_CBMAGIC_MASS_REGENERATE
+      MASS_REGEN_IWD    => CLERIC_MASS_REGENERATE
+      TROLLISH_FORT     => WIZARD_TROLLISH_FORTITUDE
+      LESSER_BREACH     => WIZARD_CBMAGIC_LESSER_BREACH
+    END
+    ACTION_PHP_EACH cbm_dispel_symbols AS key => sym BEGIN
+      LAF cbmagic_spell_resref STR_VAR symbol = EVAL ~%sym%~ RET res = resref found END
+      ACTION_IF found BEGIN
+        OUTER_SPRINT EVAL ~CBM_RES_%key%~ ~%res%~
+      END ELSE BEGIN
+        OUTER_SPRINT EVAL ~CBM_RES_%key%~ ~~
+      END
+    END
+
+    COPY ~chriz-bg-magic/lua/M_CBMDIS.lua~ ~override/M_CBMDIS.lua~
+      EVALUATE_BUFFER
+  END ELSE BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND (_group_dispel = 0) BEGIN
+      PRINT ~chriz-bg-magic: group_dispel_system disabled; classic opcode 58/230 dispels active.~
+    END ELSE BEGIN
+      PRINT ~chriz-bg-magic: without EEex the group dispel runtime is inactive.~
+    END
+  END
+END
+
+// Place Scroll of Lesser Breach (CBMSLBR) in major arcane scroll shops when new_lesser_breach = 1.
+DEFINE_ACTION_FUNCTION cbmagic_lesser_breach_stores
+BEGIN
+  OUTER_SET _new_lb = (VARIABLE_IS_SET cbm_ini_new_lesser_breach) ? cbm_ini_new_lesser_breach : 1
+  ACTION_IF (_new_lb != 0) AND FILE_EXISTS_IN_GAME ~cbmslbr.itm~ BEGIN
+    ACTION_FOR_EACH store IN
+      ~highhedg~ ~sto0703~ ~bdsorcsc~ ~bdbeleg3~ ~scrolls~ ~ribald~
+      ~shop08~ ~trcar04~ ~uddrow25~ ~25spell~ ~25spell2~ ~ribald3~
+    BEGIN
+      ACTION_IF FILE_EXISTS_IN_GAME ~%store%.sto~ BEGIN
+        OUTER_SET already_present = 0
+        COPY_EXISTING ~%store%.sto~ ~override~
+          PATCH_IF (BUFFER_LENGTH >= 0x9c) BEGIN
+            READ_ASCII 0 sig (8)
+            PATCH_IF (~%sig%~ STRING_EQUAL ~STORV1.0~) BEGIN
+              READ_LONG 0x34 sale_off
+              READ_LONG 0x38 sale_cnt
+              PATCH_IF (sale_off >= 0x9c) AND (sale_off + sale_cnt * 0x1c <= BUFFER_LENGTH) BEGIN
+                FOR (i = 0; i < sale_cnt; ++i) BEGIN
+                  READ_ASCII (sale_off + i * 0x1c) item_res (8) NULL
+                  PATCH_IF (~%item_res%~ STRING_EQUAL_CASE ~CBMSLBR~) BEGIN
+                    SET already_present = 1
+                  END
+                END
+              END
+            END ELSE BEGIN
+              SET already_present = 1
+            END
+          END ELSE BEGIN
+            SET already_present = 1
+          END
+        BUT_ONLY
+        ACTION_IF !already_present BEGIN
+          COPY_EXISTING ~%store%.sto~ ~override~
+            ADD_STORE_ITEM ~CBMSLBR~ #1 #0 #0 ~IDENTIFIED~ #2
+          BUT_ONLY
+        END
+      END
+    END
+  END
+END

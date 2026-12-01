@@ -26,7 +26,7 @@
   "ground_icon": "",
   "weight": 0,
   "description": {
-   "text": "Dispelling Screen\n(Abjuration)\n\nLevel: 5\nRange: 0\nDuration: 5 turns\nCasting Time: 5\nArea of Effect: 15-ft. radius\nSaving Throw: None\n\nThis spell wards the caster and nearby allies with a protective screen against magic removal for 5 turns. For each protected creature, the screen absorbs and negates the next Dispel Magic, Remove Magic, or Breach effect that strikes them, lingering briefly for 2 seconds before dissipating. Higher-level magic attacks such as Pierce Shield and Spellstrike tear down Dispelling Screen immediately without being absorbed by it.",
+   "text": "Dispelling Screen\n(Abjuration)\n\nLevel: 5\nRange: 0\nDuration: 5 turns\nCasting Time: 5\nArea of Effect: 15-ft. radius\nSaving Throw: None\n\nThis spell wards the caster and nearby allies with a protective screen against magic removal for 5 turns. For each protected creature, the screen absorbs and negates the next Dispel Magic, Remove Magic, Lesser Breach, Breach, or Arrow of Dispelling effect that strikes them, lingering for 3 seconds before dissipating. Higher-level magic attacks such as Pierce Shield and Spellstrike tear down Dispelling Screen immediately without being absorbed by it.",
    "old": 25913
   },
   "description_identified": 9999999,
@@ -118,6 +118,24 @@
      "prob1": 100,
      "prob2": 0,
      "resource": "SPWI513B",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 206,
+     "target": 2,
+     "power": 5,
+     "p1": -1,
+     "p2": 0,
+     "timing": 0,
+     "dispel": 2,
+     "duration": 300,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBMLBRB",
      "dice": 0,
      "sides": 0,
      "save": 0,

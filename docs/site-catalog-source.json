@@ -1,10 +1,10 @@
 {
   "mod": {
     "name": "Chriz BG Magic",
-    "version": "0.2.3",
+    "version": "0.2.5",
     "targetGames": "BG2:EE & EET 2.7.3.0 (EEex v1.3.1 recommended)",
     "repoUrl": "https://github.com/Chrizhermann/chriz-bg-magic",
-    "releaseUrl": "https://github.com/Chrizhermann/chriz-bg-magic/releases/tag/v0.2.3"
+    "releaseUrl": "https://github.com/Chrizhermann/chriz-bg-magic/releases/tag/v0.2.5"
   },
   "bonusTypes": [
     {
@@ -148,22 +148,21 @@
       "id": "dispelling-screen",
       "direction": "rework",
       "badge": "Discussion · Protections",
-      "title": "Dispelling Screen & Pierce Magic",
+      "title": "Dispelling Screen, Dispel & Breach",
       "spellSlugs": [
         "wizard-dispelling-screen",
+        "wizard-lesser-breach",
         "wizard-breach",
         "wizard-pierce-magic",
         "wizard-lower-resistance"
       ],
-      "summary": "Dispelling Screen replaces Spell Immunity with a 15-ft. party ward that absorbs one Breach or Dispel/Remove Magic.",
+      "summary": "Dispelling Screen replaces Spell Immunity with a 15-ft. party ward that lingers for 3 seconds when absorbing Breach, Lesser Breach, Dispel/Remove Magic, or Arrows of Dispelling.",
       "bullets": [
-        "Dispelling Screen lasts 5 turns; enemy mages whose scripts cast Spell Immunity automatically cast Dispelling Screen instead.",
-        "Pierce Magic strips one spell protection up to 8th level and halves the target's current Magic Resistance (10%–40% for 5 rounds, with EEex); Lower Resistance removes 30% + 1% per level."
+        "Dispel Magic, Remove Magic, and Inquisitor Dispel (1.5x level, enemy-only) roll independently per active buff group (50% base, +/-5% per level difference, 10%-90%, with EEex), while Arrows of Dispelling peel one active group from the outside in.",
+        "Lesser Breach (Level 3) strips one active combat protection group up to 6th level (Mantles 7th+ and Liches stay protected), while Breach (Level 5) reaches Liches even without SCS.",
+        "Pierce Magic strips one spell protection up to 8th level and halves the target's current Magic Resistance (10%-40% for 5 rounds, with EEex); Lower Resistance removes 30% + 1% per level."
       ],
-      "openQuestions": [
-        "Should Dispelling Screen get a brief ~1-second grace window when triggered so a double-dispel sequencer doesn't strip everything at once?",
-        "How should Breach and dispels interact with Entropy Shield once enemy AI uses it?"
-      ]
+      "openQuestions": []
     },
     {
       "id": "typed-stacking",
@@ -204,7 +203,7 @@
       ],
       "summary": "Sleeping and unconscious foes wake when hit, area blasts use Save vs. Breath and bypass Mirror Image, clones lose quick-slot abuse, and shapeshifting forms match their real stats.",
       "bullets": [
-        "Taking damage wakes sleeping or unconscious targets hit by Sleep, Color Spray, Power Word: Sleep, Command, Greater Command, Stinking Cloud, or Emotion/Symbol: Hopelessness.",
+        "Taking damage wakes sleeping or unconscious targets hit by Sleep, Color Spray, Power Word: Sleep, Stinking Cloud, or Emotion/Symbol: Hopelessness.",
         "Fireball, Cone of Cold, Sunfire, and Skull Trap (capped at 12d6) roll Save vs. Breath and hit through Mirror Image; Project Image and Simulacrum cannot use quick-slot items, while Simulacrum keeps level-appropriate class abilities and HLAs (with EEex).",
         "Polymorph Self (Hill Giant, Ogre Mage, Spider, Mustard Jelly, Hell Hound, Rat) and Shapechange (Mind Flayer, Iron Golem, Giant Troll, Marilith, Greater Basilisk, Invisible Stalker) replace buggy vanilla stats with each creature's full combat attacks, resistances, and clear spellcasting rules."
       ],
@@ -284,6 +283,7 @@
     "cbmgnb1",
     "cbmiwhe",
     "cbmiwhs",
+    "cbmlbrb",
     "cbmneg16",
     "cbmneg40",
     "cbmp1cu",
@@ -652,10 +652,11 @@
       "source": "defs:spwi302",
       "origin": "modified",
       "tags": [
-        "dispel-protection"
+        "dispel-protection",
+        "eeex"
       ],
-      "summary": "Absorbed once by Dispelling Screen, removes conjured spell weapons (like Flame Blade or Phantom Blade), and destroys summoned Nishruu and Hakeashar.",
-      "changeType": "fix"
+      "summary": "Absorbed by Dispelling Screen (3-second linger), rolls once per active buff or debuff group (50% +/- 5% per level, 10%-90%, with EEex), removes conjured spell weapons, and destroys summoned Nishruu and Hakeashar.",
+      "changeType": "rework"
     },
     {
       "slug": "wizard-fireball",
@@ -780,10 +781,26 @@
       "source": "defs:spwi326",
       "origin": "modified",
       "tags": [
-        "dispel-protection"
+        "dispel-protection",
+        "eeex"
       ],
-      "summary": "Absorbed once by Dispelling Screen, removes conjured spell weapons, and destroys summoned Nishruu and Hakeashar.",
-      "changeType": "fix"
+      "summary": "Absorbed by Dispelling Screen (3-second linger), rolls once per active buff or debuff group (50% +/- 5% per level, 10%-90%, with EEex), removes conjured spell weapons, and destroys summoned Nishruu and Hakeashar.",
+      "changeType": "rework"
+    },
+    {
+      "slug": "wizard-lesser-breach",
+      "resref": "CBM",
+      "tradition": "wizard",
+      "level": 3,
+      "levelLabel": "Level 3",
+      "source": "defs:cbmlbrch",
+      "origin": "new",
+      "tags": [
+        "dispel-protection",
+        "eeex"
+      ],
+      "summary": "Removes the highest-level active combat protection group up to 6th level (including Stoneskin and Protection From Magical Weapons), leaving 7th+ level Mantles and Liches unaffected; absorbed by Dispelling Screen.",
+      "changeType": "new"
     },
     {
       "slug": "wizard-icelance",
@@ -1005,7 +1022,7 @@
       "tags": [
         "dispel-protection"
       ],
-      "summary": "Replaces Spell Immunity: wards allies in a 15-ft. radius for 5 turns against Breach or Dispel/Remove Magic, lingering for 2 seconds before dissipating when triggered (while Pierce Shield and Spellstrike tear it down immediately).",
+      "summary": "Replaces Spell Immunity: wards allies in a 15-ft. radius for 5 turns against Breach, Lesser Breach, Dispel/Remove Magic, or Arrows of Dispelling, lingering for 3 seconds before dissipating when triggered (while Pierce Shield and Spellstrike tear it down immediately).",
       "changeType": "rework"
     },
     {
@@ -1033,7 +1050,7 @@
       "tags": [
         "dispel-protection"
       ],
-      "summary": "Blocked by Dispelling Screen (starting the screen's 2-second dissipation) and no longer intercepted by Spell Shield; otherwise strips combat and specific protections as usual.",
+      "summary": "Blocked by Dispelling Screen (starting the screen's 3-second dissipation), reaches Liches even without SCS, and is no longer intercepted by Spell Shield; otherwise strips combat and specific protections as usual.",
       "changeType": "fix"
     },
     {
@@ -2042,10 +2059,11 @@
       "source": "defs:sppr303",
       "origin": "modified",
       "tags": [
-        "dispel-protection"
+        "dispel-protection",
+        "eeex"
       ],
-      "summary": "Absorbed once by Dispelling Screen, removes conjured spell weapons, and destroys summoned Nishruu and Hakeashar.",
-      "changeType": "fix"
+      "summary": "Absorbed by Dispelling Screen (3-second linger), rolls once per active buff or debuff group (50% +/- 5% per level, 10%-90%, with EEex), removes conjured spell weapons, and destroys summoned Nishruu and Hakeashar.",
+      "changeType": "rework"
     },
     {
       "slug": "divine-glyph-of-warding",
