@@ -30,7 +30,7 @@ def block_a_definitions_and_projectiles(work, weidu):
     scrl70_rng = struct.unpack_from("<H", bytes.fromhex(defs["scrl70.itm"]["abilities"][0]["raw_00"]), 0x0E)[0]
     check(scrl70_rng == 15, "SCRL70 Color Spray scroll range 15")
 
-    # A2: Dispelling Screen 2s linger & immediate Pierce Shield / Spellstrike
+    # A2: Dispelling Screen 3s linger & immediate Pierce Shield / Spellstrike
     sp510_fx = defs["spwi510.spl"]["abilities"][0]["effects"]
     check(any(e["opcode"] == 321 and e["resource"].upper() == "CBHDSRM" for e in sp510_fx),
           "Dispelling Screen cancels pending CBHDSRM on refresh")
@@ -39,8 +39,8 @@ def block_a_definitions_and_projectiles(work, weidu):
     cbh_fx = defs["cbhdsrm.spl"]["abilities"][0]["effects"]
     check([(e["opcode"], e["timing"], e["duration"], e["resource"].upper()) for e in cbh_fx] == [
         (321, 1, 0, "CBHDSRM"),
-        (146, 4, 2, "SPWI513C"),
-    ], "CBHDSRM delays SPWI513C by 2 seconds without stacking")
+        (146, 4, 3, "SPWI513C"),
+    ], "CBHDSRM delays SPWI513C by 3 seconds without stacking")
 
     for breaker in ("spwi513.spl", "spwish26.spl", "spwish38.spl", "spwi302.spl", "spwi326.spl", "sppr303.spl", "carsomyr.itm", "staf11.itm"):
         fx_all = [e for ab in defs[breaker]["abilities"] for e in ab["effects"]]

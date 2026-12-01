@@ -51,6 +51,16 @@ BEGIN
   OUTER_SET $cbm_ini_min(~cone_aoe_templates~) = 0
   OUTER_SET $cbm_ini_max(~cone_aoe_templates~) = 1
   OUTER_SET $cbm_ini_default(~cone_aoe_templates~) = 1
+  OUTER_SET cbm_ini_group_dispel_system = 1
+  OUTER_SPRINT $cbm_ini_type(~group_dispel_system~) ~bool~
+  OUTER_SET $cbm_ini_min(~group_dispel_system~) = 0
+  OUTER_SET $cbm_ini_max(~group_dispel_system~) = 1
+  OUTER_SET $cbm_ini_default(~group_dispel_system~) = 1
+  OUTER_SET cbm_ini_new_lesser_breach = 1
+  OUTER_SPRINT $cbm_ini_type(~new_lesser_breach~) ~bool~
+  OUTER_SET $cbm_ini_min(~new_lesser_breach~) = 0
+  OUTER_SET $cbm_ini_max(~new_lesser_breach~) = 1
+  OUTER_SET $cbm_ini_default(~new_lesser_breach~) = 1
   OUTER_SET cbm_ini_new_faerie_fire = 1
   OUTER_SPRINT $cbm_ini_type(~new_faerie_fire~) ~bool~
   OUTER_SET $cbm_ini_min(~new_faerie_fire~) = 0

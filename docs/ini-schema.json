@@ -155,14 +155,44 @@
             "wizard-color-spray",
             "wizard-cone-of-cold"
           ]
+        },
+        {
+          "key": "group_dispel_system",
+          "label": "Group-Based Dispel, Remove Magic & Lesser Breach",
+          "type": "bool",
+          "default": 1,
+          "requiresEeex": true,
+          "summary": "Roll Dispel/Remove Magic and Inquisitor Dispel once per active buff group (50% +/- 5% per level, 10%-90%), and strip one active group per Arrow of Dispelling or Lesser Breach hit.",
+          "ownedFiles": [],
+          "spellSlugs": [
+            "wizard-dispel-magic",
+            "wizard-remove-magic",
+            "wizard-lesser-breach"
+          ]
         }
       ]
     },
     {
       "id": "new_spells",
-      "title": "New Divine Spells",
-      "description": "Six Icewind Dale and classic D&D divine spells added to cleric/druid spellbooks. Set any entry to 0 to omit it.",
+      "title": "New Arcane & Divine Spells",
+      "description": "New arcane and divine spells added to spellbooks and scroll merchants. Set any entry to 0 to omit it.",
       "settings": [
+        {
+          "key": "new_lesser_breach",
+          "label": "Lesser Breach (Level 3 Wizard)",
+          "type": "bool",
+          "default": 1,
+          "requiresEeex": false,
+          "summary": "Add 3rd-level wizard spell Lesser Breach (removes one combat protection group up to 6th level; Mantles 7th+ and Liches are unaffected).",
+          "addSpellSymbol": "WIZARD_CBMAGIC_LESSER_BREACH",
+          "ownedFiles": [
+            "cbmlbrb.spl",
+            "cbmslbr.itm"
+          ],
+          "spellSlugs": [
+            "wizard-lesser-breach"
+          ]
+        },
         {
           "key": "new_faerie_fire",
           "label": "Faerie Fire (Level 1 Druid)",

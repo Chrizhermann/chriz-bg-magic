@@ -142,6 +142,11 @@
    "file": "cbmlance.spl",
    "type": 1,
    "level": 3
+  },
+  "WIZARD_CBMAGIC_LESSER_BREACH": {
+   "file": "cbmlbrch.spl",
+   "type": 2,
+   "level": 3
   }
  },
  "projectiles": [
