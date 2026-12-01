@@ -131,12 +131,12 @@ end
     local callAddr = EEex_LabelDefault("CBMSND-PlaySoundEffect-Call", nil)
     if not callAddr then
         S.hook.status = "off: pattern not found"
-        print("chriz-bg-magic: spell sound deduplication: " .. S.hook.status)
+        print("[CBMSND] spell sound deduplication: " .. S.hook.status)
         return
     end
     if EEex_ReadU8(callAddr) ~= 0xE8 then
         S.hook.status = "off: unexpected engine bytes"
-        print("chriz-bg-magic: spell sound deduplication: " .. S.hook.status)
+        print("[CBMSND] spell sound deduplication: " .. S.hook.status)
         return
     end
 
@@ -203,6 +203,6 @@ end
 
     S.hook.status = ok and "active" or ("off: " .. tostring(err))
     if not ok then
-        print("chriz-bg-magic: spell sound deduplication: " .. S.hook.status)
+        print("[CBMSND] spell sound deduplication: " .. S.hook.status)
     end
 end)()
