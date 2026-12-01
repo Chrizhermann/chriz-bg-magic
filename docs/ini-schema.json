@@ -37,11 +37,11 @@
         },
         {
           "key": "extra_attack_cap",
-          "label": "+1 Extra Attack Cap",
+          "label": "Non-Stacking Extra Attack Cap",
           "type": "bool",
           "default": 1,
           "requiresEeex": true,
-          "summary": "Cap magic extra-attack buffs (Haste, Improved Haste, Righteous Wrath of the Faithful) to at most +1 attack per round total.",
+          "summary": "Prevent magic extra-attack buffs (Haste, Improved Haste, Righteous Wrath of the Faithful) from stacking; only the strongest attack bonus applies (Haste takes priority while active).",
           "ownedFiles": [],
           "spellSlugs": [
             "wizard-haste",
@@ -170,6 +170,24 @@
             "wizard-remove-magic",
             "wizard-lesser-breach"
           ]
+        },
+        {
+          "key": "scroll_arcane_innates",
+          "label": "Scroll-Unlocked Sequencers, Contingencies, Time Stop & Wish",
+          "type": "bool",
+          "default": 1,
+          "requiresEeex": true,
+          "summary": "Move Sequencers and Contingencies to scroll-unlocked 1/rest innates, require both scroll and HLA for Time Stop and Wish, and prevent Wish Magical Rest from recharging Wish.",
+          "ownedFiles": [],
+          "spellSlugs": [
+            "wizard-minor-sequencer",
+            "wizard-contingency",
+            "wizard-spell-sequencer",
+            "wizard-spell-trigger",
+            "wizard-chain-contingency",
+            "wizard-time-stop",
+            "wizard-wish"
+          ]
         }
       ]
     },
@@ -270,6 +288,29 @@
           "ownedFiles": [],
           "spellSlugs": [
             "divine-conjure-air-elemental"
+          ]
+        },
+        {
+          "key": "new_spell_immunity_l9",
+          "label": "Spell Immunity (Level 9 Wizard)",
+          "type": "bool",
+          "default": 1,
+          "requiresEeex": false,
+          "summary": "Add classic single-school Spell Immunity as a 9th-level wizard spell alongside Level-5 Dispelling Screen.",
+          "addSpellSymbol": "WIZARD_CBMAGIC_SPELL_IMMUNITY",
+          "ownedFiles": [
+            "cbmsis9.itm",
+            "cbmsi90.spl",
+            "cbmsi91.spl",
+            "cbmsi92.spl",
+            "cbmsi93.spl",
+            "cbmsi94.spl",
+            "cbmsi95.spl",
+            "cbmsi96.spl",
+            "cbmsi97.spl"
+          ],
+          "spellSlugs": [
+            "wizard-spell-immunity"
           ]
         }
       ]
@@ -544,7 +585,7 @@
           "type": "bool",
           "default": 1,
           "requiresEeex": false,
-          "summary": "Rebalance Devas (3 turns, 14 HD) and Planetars (2 turns, 18 HD, no permanent Haste) with full spellbook control and death-magic immunity.",
+          "summary": "Rebalance 2-turn Devas (heavy divine bulwark + rescue/healing) and Planetars (3 APR pure offensive executioner) with classic winged sprites and full spellbook control.",
           "ownedFiles": [
             "spwi923.spl",
             "spwi924.spl",
@@ -560,7 +601,17 @@
             "cbmdevag.cre",
             "cbmdevae.cre",
             "cbmplang.cre",
-            "cbmplane.cre"
+            "cbmplane.cre",
+            "cbmdevgr.itm",
+            "cbmdever.itm",
+            "cbmplngr.itm",
+            "cbmplner.itm",
+            "cbmdevgw.itm",
+            "cbmdevew.itm",
+            "cbmplngw.itm",
+            "cbmplnew.itm",
+            "cbmdvsu.spl",
+            "cbmdvst.spl"
           ],
           "spellSlugs": [
             "divine-summon-deva",
@@ -571,12 +622,12 @@
         },
         {
           "key": "celestial_party_cap",
-          "label": "1 Deva + 1 Planetar Party Cap",
+          "label": "1 Celestial Party Cap",
           "type": "bool",
           "default": 1,
           "requiresEeex": false,
           "dependsOn": "rework_celestials",
-          "summary": "Limit party-side celestial summons to at most one (Fallen) Deva and one (Dark) Planetar at a time.",
+          "summary": "Limit party-side celestial summons to at most one celestial (Deva, Fallen Deva, Planetar, or Dark Planetar) at a time.",
           "ownedFiles": [],
           "spellSlugs": [
             "divine-summon-deva",
@@ -933,7 +984,7 @@
           "key": "deva_duration_turns",
           "label": "Deva Summon Duration",
           "type": "int",
-          "default": 3,
+          "default": 2,
           "min": 1,
           "max": 20,
           "unit": "turns",
@@ -959,6 +1010,20 @@
           "spellSlugs": [
             "wizard-summon-planetar",
             "wizard-summon-dark-planetar"
+          ]
+        },
+        {
+          "key": "wish_choices",
+          "label": "Wish Option Count",
+          "type": "int",
+          "default": 7,
+          "min": 5,
+          "max": 10,
+          "unit": "options",
+          "requiresEeex": true,
+          "summary": "Number of distinct Wish options presented per cast (5 = vanilla; Wisdom still governs the pool quality).",
+          "spellSlugs": [
+            "wizard-wish"
           ]
         }
       ]

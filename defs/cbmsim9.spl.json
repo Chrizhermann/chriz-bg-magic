@@ -1,0 +1,108 @@
+{
+ "format": "spl",
+ "header": {
+  "signature": "SPL V1  ",
+  "name": {
+   "text": "Spell Immunity",
+   "old": 25912
+  },
+  "name_identified": 9999999,
+  "sound": "CAS_M02",
+  "flags": 0,
+  "type": 1,
+  "exclusion": 8192,
+  "animation": 12,
+  "min_level": 0,
+  "school": 1,
+  "min_strength": 0,
+  "sectype": 1,
+  "unused_28": "000000000000000000000000",
+  "level": 9,
+  "stack": 1,
+  "icon": "SPWI590C",
+  "lore": 0,
+  "ground_icon": "",
+  "weight": 0,
+  "description": {
+   "text": "Spell Immunity\n(Abjuration)\n\nLevel: 9\nRange: 0\nDuration: 1 round/level\nCasting Time: 5\nArea of Effect: The caster\nSaving Throw: None\n\nCasting this spell grants the wizard protection from one spell school of <PRO_HISHER> choice for 1 round per level. After the spell is cast, the wizard must choose the school <PRO_HESHE> wishes to be protected from. All spells of this school will not be able to harm or aid the caster for the duration of this spell, including priest spells and area-of-effect spells of that school.\n\nThis protection counts as a 9th-level spell protection and can only be brought down by Pierce Shield or Spellstrike.",
+   "old": 25913
+  },
+  "description_identified": 9999999,
+  "description_icon": "",
+  "enchantment": 0
+ },
+ "casting": [],
+ "abilities": [
+  {
+   "form": 1,
+   "ability_flags": 0,
+   "location": 2,
+   "icon": "SPWI590B",
+   "target": 7,
+   "target_count": 0,
+   "range": 0,
+   "min_level": 1,
+   "casting_time": 0,
+   "unused_14": "00000600000000000100",
+   "charges": 1,
+   "charge_depletion": 1,
+   "projectile": 1,
+   "effects": [
+    {
+     "opcode": 214,
+     "target": 1,
+     "power": 0,
+     "p1": 0,
+     "p2": 0,
+     "timing": 1,
+     "dispel": 0,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBMSIM9",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 141,
+     "target": 1,
+     "power": 0,
+     "p1": 0,
+     "p2": 14,
+     "timing": 1,
+     "dispel": 0,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 174,
+     "target": 1,
+     "power": 0,
+     "p1": 0,
+     "p2": 0,
+     "timing": 1,
+     "dispel": 0,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "EFF_M02",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    }
+   ]
+  }
+ ]
+}

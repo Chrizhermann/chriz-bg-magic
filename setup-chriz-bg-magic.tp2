@@ -16,6 +16,7 @@ ALWAYS
   INCLUDE ~chriz-bg-magic/lib/cbmagic_iwd.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_live.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_player1.tpa~
+  INCLUDE ~chriz-bg-magic/lib/cbmagic_arcane_unlocks.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_resources.tpa~
 END
 
@@ -67,4 +68,6 @@ LAF cbmagic_spell_shield END
 LAF cbmagic_bonus END
 LAF cbmagic_dispel_runtime END
 LAF cbmagic_lesser_breach_stores END
+LAF cbmagic_spell_immunity_stores END
+LAF cbmagic_arcane_unlocks END
 LAF cbmagic_apply_ini_tuning END

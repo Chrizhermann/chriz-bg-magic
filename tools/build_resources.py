@@ -27,6 +27,7 @@ EEEX_CHECK = "FILE_EXISTS_IN_GAME ~M___EEex.lua~"
 DISPEL_GROUP_FILES = {
     "spwi302.spl", "spwi326.spl", "sppr303.spl", "spin112.spl",
     "spcl231.spl", "ohbwi302.spl", "arow07.itm", "cbmlbrb.spl",
+    "cbmplngw.itm", "cbmplnew.itm",
 }
 INI_SCHEMA_PATH = DEFS.parent / "docs" / "ini-schema.json"
 
@@ -246,14 +247,17 @@ def build(target=MOD):
     out.append("  ACTION_IF (~%lang%~ STRING_EQUAL ~en_us~) BEGIN OUTER_SET cbm_english = 1 END ELSE BEGIN")
     out.append("    PRINT ~chriz-bg-magic: descriptions exist only in English so far; this game (%lang%) keeps its own.~")
     out.append("  END")
-    out.append("  // Files without anything to fill in (spwi510.2da follows rework_dispelling_screen).")
+    out.append("  // Files without anything to fill in (spwi510.2da / cbmsim9.2da follow their toggles).")
     out.append("  ACTION_BASH_FOR ~chriz-bg-magic/files~ ~^.+$~ BEGIN")
-    out.append("    ACTION_IF !(~%BASH_FOR_FILE%~ STRING_EQUAL_CASE ~spwi510.2da~) BEGIN")
+    out.append("    ACTION_IF !(~%BASH_FOR_FILE%~ STRING_EQUAL_CASE ~spwi510.2da~) AND !(~%BASH_FOR_FILE%~ STRING_EQUAL_CASE ~cbmsim9.2da~) BEGIN")
     out.append("      COPY ~%BASH_FOR_FILESPEC%~ ~override/%BASH_FOR_FILE%~")
     out.append("    END")
     out.append("  END")
     out.append("  ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN")
     out.append("    COPY ~chriz-bg-magic/files/spwi510.2da~ ~override/spwi510.2da~")
+    out.append("  END")
+    out.append("  ACTION_IF (cbm_ini_new_spell_immunity_l9 != 0) BEGIN")
+    out.append("    COPY ~chriz-bg-magic/files/cbmsim9.2da~ ~override/cbmsim9.2da~")
     out.append("  END")
     out.append("  // Rows and numbers of this install.")
     for key, (stat, value, relation) in sorted(prots.items()):

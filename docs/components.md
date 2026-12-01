@@ -61,9 +61,11 @@ resistances, spell failure, Greater Malison and Slow are outside this system. Te
 HP still accumulates between Courage and Righteous Wrath.
 
 Righteous Wrath of the Faithful, Haste and Improved Haste no longer end or block one another.
-While more than one runs, only one extra attack counts: Haste before the others, otherwise the
-strongest. When the counted one ends, the other works again. This needs EEex; without it the
-extra attacks add up.
+While more than one runs, only the strongest extra-attack bonus counts (+1.5 from Improved Haste,
++1 from Righteous Wrath, +0.5 from Haste). Improved Haste grants +1.5 extra attacks per round and
++6 movement rate over a 15-ft. party radius without additional THAC0, AC, or save vs. breath
+bonuses. When the counted one ends, the other works again. This needs EEex; without it the extra
+attacks add up.
 
 Every typed spell refreshes its own effects on recast. Bless, Chant and Luck retain their
 existing amounts and durations when their built-in nonstacking effects are decomposed;
@@ -852,23 +854,48 @@ that is left out for now, to be judged in play (a block could cut the way to a c
 ## Celestial summons (`cbmagic_main`)
 
 - Summon Deva, Summon Fallen Deva, Summon Planetar, Summon Dark Planetar and the paladin's two
-  summons take 1 round to cast, reach 30 ft. and last 3 turns (devas) or 2 turns (planetars).
+  summons take 1 round to cast, reach 30 ft. and last 2 turns across all celestials.
   The game's own effects `SPDEVA`, `SPDEVA2`, `SPPLAN` and `SPPLAN2` now call `cbmdevag`,
   `cbmdevae`, `cbmplang` and `cbmplane`, so every spell that uses them reaches these creatures.
 - The creature files in `defs/` hold what the game then adds to: CON 18 gives 36 Hit Points,
-  DEX the Armor Class bonus, STR 19 and the +3 weapon the THAC0, and the fighter levels one more
-  attack. The numbers in the descriptions are the ones in play.
-- No permanent Haste for planetars. The look is an elf cleric (devas) or elf mage (planetars)
-  with the game's own wing animation in the helmet slot.
+  DEX the Armor Class bonus, STR 20 (+8 damage, -3 THAC0) and the +3 weapon the THAC0, and the
+  fighter levels one more attack. The numbers in the descriptions are the ones in play: Devas
+  fight at 144 HP, AC -7, THAC0 2, 2 APR, 75% MR, and 25% physical resistance; Planetars fight at
+  152 HP, AC -7, THAC0 0, 3 APR (4 with Haste, 4.5 with Improved Haste), 75% MR, and 20%
+  physical resistance.
+- Both Devas act as durable divine healers/rescue specialists (Heal, Greater Restoration, Raise
+  Dead, Mass Cure, Lesser Restoration, Chaotic Commands, Death Ward, Free Action) swinging a
+  2d8+13 heavy mace with custom impact sound (Good: Undead save vs. Death at -4 or be destroyed
+  and 50% 1-round stun; Fallen: +1d6 fire, 4 HP self-heal on hit, and -2 AC sunder for 3 rounds).
+  Both Planetars are pure offensive champions (no healing or restoration spells) with +6 movement
+  rate (no permanent Haste), -6 casting speed bonus, and a 2d6+11 Greatsword +3 (15% Vorpal save
+  vs. Death at -2 and 25% 1-group outside-in buff strip, absorbed by Dispelling Screen).
+- Classic winged celestial appearances (`0x7F3B` / `0x7F3C`) are restored on all four creatures.
 - Gender is BOTH, as on the game's celestials: the gender SUMMONED would let Death Spell destroy
   a creature whose description says it is immune to death magic.
 - Combat stays under the game's `BDSUM00`; which spells it casts is the player's choice. An enemy's
   celestial gets the game's own celestial script on arrival (`DEVAGOOD`, `DEVAEVIL`, `PLANGOOD` in
   the class slot), so it casts as the game's celestials do, and as whatever mod changed those
   scripts makes them do.
-- The limit is a small override script, `defs/baf/cbmdevac.baf` for devas and
-  `defs/baf/cbmplanc.baf` for planetars, compiled to `chriz-bg-magic/files/`. The game's own limit
-  in `SUMMLIMT.2DA` does not help: it counts one shared CELESTIAL row by fixed names and animations.
-  A newcomer on the party's side asks through a global; one that has arrived answers, in sight or
-  not; the newcomer then shows the game's summon limit message and leaves. Without an answer in
-  three seconds it stays. Enemy summons neither ask nor answer.
+- A shared override script (`defs/baf/cbmdevac.baf` and `defs/baf/cbmplanc.baf`, compiled to
+  `chriz-bg-magic/files/`) enforces a shared 1-celestial total party cap through global
+  `CBMCELASK`: any second summoned celestial (Deva, Fallen Deva, Planetar, or Dark Planetar) on
+  the party's side displays the summon limit message and leaves, while enemy summons stay uncapped.
+
+## Level-9 Spell Immunity, Scroll-Unlocked Innates/HLAs & Wish (`cbmagic_arcane_unlocks`)
+
+- **Level-9 Spell Immunity:** While Level-5 `SPWI510` remains Dispelling Screen, classic
+  single-school Spell Immunity (`WIZARD_CBMAGIC_SPELL_IMMUNITY`, `cbmsim9` + `cbmsim9.2da` ->
+  `CBMSI90..97`, `cbmsis9` scroll in high-level stores) is added as a 9th-level Abjuration spell
+  lasting 1 round/level (minimum 18 rounds), removable by Pierce Shield and Spellstrike.
+- **Scroll-Unlocked Innates (Minor Sequencer, Contingency, Spell Sequencer, Spell Trigger, Chain
+  Contingency):** Hidden from regular spellbook memorization and Sorcerer picks (`HIDESPL.2DA`).
+  Mages unlock a permanent 1/rest innate copy upon learning the scroll, and Sorcerers awaken it
+  upon casting a scroll from a quick slot once they possess arcane spell slots of that level;
+  extra scrolls remain usable directly from quick slots, and Simulacrum clones lose them.
+- **Scroll + HLA Unlocks (Time Stop & Wish):** Hidden from regular memorization and Sorcerer picks.
+  Both arcane High-Level Abilities (`AP_CBMTHLA`, `AP_CBMWHLA` in tables containing `SPWI921`)
+  and learning or awakening the corresponding scroll (in either order) unlock 1/rest innate versions.
+- **Wish Rules:** Casting Wish offers 7 options by default (`wish_choices`, scales with Wisdom),
+  and Wish's Magical Rest (`SPWISH16`) restores other spells and abilities without recharging
+  a spent Wish innate until a genuine rest.

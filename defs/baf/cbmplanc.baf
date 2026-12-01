@@ -20,7 +20,7 @@ IF
   Allegiance(Myself,GOODCUTOFF)
 THEN
   RESPONSE #100
-    SetGlobal("CBMPLANASK","GLOBAL",1)
+    SetGlobal("CBMCELASK","GLOBAL",1)
     SetGlobalTimer("CBMSETTLE","LOCALS",3)
     SetGlobal("CBMARRIVE","LOCALS",1)
     Continue()
@@ -28,31 +28,31 @@ END
 
 IF
   Global("CBMARRIVE","LOCALS",1)
-  Global("CBMPLANASK","GLOBAL",2)
+  Global("CBMCELASK","GLOBAL",2)
 THEN
   RESPONSE #100
-    SetGlobal("CBMPLANASK","GLOBAL",0)
+    SetGlobal("CBMCELASK","GLOBAL",0)
     DisplayString(Myself,20969)
     DestroySelf()
 END
 
 IF
   Global("CBMARRIVE","LOCALS",1)
-  !Global("CBMPLANASK","GLOBAL",2)
+  !Global("CBMCELASK","GLOBAL",2)
   GlobalTimerExpired("CBMSETTLE","LOCALS")
 THEN
   RESPONSE #100
-    SetGlobal("CBMPLANASK","GLOBAL",0)
+    SetGlobal("CBMCELASK","GLOBAL",0)
     SetGlobal("CBMARRIVE","LOCALS",2)
     Continue()
 END
 
 IF
   Global("CBMARRIVE","LOCALS",2)
-  Global("CBMPLANASK","GLOBAL",1)
+  Global("CBMCELASK","GLOBAL",1)
   Allegiance(Myself,GOODCUTOFF)
 THEN
   RESPONSE #100
-    SetGlobal("CBMPLANASK","GLOBAL",2)
+    SetGlobal("CBMCELASK","GLOBAL",2)
     Continue()
 END

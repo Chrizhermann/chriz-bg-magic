@@ -69,6 +69,12 @@ end
 -- ones out, and of those the strongest stays. Such an effect is set to 0 instead of being taken
 -- back from the stat, because the engine derives hasted attacks from that stat. Its value stays
 -- in the effect's special field, so a save made in between keeps it.
+local function decodeAprKey(key)
+    if not key or key <= 0 then return 0 end
+    if key <= 5 then return key end
+    return (key - 6) + 0.5
+end
+
 local function noteAttack(attacks, effect)
     local opcode = effect.m_effectId
     if opcode == 16 then
@@ -76,7 +82,11 @@ local function noteAttack(attacks, effect)
         if effect.m_dWFlags == 2 then attacks.movementOnly = true else attacks.hasted = true end
     elseif opcode == 1 and resref(effect.m_res) == "CBTAPR" then
         attacks.tagged = true
-        if effect.m_special > attacks.best then attacks.best = effect.m_special end
+        local value = decodeAprKey(effect.m_special)
+        if value > attacks.best then
+            attacks.best = value
+            attacks.bestKey = effect.m_special
+        end
     end
 end
 
@@ -98,7 +108,7 @@ local function settleAttacks(sprite, stats, attacks)
     EEex_Utility_IterateCPtrList(sprite.m_timedEffectList, function(effect)
         if effect.m_effectId == 1 and not pending(effect) and resref(effect.m_res) == "CBTAPR" then
             local amount = 0
-            if not counted and effect.m_special == attacks.best then
+            if not counted and effect.m_special == attacks.bestKey then
                 amount, counted = effect.m_special, true
             end
             if effect.m_effectAmount ~= amount then
@@ -161,7 +171,7 @@ local function correct(sprite)
             collect(group, fields[opcode], amount)
         end
     end
-    local attacks = { best = 0 }
+    local attacks = { best = 0, bestKey = 0 }
     EEex_Utility_IterateCPtrList(sprite.m_timedEffectList, function(effect)
         if pending(effect) then return end
         if APR_CAP_ENABLED then noteAttack(attacks, effect) end

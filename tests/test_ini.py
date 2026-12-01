@@ -300,6 +300,8 @@ def ini_tier2_toggles_isolate_owned_systems_and_reworks(work, weidu):
         "new_protection_from_acid = 0",
         "new_mass_regenerate = 0",
         "new_conjure_air_elemental = 0",
+        "new_spell_immunity_l9 = 0",
+        "scroll_arcane_innates = 0",
         "[reworks]",
         "rework_dispelling_screen = 0",
         "rework_mirror_image = 0",
@@ -320,10 +322,17 @@ def ini_tier2_toggles_isolate_owned_systems_and_reworks(work, weidu):
         "CLERIC_CBMAGIC_MASS_REGENERATE",
         "CLERIC_CBMAGIC_CONJURE_AIR_ELEMENTAL",
         "WIZARD_DISPELLING_SCREEN",
+        "WIZARD_CBMAGIC_SPELL_IMMUNITY",
     ):
         check(sym not in spells, f"{sym} should not be added when toggled off")
 
     check(not (g.root / "override" / "spwi510.2da").exists(), "spwi510.2da copied despite rework_dispelling_screen=0")
+    check(not (g.root / "override" / "cbmsim9.2da").exists(), "cbmsim9.2da copied despite new_spell_immunity_l9=0")
+    check(not (g.root / "override" / "cbmsis9.itm").exists(), "cbmsis9.itm copied despite new_spell_immunity_l9=0")
+    for si9_res in ("SPWI805", "SPWI903"):
+        si9_desc = g.tlk(g.spl(si9_res)["desc"])
+        check("Spell Immunity" not in si9_desc, f"{si9_res} kept Spell Immunity mention despite new_spell_immunity_l9=0")
+    check(not (g.root / "override" / "cbmhtstp.spl").exists(), "cbmhtstp.spl created despite scroll_arcane_innates=0")
     check(not (g.root / "override" / "spwi510.spl").exists(), "spwi510.spl written despite rework_dispelling_screen=0")
     for sub_idx in range(590, 598):
         check(

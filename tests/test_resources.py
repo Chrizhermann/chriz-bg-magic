@@ -157,6 +157,12 @@ def check_every_resource(g, derived=()):
     numbers = Numbers(g)
     eeex = g.file("override/M___EEex.lua") is not None
     derived_set = {"lich.itm", *derived}
+    if eeex:
+        # cbmagic_arcane_unlocks rewrites descriptions & redirects Ability 0 of unlocked scrolls when EEex is active.
+        derived_set.update({
+            "spwi420.spl", "spwi617.spl", "spwi710.spl", "spwi809.spl", "spwi908.spl",
+            "scrl6p.itm", "scrl7u.itm", "scrl8l.itm", "scrl9d.itm", "scrl9q.itm",
+        })
     wrong = []
     alternatives = definitions(ALT)
     for name, defn in {**alternatives, **definitions()}.items():
@@ -512,8 +518,8 @@ def grease_lasts_as_its_text_says(work, weidu):
 def celestials_are_what_was_decided(work, weidu):
     """Every spell that calls a celestial, the game's own effects, and the creatures they call."""
     defs = definitions()
-    spells = {"sppr726.spl": ("SPDEVA", 7, 180, 1), "sppr727.spl": ("SPDEVA2", 7, 180, 1), "spcl923.spl": ("SPDEVA", 7, 180, 7),
-              "spcl935.spl": ("SPDEVA2", 7, 180, 7), "spwi923.spl": ("SPPLAN", 9, 120, 1), "spwi924.spl": ("SPPLAN2", 9, 120, 1)}
+    spells = {"sppr726.spl": ("SPDEVA", 7, 120, 1), "sppr727.spl": ("SPDEVA2", 7, 120, 1), "spcl923.spl": ("SPDEVA", 7, 120, 7),
+              "spcl935.spl": ("SPDEVA2", 7, 120, 7), "spwi923.spl": ("SPPLAN", 9, 120, 1), "spwi924.spl": ("SPPLAN2", 9, 120, 1)}
     for name, (effect, power, duration, level) in spells.items():
         header, abilities = defs[name]["header"], defs[name]["abilities"]
         check((header["type"], header["level"], header["school"], len(abilities)) == (4, level, 2, 1), f"{name}: header")
@@ -529,13 +535,13 @@ def celestials_are_what_was_decided(work, weidu):
         check((row["opcode"], row["target"], row["power"], row["p2"], row["resource"]) == (67, 1, power, 1, creature),
               f"{name}: calls the mod's creature")
     # What the files hold; the game adds CON 18's 36 Hit Points, the Armor Class of DEX, and so on.
-    deva = dict(hp=100, ac=-1, thac0=10, attacks=1, levels=[14, 14, 1], attributes=[19, 0, 18, 18, 18, 18, 20])
-    planetar = dict(hp=116, ac=-3, thac0=7, attacks=2, levels=[18, 18, 1], attributes=[19, 0, 18, 21, 19, 18, 22])
+    deva = dict(hp=108, ac=-3, thac0=8, attacks=1, levels=[14, 14, 1], attributes=[20, 0, 18, 18, 18, 18, 20])
+    planetar = dict(hp=116, ac=-3, thac0=6, attacks=2, levels=[18, 18, 1], attributes=[20, 0, 18, 21, 19, 18, 22])
     for name, want, resist, spells, script, alignment, immune in (
-            ("cbmdevag.cre", deva, [50, 100, 100, 0, 70, 50, 100, 10, 10, 10, 10], 29, "CBMDEVAC", 49, "IMMUNE2"),
-            ("cbmdevae.cre", deva, [100, 0, 100, 50, 70, 100, 0, 10, 10, 10, 10], 29, "CBMDEVAC", 51, "IMMUNE2"),
-            ("cbmplang.cre", planetar, [50, 100, 100, 0, 75, 50, 100, 20, 20, 20, 20], 38, "CBMPLANC", 49, "IMMUNE3"),
-            ("cbmplane.cre", planetar, [100, 0, 100, 50, 75, 100, 0, 20, 20, 20, 20], 38, "CBMPLANC", 51, "IMMUNE3")):
+            ("cbmdevag.cre", deva, [50, 100, 100, 0, 75, 50, 100, 25, 25, 25, 25], 34, "CBMDEVAC", 49, "IMMUNE3"),
+            ("cbmdevae.cre", deva, [100, 0, 100, 50, 75, 100, 0, 25, 25, 25, 25], 31, "CBMDEVAC", 51, "IMMUNE3"),
+            ("cbmplang.cre", planetar, [50, 100, 100, 0, 75, 50, 100, 20, 20, 20, 20], 31, "CBMPLANC", 49, "IMMUNE3"),
+            ("cbmplane.cre", planetar, [100, 0, 100, 50, 75, 100, 0, 20, 20, 20, 20], 34, "CBMPLANC", 51, "IMMUNE3")):
         creature = defs[name]
         check({key: creature[key] for key in want} == want, f"{name}: values before the game's own bonuses")
         check(creature["resistances"] == resist and creature["saves"] == [3, 5, 4, 4, 6], f"{name}: resistances and saves")
@@ -543,7 +549,7 @@ def celestials_are_what_was_decided(work, weidu):
         check(creature["scripts"] == [script, "None", "None", "None", "BDSUM00"], f"{name}: limit and default summon scripts")
         check(sum(sum(level.values()) for level in creature["spells"]) == spells, f"{name}: spells")
         check(creature["items"]["ring_left"] == immune, f"{name}: weapon immunity")
-    for script, kind in (("cbmdevac.bcs", b"GLOBALCBMDEVASK"), ("cbmplanc.bcs", b"GLOBALCBMPLANASK")):
+    for script, kind in (("cbmdevac.bcs", b"GLOBALCBMCELASK"), ("cbmplanc.bcs", b"GLOBALCBMCELASK")):
         data = (fg.MOD / "files" / script).read_bytes()
         check(b"LOCALSCBMARRIVE" in data and kind in data, f"{script}: asks for its own kind")
 

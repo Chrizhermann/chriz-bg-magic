@@ -1,0 +1,426 @@
+// Package B5b: Scroll-unlocked innates (Sequencers & Contingencies), scroll + HLA unlocks
+// (Time Stop & Wish), 7-option Wish helper, and non-Wish-rest Wish tracking.
+// Requires EEex for runtime Lua hooks (lua/M_CBMSCR.lua); without EEex, HIDESPL still hides
+// Level-9 Spell Immunity subspells (CBMSI90..CBMSI97) when new_spell_immunity_l9 = 1.
+
+DEFINE_ACTION_FUNCTION cbmagic_hide_in_hidespl
+  STR_VAR spell = ~~
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~HIDESPL.2DA~ BEGIN
+    OUTER_SET already_listed = 0
+    OUTER_SET cols = 4
+    COPY_EXISTING ~HIDESPL.2DA~ ~override~
+      COUNT_2DA_COLS cols
+      COUNT_2DA_ROWS 2 rows
+      FOR (r = 0; r < rows; ++r) BEGIN
+        READ_2DA_ENTRY r 0 2 cur
+        PATCH_IF (~%cur%~ STRING_EQUAL_CASE ~%spell%~) BEGIN
+          SET already_listed = 1
+          SET_2DA_ENTRY r 1 2 ~1~
+        END
+      END
+    BUT_ONLY
+    ACTION_IF !already_listed BEGIN
+      ACTION_IF (cols >= 4) BEGIN
+        APPEND ~HIDESPL.2DA~ ~%spell% 1 0 0~ UNLESS ~%spell%~
+      END ELSE ACTION_IF (cols = 3) BEGIN
+        APPEND ~HIDESPL.2DA~ ~%spell% 1 0~ UNLESS ~%spell%~
+      END ELSE BEGIN
+        APPEND ~HIDESPL.2DA~ ~%spell% 1~ UNLESS ~%spell%~
+      END
+    END
+  END
+END
+
+// Writes a clean minimal 1-ability SPL V1 file in override/<resref>.spl.
+DEFINE_ACTION_FUNCTION cbmagic_write_simple_spl
+  INT_VAR spl_type = 4 target = 5 ct = 0 icon_set = 0
+          name_ref = (0 - 1) desc_ref = (0 - 1)
+          op1 = 402 op1_tgt = 1 op1_p1 = 0 op1_p2 = 0 op1_tim = 1
+          has_op2 = 0 op2 = 146 op2_tgt = 1 op2_p1 = 10 op2_p2 = 1 op2_tim = 1
+  STR_VAR resref = ~~ icon = ~~ op1_res = ~~ op2_res = ~~
+BEGIN
+  OUTER_SET nfx = (has_op2 != 0) ? 2 : 1
+  OUTER_SET total = 0x72 + 0x28 + nfx * 0x30
+  <<<<<<<< .../cbm-inlined/empty.bin
+>>>>>>>>
+  COPY ~.../cbm-inlined/empty.bin~ ~override/%resref%.spl~
+    INSERT_BYTES 0 total
+    WRITE_ASCII 0 ~SPL V1  ~ #8
+    WRITE_LONG 0x08 name_ref
+    WRITE_LONG 0x0c (0 - 1)
+    WRITE_SHORT 0x1c spl_type
+    WRITE_LONG 0x34 1
+    WRITE_SHORT 0x38 1
+    PATCH_IF !(~%icon%~ STRING_EQUAL ~~) BEGIN
+      WRITE_ASCIIE 0x3a ~%icon%~ #8
+    END
+    WRITE_LONG 0x50 desc_ref
+    WRITE_LONG 0x54 (0 - 1)
+    WRITE_LONG 0x64 0x72
+    WRITE_SHORT 0x68 1
+    WRITE_LONG 0x6a (0x72 + 0x28)
+    // Ability 0
+    SET ab = 0x72
+    WRITE_BYTE ab 1
+    WRITE_BYTE (ab + 0x02) (spl_type = 4 ? 4 : 2)
+    PATCH_IF !(~%icon%~ STRING_EQUAL ~~) BEGIN
+      WRITE_ASCIIE (ab + 0x04) ~%icon%~ #8
+    END
+    WRITE_BYTE (ab + 0x0c) target
+    WRITE_SHORT (ab + 0x0e) 1
+    WRITE_SHORT (ab + 0x10) 1
+    WRITE_SHORT (ab + 0x12) ct
+    WRITE_SHORT (ab + 0x1e) nfx
+    WRITE_SHORT (ab + 0x20) 0
+    WRITE_SHORT (ab + 0x22) 1
+    WRITE_SHORT (ab + 0x24) 1
+    WRITE_SHORT (ab + 0x26) 1
+    // Effect 0
+    SET f0 = 0x72 + 0x28
+    WRITE_SHORT f0 op1
+    WRITE_BYTE (f0 + 0x02) op1_tgt
+    WRITE_LONG (f0 + 0x04) op1_p1
+    WRITE_LONG (f0 + 0x08) op1_p2
+    WRITE_BYTE (f0 + 0x0c) op1_tim
+    WRITE_BYTE (f0 + 0x12) 100
+    WRITE_ASCIIE (f0 + 0x14) ~%op1_res%~ #8
+    PATCH_IF (has_op2 != 0) BEGIN
+      SET f1 = f0 + 0x30
+      WRITE_SHORT f1 op2
+      WRITE_BYTE (f1 + 0x02) op2_tgt
+      WRITE_LONG (f1 + 0x04) op2_p1
+      WRITE_LONG (f1 + 0x08) op2_p2
+      WRITE_BYTE (f1 + 0x0c) op2_tim
+      WRITE_BYTE (f1 + 0x12) 100
+      WRITE_ASCIIE (f1 + 0x14) ~%op2_res%~ #8
+    END
+END
+
+// Copies src.spl -> override/<dst>.spl as an Innate (type 4, location 4) rewriting self-references.
+DEFINE_ACTION_FUNCTION cbmagic_create_innate_from_spell
+  STR_VAR src = ~~ dst = ~~ old_root = ~~ new_root = ~~
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%src%.spl~ BEGIN
+    COPY_EXISTING ~%src%.spl~ ~override/%dst%.spl~
+      LPF cbmagic_spl_valid RET valid reason END
+      PATCH_IF valid BEGIN
+        WRITE_SHORT 0x1c 4
+        WRITE_LONG 0x1e 0
+        READ_LONG 0x64 ab_off
+        READ_SHORT 0x68 ab_cnt
+        READ_LONG 0x6a fx_off
+        READ_SHORT 0x6e cast_first
+        READ_SHORT 0x70 cast_cnt
+        FOR (a = 0; a < ab_cnt; ++a) BEGIN
+          WRITE_BYTE (ab_off + a * 0x28 + 0x02) 4
+        END
+        PATCH_IF !(~%old_root%~ STRING_EQUAL ~~) BEGIN
+          SET total_fx = (BUFFER_LENGTH - fx_off) / 0x30
+          FOR (i = 0; i < total_fx; ++i) BEGIN
+            SET at = fx_off + i * 0x30
+            READ_ASCII (at + 0x14) r (8) NULL
+            PATCH_IF (~%r%~ STRING_EQUAL_CASE ~%old_root%~) BEGIN
+              WRITE_ASCIIE (at + 0x14) ~%new_root%~ #8
+            END ELSE PATCH_IF (~%r%~ STRING_EQUAL_CASE ~%old_root%D~) BEGIN
+              WRITE_ASCIIE (at + 0x14) ~%new_root%D~ #8
+            END ELSE PATCH_IF (~%r%~ STRING_EQUAL_CASE ~%old_root%P~) BEGIN
+              WRITE_ASCIIE (at + 0x14) ~%new_root%P~ #8
+            END
+          END
+        END
+      END
+  END
+END
+
+// Builds a Wizard-typed inner Contingency helper (<wiz_dst>.spl) plus its Innate shell (<dst>.spl).
+DEFINE_ACTION_FUNCTION cbmagic_create_contingency_innate
+  STR_VAR src = ~~ wiz_dst = ~~ dst = ~~
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%src%.spl~ BEGIN
+    OUTER_SET name_ref = (0 - 1)
+    OUTER_SET desc_ref = (0 - 1)
+    OUTER_SET cast_time = 9
+    OUTER_SPRINT spl_icon ~~
+    COPY_EXISTING ~%src%.spl~ ~override/%wiz_dst%.spl~
+      LPF cbmagic_spl_valid RET valid reason END
+      PATCH_IF valid BEGIN
+        READ_SLONG 0x08 name_ref
+        READ_SLONG 0x50 desc_ref
+        READ_ASCII 0x3a spl_icon (8) NULL
+        READ_LONG 0x64 ab_off
+        READ_SHORT 0x68 ab_cnt
+        PATCH_IF (ab_cnt > 0) BEGIN
+          READ_SHORT (ab_off + 0x12) cast_time
+          READ_ASCII (ab_off + 0x04) ab_ico (8) NULL
+          PATCH_IF !(~%ab_ico%~ STRING_EQUAL ~~) BEGIN
+            SPRINT spl_icon ~%ab_ico%~
+          END
+        END
+        WRITE_SHORT 0x1c 1
+        FOR (a = 0; a < ab_cnt; ++a) BEGIN
+          WRITE_SHORT (ab_off + a * 0x28 + 0x12) 0
+        END
+      END
+    LAF cbmagic_write_simple_spl
+      INT_VAR spl_type = 4 target = 5 ct = cast_time
+              name_ref = name_ref desc_ref = desc_ref
+              op1 = 146 op1_tgt = 1 op1_p1 = 0 op1_p2 = 1 op1_tim = 1
+      STR_VAR resref = EVAL ~%dst%~ icon = EVAL ~%spl_icon%~ op1_res = EVAL ~%wiz_dst%~ END
+  END
+END
+
+// Updates English text on a spell + its derived Innate + scrolls.
+DEFINE_ACTION_FUNCTION cbmagic_update_endgame_desc
+  INT_VAR english = 0 txt_ref = (0 - 1)
+  STR_VAR spell = ~~ innate = ~~ wiz_helper = ~~
+BEGIN
+  ACTION_IF english AND (txt_ref >= 0) AND FILE_EXISTS_IN_GAME ~%spell%.spl~ BEGIN
+    LAF cbmagic_write_text INT_VAR text = txt_ref STR_VAR spell = EVAL ~%spell%~ END
+    ACTION_IF FILE_EXISTS_IN_GAME ~%innate%.spl~ BEGIN
+      LAF cbmagic_write_text INT_VAR text = txt_ref STR_VAR spell = EVAL ~%innate%~ END
+    END
+    ACTION_IF !(~%wiz_helper%~ STRING_EQUAL ~~) AND FILE_EXISTS_IN_GAME ~%wiz_helper%.spl~ BEGIN
+      LAF cbmagic_write_text INT_VAR text = txt_ref STR_VAR spell = EVAL ~%wiz_helper%~ END
+    END
+  END
+END
+
+// Patches every arcane LU*.2DA containing SPWI921 to also offer AP_CBMTHLA and AP_CBMWHLA once each.
+DEFINE_ACTION_FUNCTION cbmagic_patch_lu_tables
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~LUMA0.2DA~ OR FILE_EXISTS_IN_GAME ~LUSO0.2DA~ BEGIN
+    COPY_EXISTING_REGEXP GLOB ~^LU.*\.2DA$~ ~override~
+      PATCH_IF (INDEX_BUFFER (CASE_INSENSITIVE ~SPWI921~) >= 0)
+           AND (INDEX_BUFFER (CASE_INSENSITIVE ~AP_CBMTHLA~) < 0) BEGIN
+        COUNT_2DA_COLS cols
+        COUNT_2DA_ROWS cols rows
+        SET placed_ts = 0
+        SET placed_ws = 0
+        FOR (r = 0; r < rows; ++r) BEGIN
+          PATCH_IF !placed_ts OR !placed_ws BEGIN
+            READ_2DA_ENTRY r 1 cols ab
+            PATCH_IF (~%ab%~ STRING_EQUAL ~*~) BEGIN
+              PATCH_IF !placed_ts BEGIN
+                SET_2DA_ENTRY r 1 cols ~AP_CBMTHLA~
+                SET_2DA_ENTRY r 2 cols ~SPWI909B~
+                PATCH_IF (cols >= 5) BEGIN SET_2DA_ENTRY r 4 cols ~1~ END
+                PATCH_IF (cols >= 6) BEGIN SET_2DA_ENTRY r 5 cols ~99~ END
+                PATCH_IF (cols >= 7) BEGIN SET_2DA_ENTRY r 6 cols ~1~ END
+                SET placed_ts = 1
+              END ELSE PATCH_IF !placed_ws BEGIN
+                SET_2DA_ENTRY r 1 cols ~AP_CBMWHLA~
+                SET_2DA_ENTRY r 2 cols ~SPWI919B~
+                PATCH_IF (cols >= 5) BEGIN SET_2DA_ENTRY r 4 cols ~1~ END
+                PATCH_IF (cols >= 6) BEGIN SET_2DA_ENTRY r 5 cols ~99~ END
+                PATCH_IF (cols >= 7) BEGIN SET_2DA_ENTRY r 6 cols ~1~ END
+                SET placed_ws = 1
+              END
+            END
+          END
+        END
+      END
+    BUT_ONLY
+  END
+END
+
+// Patches WISH25.DLG State 7 actions in-place (appending expanded string at EOF without shifting table offsets).
+DEFINE_ACTION_FUNCTION cbmagic_patch_wish_dlg
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~WISH25.DLG~ BEGIN
+    COPY_EXISTING ~WISH25.DLG~ ~override~
+      PATCH_IF (BUFFER_LENGTH >= 0x34) BEGIN
+        READ_ASCII 0 sig (8)
+        PATCH_IF (~%sig%~ STRING_EQUAL ~DLG V1.0~) AND (INDEX_BUFFER (CASE_INSENSITIVE ~CBMWSHP~) < 0) BEGIN
+          READ_LONG 0x28 off_act
+          READ_LONG 0x2c num_act
+          PATCH_IF (off_act >= 0x30) AND (off_act + num_act * 8 <= BUFFER_LENGTH) BEGIN
+            FOR (i = 0; i < num_act; ++i) BEGIN
+              READ_LONG (off_act + i * 8) a_off
+              READ_LONG (off_act + i * 8 + 4) a_len
+              PATCH_IF (a_off + a_len <= BUFFER_LENGTH) AND (a_len > 0) BEGIN
+                READ_ASCII a_off act_str (a_len)
+                INNER_PATCH_SAVE new_str ~%act_str%~ BEGIN
+                  REPLACE_TEXTUALLY ~SetupWish(\([1-4]\),1)~ ~SetupWish(\1,1)%LNL%ApplySpellRES("CBMWSHP\1",LastTalkedToBy)~
+                END
+                PATCH_IF !(~%act_str%~ STRING_EQUAL ~%new_str%~) BEGIN
+                  SET end_pos = BUFFER_LENGTH
+                  SET new_len = STRING_LENGTH ~%new_str%~
+                  INSERT_BYTES end_pos new_len
+                  WRITE_ASCIIE end_pos ~%new_str%~ (new_len)
+                  WRITE_LONG (off_act + i * 8) end_pos
+                  WRITE_LONG (off_act + i * 8 + 4) new_len
+                END
+              END
+            END
+          END
+        END
+      END
+    BUT_ONLY
+  END
+END
+
+DEFINE_ACTION_FUNCTION cbmagic_arcane_unlocks
+BEGIN
+  LAF cbmagic_game_language RET lang END
+  OUTER_SET cbm_english = (~%lang%~ STRING_EQUAL ~en_us~) ? 1 : 0
+  OUTER_SET _new_si9 = (VARIABLE_IS_SET cbm_ini_new_spell_immunity_l9) ? cbm_ini_new_spell_immunity_l9 : 1
+  OUTER_SET _scroll_inn = (VARIABLE_IS_SET cbm_ini_scroll_arcane_innates) ? cbm_ini_scroll_arcane_innates : 1
+  OUTER_SET _wish_cnt = (VARIABLE_IS_SET cbm_ini_wish_choices) ? cbm_ini_wish_choices : 7
+
+  // 1. Always hide Level-9 Spell Immunity subspells (CBMSI90..CBMSI97) from chargen / Sorcerer lists.
+  ACTION_IF (_new_si9 != 0) BEGIN
+    OUTER_FOR (s = 0; s < 8; ++s) BEGIN
+      LAF cbmagic_hide_in_hidespl STR_VAR spell = EVAL ~CBMSI9%s%~ END
+    END
+  END
+
+  OUTER_SPRINT CBM_SCROLL_TO_KEY_LUA ~~
+  ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
+    ACTION_IF (_scroll_inn != 0) BEGIN
+      // 2. Hide SPWI420, 617, 710, 809, 908, 909, 919 from chargen / Sorcerer level-up.
+      ACTION_FOR_EACH sp IN ~SPWI420~ ~SPWI617~ ~SPWI710~ ~SPWI809~ ~SPWI908~ ~SPWI909~ ~SPWI919~ BEGIN
+        LAF cbmagic_hide_in_hidespl STR_VAR spell = EVAL ~%sp%~ END
+      END
+
+      // 3. Create 1x/rest Innates (+ sequencers D/P and Contingency Wizard helpers).
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI420~  dst = ~CBMI420~  old_root = ~SPWI420~ new_root = ~CBMI420~ END
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI420D~ dst = ~CBMI420D~ old_root = ~SPWI420~ new_root = ~CBMI420~ END
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI420P~ dst = ~CBMI420P~ old_root = ~SPWI420~ new_root = ~CBMI420~ END
+
+      LAF cbmagic_create_contingency_innate STR_VAR src = ~SPWI617~ wiz_dst = ~CBMI617W~ dst = ~CBMI617~ END
+
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI710~  dst = ~CBMI710~  old_root = ~SPWI710~ new_root = ~CBMI710~ END
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI710D~ dst = ~CBMI710D~ old_root = ~SPWI710~ new_root = ~CBMI710~ END
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI710P~ dst = ~CBMI710P~ old_root = ~SPWI710~ new_root = ~CBMI710~ END
+
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI809~  dst = ~CBMI809~  old_root = ~SPWI809~ new_root = ~CBMI809~ END
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI809D~ dst = ~CBMI809D~ old_root = ~SPWI809~ new_root = ~CBMI809~ END
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI809P~ dst = ~CBMI809P~ old_root = ~SPWI809~ new_root = ~CBMI809~ END
+
+      LAF cbmagic_create_contingency_innate STR_VAR src = ~SPWI908~ wiz_dst = ~CBMI908W~ dst = ~CBMI908~ END
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI909~  dst = ~CBMHTSTP~ END
+      LAF cbmagic_create_innate_from_spell STR_VAR src = ~SPWI919~  dst = ~CBMHWISH~ END
+
+      // 4. Update English descriptions and propagate to scrolls.
+      ACTION_IF cbm_english BEGIN
+        OUTER_SET d60201 = RESOLVE_STR_REF (@60201)
+        OUTER_SET d60202 = RESOLVE_STR_REF (@60202)
+        OUTER_SET d60203 = RESOLVE_STR_REF (@60203)
+        OUTER_SET d60204 = RESOLVE_STR_REF (@60204)
+        OUTER_SET d60205 = RESOLVE_STR_REF (@60205)
+        OUTER_SET d60206 = RESOLVE_STR_REF (@60206)
+        OUTER_SET d60207 = RESOLVE_STR_REF (@60207)
+        LAF cbmagic_update_endgame_desc INT_VAR english = 1 txt_ref = d60201 STR_VAR spell = ~spwi420~ innate = ~cbmi420~ END
+        LAF cbmagic_update_endgame_desc INT_VAR english = 1 txt_ref = d60202 STR_VAR spell = ~spwi617~ innate = ~cbmi617~ wiz_helper = ~cbmi617w~ END
+        LAF cbmagic_update_endgame_desc INT_VAR english = 1 txt_ref = d60203 STR_VAR spell = ~spwi710~ innate = ~cbmi710~ END
+        LAF cbmagic_update_endgame_desc INT_VAR english = 1 txt_ref = d60204 STR_VAR spell = ~spwi809~ innate = ~cbmi809~ END
+        LAF cbmagic_update_endgame_desc INT_VAR english = 1 txt_ref = d60205 STR_VAR spell = ~spwi908~ innate = ~cbmi908~ wiz_helper = ~cbmi908w~ END
+        LAF cbmagic_update_endgame_desc INT_VAR english = 1 txt_ref = d60206 STR_VAR spell = ~spwi909~ innate = ~cbmhtstp~ END
+        LAF cbmagic_update_endgame_desc INT_VAR english = 1 txt_ref = d60207 STR_VAR spell = ~spwi919~ innate = ~cbmhwish~ END
+      END
+
+      // 5. Register mageBookStrings entries for derived Innates/helpers in BGEE.LUA.
+      ACTION_IF FILE_EXISTS_IN_GAME ~BGEE.LUA~ BEGIN
+        COPY_EXISTING ~BGEE.LUA~ ~override~
+          PATCH_IF (INDEX_BUFFER (CASE_SENSITIVE ~mageBookStrings~) >= 0)
+               AND (INDEX_BUFFER (CASE_SENSITIVE ~CBMI420~) < 0) BEGIN
+            REPLACE_TEXTUALLY ~mageBookStrings[ %TAB%]*=[ %TAB%]*{~
+~mageBookStrings = {
+	CBMI420 = mageBookStrings['SPWI420'],
+	CBMI617 = mageBookStrings['SPWI617'],
+	CBMI617W = mageBookStrings['SPWI617'],
+	CBMI710 = mageBookStrings['SPWI710'],
+	CBMI809 = mageBookStrings['SPWI809'],
+	CBMI908 = mageBookStrings['SPWI908'],
+	CBMI908W = mageBookStrings['SPWI908'],~
+          END
+        BUT_ONLY
+      END
+
+      // 6. Create passive HLA marker spells and insert AP_CBMTHLA / AP_CBMWHLA into LU*.2DA tables.
+      OUTER_SET ts_name = RESOLVE_STR_REF (@60210)
+      OUTER_SET ts_desc = RESOLVE_STR_REF (@60211)
+      OUTER_SET ws_name = RESOLVE_STR_REF (@60212)
+      OUTER_SET ws_desc = RESOLVE_STR_REF (@60213)
+      LAF cbmagic_write_simple_spl
+        INT_VAR spl_type = 4 target = 5 ct = 0 name_ref = ts_name desc_ref = ts_desc
+                op1 = 402 op1_tgt = 1 op1_p1 = 909 op1_p2 = 0 op1_tim = 1
+        STR_VAR resref = ~CBMTHLA~ icon = ~SPWI909B~ op1_res = ~CBMHLAT~ END
+      LAF cbmagic_write_simple_spl
+        INT_VAR spl_type = 4 target = 5 ct = 0 name_ref = ws_name desc_ref = ws_desc
+                op1 = 402 op1_tgt = 1 op1_p1 = 919 op1_p2 = 0 op1_tim = 1
+        STR_VAR resref = ~CBMWHLA~ icon = ~SPWI919B~ op1_res = ~CBMHLAW~ END
+      LAF cbmagic_patch_lu_tables END
+
+      // 7. Create scroll cast wrappers CBMS<key> and redirect scroll Ability 0 (keeping op147 Write Magic).
+      ACTION_DEFINE_ASSOCIATIVE_ARRAY cbm_unlock_keys BEGIN
+        spwi420 => 420
+        spwi617 => 617
+        spwi710 => 710
+        spwi809 => 809
+        spwi908 => 908
+        spwi909 => 909
+        spwi919 => 919
+      END
+      ACTION_PHP_EACH cbm_unlock_keys AS spl_low => key_num BEGIN
+        OUTER_SPRINT spl_up ~%spl_low%~
+        ACTION_TO_UPPER spl_up
+        OUTER_SET cast_lvl = (key_num >= 900) ? 18 : ((key_num >= 800) ? 16 : ((key_num >= 700) ? 14 : ((key_num >= 600) ? 12 : 10)))
+        LAF cbmagic_write_simple_spl
+          INT_VAR spl_type = 1 target = 5 ct = 0
+                  op1 = 402 op1_tgt = 1 op1_p1 = key_num op1_p2 = 0 op1_tim = 1
+                  has_op2 = 1 op2 = 146 op2_tgt = 1 op2_p1 = cast_lvl op2_p2 = 1 op2_tim = 1
+          STR_VAR resref = EVAL ~CBMS%key_num%~ op1_res = ~CBMSCRL~ op2_res = EVAL ~%spl_up%~ END
+
+        LAF cbmagic_scrolls_of STR_VAR spell = EVAL ~%spl_low%~ RET scrolls END
+        OUTER_PATCH_SAVE rem ~%scrolls%~ BEGIN REPLACE_TEXTUALLY ~^ +~ ~~ END
+        OUTER_WHILE !(~%rem%~ STRING_EQUAL ~~) BEGIN
+          OUTER_PATCH_SAVE scrl ~%rem%~ BEGIN REPLACE_TEXTUALLY ~ .*$~ ~~ END
+          OUTER_PATCH_SAVE rem ~%rem%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ ?~ ~~ END
+          OUTER_SPRINT scrl_up ~%scrl%~
+          ACTION_TO_UPPER scrl_up
+          OUTER_SPRINT CBM_SCROLL_TO_KEY_LUA ~%CBM_SCROLL_TO_KEY_LUA%    ["%scrl_up%"] = "%key_num%",%LNL%~
+          ACTION_IF FILE_EXISTS_IN_GAME ~%scrl%.itm~ BEGIN
+            COPY_EXISTING ~%scrl%.itm~ ~override~
+              PATCH_IF (BUFFER_LENGTH >= 0x72) BEGIN
+                READ_LONG 0x64 ab_off
+                READ_SHORT 0x68 ab_cnt
+                READ_LONG 0x6a fx_off
+                PATCH_IF (ab_cnt > 0) AND (ab_off + 0x38 <= BUFFER_LENGTH) BEGIN
+                  READ_SHORT (ab_off + 0x1e) fx_n
+                  READ_SHORT (ab_off + 0x20) fx_first
+                  PATCH_IF (fx_off + (fx_first + fx_n) * 0x30 <= BUFFER_LENGTH) BEGIN
+                    FOR (f = 0; f < fx_n; ++f) BEGIN
+                      SET f_at = fx_off + (fx_first + f) * 0x30
+                      READ_SHORT f_at f_op
+                      READ_ASCII (f_at + 0x14) f_res (8) NULL
+                      PATCH_IF ((f_op = 146) OR (f_op = 148)) AND (~%f_res%~ STRING_EQUAL_CASE ~%spl_up%~) BEGIN
+                        WRITE_ASCIIE (f_at + 0x14) ~CBMS%key_num%~ #8
+                      END
+                    END
+                  END
+                END
+              END
+            BUT_ONLY
+          END
+        END
+      END
+    END
+
+    // 8. 7-option Wish helper spells CBMWSHP1..4 & WISH25.DLG patch.
+    ACTION_IF (_wish_cnt > 5) BEGIN
+      OUTER_FOR (w = 1; w <= 4; ++w) BEGIN
+        LAF cbmagic_write_simple_spl
+          INT_VAR spl_type = 4 target = 5 ct = 0
+                  op1 = 402 op1_tgt = 1 op1_p1 = w op1_p2 = 0 op1_tim = 1
+          STR_VAR resref = EVAL ~CBMWSHP%w%~ op1_res = ~CBMWSH7~ END
+      END
+      LAF cbmagic_patch_wish_dlg END
+    END
+
+    // 9. Always copy M_CBMSCR.lua when EEex exists so Wish/rest op402 globals are defined cleanly.
+    COPY ~chriz-bg-magic/lua/M_CBMSCR.lua~ ~override/M_CBMSCR.lua~
+      EVALUATE_BUFFER
+  END
+END

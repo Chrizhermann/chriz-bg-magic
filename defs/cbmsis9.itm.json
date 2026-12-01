@@ -1,0 +1,75 @@
+{
+ "format": "itm",
+ "header": {
+  "signature": "ITM V1  ",
+  "name": 7222,
+  "name_identified": {
+   "text": "Spell Immunity"
+  },
+  "raw_10": "009c8c40000504006c0000000b00805e7260202000000000004009000020000000000000c4090000320053505749353930410000475343524c30310000000000",
+  "description": -1,
+  "description_identified": {
+   "text": "Spell Immunity\n(Abjuration)\n\nLevel: 9\nRange: 0\nDuration: 1 round/level\nCasting Time: 5\nArea of Effect: The caster\nSaving Throw: None\n\nCasting this spell grants the wizard protection from one spell school of <PRO_HISHER> choice for 1 round per level. After the spell is cast, the wizard must choose the school <PRO_HESHE> wishes to be protected from. All spells of this school will not be able to harm or aid the caster for the duration of this spell, including priest spells and area-of-effect spells of that school.\n\nThis protection counts as a 9th-level spell protection and can only be brought down by Pierce Shield or Spellstrike."
+  },
+  "raw_58": "435343524c30310000000000"
+ },
+ "casting": [],
+ "abilities": [
+  {
+   "raw_00": "030003005350574935393041050001000000000000000600000000000100",
+   "raw_22": "0100010000020000",
+   "projectile": 1,
+   "raw_2c": "220021002100000000000000",
+   "effects": [
+    {
+     "opcode": 146,
+     "target": 2,
+     "power": 0,
+     "p1": 18,
+     "p2": 0,
+     "timing": 1,
+     "dispel": 2,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": {
+      "spell": "WIZARD_CBMAGIC_SPELL_IMMUNITY"
+     },
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    }
+   ]
+  },
+  {
+   "raw_00": "030003005350574935393041050001000000000000000600000000000100",
+   "raw_22": "0100010000000000",
+   "projectile": 1,
+   "raw_2c": "220021002100000000000000",
+   "effects": [
+    {
+     "opcode": 147,
+     "target": 1,
+     "power": 0,
+     "p1": 1,
+     "p2": 0,
+     "timing": 1,
+     "dispel": 2,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": {
+      "spell": "WIZARD_CBMAGIC_SPELL_IMMUNITY"
+     },
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    }
+   ]
+  }
+ ]
+}

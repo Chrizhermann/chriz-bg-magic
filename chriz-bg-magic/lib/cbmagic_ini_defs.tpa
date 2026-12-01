@@ -56,6 +56,11 @@ BEGIN
   OUTER_SET $cbm_ini_min(~group_dispel_system~) = 0
   OUTER_SET $cbm_ini_max(~group_dispel_system~) = 1
   OUTER_SET $cbm_ini_default(~group_dispel_system~) = 1
+  OUTER_SET cbm_ini_scroll_arcane_innates = 1
+  OUTER_SPRINT $cbm_ini_type(~scroll_arcane_innates~) ~bool~
+  OUTER_SET $cbm_ini_min(~scroll_arcane_innates~) = 0
+  OUTER_SET $cbm_ini_max(~scroll_arcane_innates~) = 1
+  OUTER_SET $cbm_ini_default(~scroll_arcane_innates~) = 1
   OUTER_SET cbm_ini_new_lesser_breach = 1
   OUTER_SPRINT $cbm_ini_type(~new_lesser_breach~) ~bool~
   OUTER_SET $cbm_ini_min(~new_lesser_breach~) = 0
@@ -91,6 +96,11 @@ BEGIN
   OUTER_SET $cbm_ini_min(~new_conjure_air_elemental~) = 0
   OUTER_SET $cbm_ini_max(~new_conjure_air_elemental~) = 1
   OUTER_SET $cbm_ini_default(~new_conjure_air_elemental~) = 1
+  OUTER_SET cbm_ini_new_spell_immunity_l9 = 1
+  OUTER_SPRINT $cbm_ini_type(~new_spell_immunity_l9~) ~bool~
+  OUTER_SET $cbm_ini_min(~new_spell_immunity_l9~) = 0
+  OUTER_SET $cbm_ini_max(~new_spell_immunity_l9~) = 1
+  OUTER_SET $cbm_ini_default(~new_spell_immunity_l9~) = 1
   OUTER_SET cbm_ini_rework_divine_healing = 1
   OUTER_SPRINT $cbm_ini_type(~rework_divine_healing~) ~bool~
   OUTER_SET $cbm_ini_min(~rework_divine_healing~) = 0
@@ -276,14 +286,19 @@ BEGIN
   OUTER_SET $cbm_ini_min(~celestial_ct~) = 1
   OUTER_SET $cbm_ini_max(~celestial_ct~) = 9
   OUTER_SET $cbm_ini_default(~celestial_ct~) = 9
-  OUTER_SET cbm_ini_deva_duration_turns = 3
+  OUTER_SET cbm_ini_deva_duration_turns = 2
   OUTER_SPRINT $cbm_ini_type(~deva_duration_turns~) ~int~
   OUTER_SET $cbm_ini_min(~deva_duration_turns~) = 1
   OUTER_SET $cbm_ini_max(~deva_duration_turns~) = 20
-  OUTER_SET $cbm_ini_default(~deva_duration_turns~) = 3
+  OUTER_SET $cbm_ini_default(~deva_duration_turns~) = 2
   OUTER_SET cbm_ini_planetar_duration_turns = 2
   OUTER_SPRINT $cbm_ini_type(~planetar_duration_turns~) ~int~
   OUTER_SET $cbm_ini_min(~planetar_duration_turns~) = 1
   OUTER_SET $cbm_ini_max(~planetar_duration_turns~) = 20
   OUTER_SET $cbm_ini_default(~planetar_duration_turns~) = 2
+  OUTER_SET cbm_ini_wish_choices = 7
+  OUTER_SPRINT $cbm_ini_type(~wish_choices~) ~int~
+  OUTER_SET $cbm_ini_min(~wish_choices~) = 5
+  OUTER_SET $cbm_ini_max(~wish_choices~) = 10
+  OUTER_SET $cbm_ini_default(~wish_choices~) = 7
 END

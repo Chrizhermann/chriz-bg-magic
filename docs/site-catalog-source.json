@@ -17,7 +17,7 @@
         "Animal Rage"
       ],
       "affectedValues": "THAC0, damage, and saving throws",
-      "notes": "Temporary HP from Courage and Righteous Wrath still stack; Haste, Improved Haste, and Righteous Wrath grant at most +1 extra attack at a time (with EEex)."
+      "notes": "Temporary HP from Courage and Righteous Wrath still stack; only the strongest magical extra-attack bonus applies among Improved Haste (+1.5), Righteous Wrath (+1), and Haste (+0.5) (with EEex)."
     },
     {
       "type": "Favor",
@@ -113,21 +113,18 @@
         "divine-summon-deva",
         "divine-summon-fallen-deva"
       ],
-      "summary": "Summoned Devas (3 turns) and Planetars (2 turns) are rebalanced without permanent Haste, capped at 1 Deva and 1 Planetar at a time.",
+      "summary": "Devas become 2-turn heavy healing/rescue bulwarks (144 HP, 2 APR, heavy mace with custom impact) while Planetars become pure offensive 3 APR champions with zero healing—and both share a 1-celestial party cap.",
       "bullets": [
-        "Planetars have 18 HD and 152 HP (without permanent Haste); Devas have 14 HD and 136 HP, and you control their full spellbooks.",
-        "Takes 1 round to cast (casting time 9, 30-ft. range), and Death Spell no longer instakills summoned Devas or Planetars.",
-        "Party cap allows up to one (Fallen) Deva and one (Dark) Planetar on the field at the same time."
+        "Classic winged celestial appearances restored for both Good and Fallen/Dark celestials.",
+        "Devas keep Heal, Greater Restoration, Raise Dead, Mass Cure, Lesser Restoration, and party protection buffs.",
+        "Planetars cast faster offensive magic and swing 3 times per round with a 15% Vorpal and 25% outside-in dispel greatsword, with no permanent Haste."
       ],
-      "openQuestions": [
-        "Are the 2–3 turn durations and Planetar stats without permanent Haste strong enough for ToB fights?",
-        "Should 1 Deva + 1 Planetar remain allowed together, or should the cap be 1 celestial total?"
-      ]
+      "openQuestions": []
     },
     {
       "id": "improved-haste",
       "direction": "rework",
-      "badge": "Discussion · Haste & APR",
+      "badge": "Rework · Party Haste & APR",
       "title": "Improved Haste & Attack Cap",
       "spellSlugs": [
         "wizard-improved-haste",
@@ -135,14 +132,12 @@
         "divine-righteous-wrath-of-the-faithful",
         "wizard-slow"
       ],
-      "summary": "Improved Haste is reworked from single-target double attacks (up to 10 APR) into a 15-ft. party combat buff granting +1 extra attack, +2 THAC0, +2 AC, and +2 Save vs. Breath.",
+      "summary": "Improved Haste is reworked from single-target double attacks (up to 10 APR) into a 15-ft. party combat buff granting +1.5 extra attacks per round and +6 movement rate without extra THAC0, AC, or save stacking.",
       "bullets": [
-        "Improved Haste lasts 3 rounds + 1 round/level (casting time 6), grants +6 movement rate and Slow immunity, and caps extra attacks from Haste, Improved Haste, and Righteous Wrath at +1 total (with EEex).",
-        "Haste and Slow cancel each other across both spells and items."
+        "Lasts 3 rounds + 1 round/level (casting time 6), causes no fatigue, and both dispels and blocks 3rd-level Slow.",
+        "Strongest-only extra-attack cap (with EEex): Improved Haste (+1.5) overrides Righteous Wrath of the Faithful (+1) and Haste (+0.5) without stacking."
       ],
-      "openQuestions": [
-        "Should we buff this party-wide version further, or let Improved Haste raise the attack cap (for example to 6–7 APR with EEex) instead of doubling attacks to 10?"
-      ]
+      "openQuestions": []
     },
     {
       "id": "dispelling-screen",
@@ -228,6 +223,28 @@
         "Six new spells: Faerie Fire (L1), Icelance (L3 Druid), Protection from Cold (L3), Protection from Acid (L4), Mass Regenerate (L5), and Conjure Air Elemental (L6 Druid)."
       ],
       "openQuestions": []
+    },
+    {
+      "id": "endgame-arcane-unlocks",
+      "direction": "rework",
+      "badge": "Endgame Arcane · Level 9 & Unlocks",
+      "title": "Level-9 Spell Immunity & Scroll-Unlocked Innates",
+      "spellSlugs": [
+        "wizard-spell-immunity",
+        "wizard-minor-sequencer",
+        "wizard-contingency",
+        "wizard-spell-sequencer",
+        "wizard-spell-trigger",
+        "wizard-chain-contingency",
+        "wizard-time-stop",
+        "wizard-wish"
+      ],
+      "summary": "Single-school Spell Immunity moves to Level 9, Sequencers and Contingencies unlock via scrolls into 1/rest innates, and Time Stop and Wish require both a scroll and a High-Level Ability pick.",
+      "bullets": [
+        "Mages unlock Sequencers and Contingencies on scroll learn and Sorcerers awaken them on first quick-slot cast once they have arcane slots of that level; spare scrolls still cast from quick slots.",
+        "Wish presents 7 choices per cast (scales with Wisdom), and Wish Magical Rest restores other abilities without resetting Wish itself."
+      ],
+      "openQuestions": []
     }
   ],
   "systemRules": [
@@ -276,6 +293,8 @@
     }
   ],
   "internalResrefs": [
+    "cbmdvst",
+    "cbmdvsu",
     "cbmfrem",
     "cbmg605a",
     "cbmg605b",
@@ -315,6 +334,14 @@
     "cbmsgob",
     "cbmsgoc",
     "cbmsgog",
+    "cbmsi90",
+    "cbmsi91",
+    "cbmsi92",
+    "cbmsi93",
+    "cbmsi94",
+    "cbmsi95",
+    "cbmsi96",
+    "cbmsi97",
     "cbmsis",
     "cbmsisi",
     "cbmsisl",
@@ -361,6 +388,7 @@
     "spwi955",
     "spwish07",
     "spwish08",
+    "spwish16",
     "spwish20",
     "spwish21",
     "spwish25",
@@ -684,7 +712,7 @@
         "save-mechanics",
         "eeex"
       ],
-      "summary": "Cancels and is cancelled by Slow, no longer ends Improved Haste or Righteous Wrath of the Faithful, and shares the +1 extra-attack cap (with EEex).",
+      "summary": "Cancels and is cancelled by Slow, no longer ends Improved Haste or Righteous Wrath of the Faithful, and shares the strongest-only extra-attack cap (+0.5 vs. +1 Righteous Wrath vs. +1.5 Improved Haste, with EEex).",
       "changeType": "rework"
     },
     {
@@ -1225,8 +1253,8 @@
       "tags": [
         "eeex"
       ],
-      "summary": "Reworked from single-target double attacks into a 15-ft. party buff (3 rounds + 1 round/level, casting time 6): +1 extra attack (doesn't stack with Haste or Righteous Wrath), +2 THAC0, +2 AC, +2 Save vs. Breath, +6 movement rate, and Slow immunity.",
-      "typedNote": "Shares the +1 extra-attack cap with Haste and Righteous Wrath of the Faithful (with EEex).",
+      "summary": "Reworked from single-target double attacks into a 15-ft. party buff (3 rounds + 1 round/level, casting time 6): +1.5 extra attacks per round (strongest-only cap with Haste and Righteous Wrath), +6 movement rate, no fatigue, and Slow immunity.",
+      "typedNote": "Strongest extra-attack bonus applies (+1.5 from Improved Haste beats +1 Righteous Wrath of the Faithful and +0.5 Haste, with EEex).",
       "changeType": "rework"
     },
     {
@@ -1715,7 +1743,7 @@
         "celestial",
         "summon"
       ],
-      "summary": "Summons a rebalanced 18 HD, 152 HP Planetar for 2 turns (no permanent Haste, 15% vorpal greatsword +3, player-controlled spells); 1-round casting time, ignores Death Spell, and shares a 1-Planetar party cap.",
+      "summary": "2-turn pure offensive celestial (152 HP, AC -7, THAC0 0, 3 APR, +6 movement, zero healing/restoration) with a Greatsword +3 (15% Vorpal, 25% outside-in dispel strip) and Globe of Blades; 1 summoned celestial per party.",
       "access": "Wizard HLA",
       "changeType": "rework"
     },
@@ -1731,7 +1759,7 @@
         "celestial",
         "summon"
       ],
-      "summary": "Summons a rebalanced 18 HD, 152 HP Dark Planetar for 2 turns (no permanent Haste, 15% vorpal greatsword +3, player-controlled spells); 1-round casting time, ignores Death Spell, and shares a 1-Planetar party cap.",
+      "summary": "2-turn pure offensive destroyer (152 HP, AC -7, THAC0 0, 3 APR, +6 movement, zero healing/restoration) with a Greatsword +3 (15% Vorpal, 25% outside-in dispel strip) and Fire Storm; 1 summoned celestial per party.",
       "access": "Wizard HLA",
       "changeType": "rework"
     },
@@ -2663,10 +2691,10 @@
         "typed-bonus",
         "eeex"
       ],
-      "summary": "When IWD spells are installed, its THAC0, damage, and saving-throw bonuses count as Morale bonuses while temporary HP still stack; extra attacks follow the +1 extra-attack cap with Haste and Improved Haste (with EEex).",
+      "summary": "When IWD spells are installed, its THAC0, damage, and saving-throw bonuses count as Morale bonuses while temporary HP still stack; its +1 extra attack follows the strongest-only extra-attack cap with Haste and Improved Haste (with EEex).",
       "access": "Cleric",
       "descriptionTra": "tra:50100",
-      "typedNote": "Morale bonus (THAC0, damage, saves) and shares the +1 extra-attack cap with Haste and Improved Haste (with EEex).",
+      "typedNote": "Morale bonus (THAC0, damage, saves) and shares the strongest-only extra-attack cap (+1 vs. +0.5 Haste vs. +1.5 Improved Haste, with EEex).",
       "changeType": "rework"
     },
     {
@@ -3137,7 +3165,7 @@
         "celestial",
         "summon"
       ],
-      "summary": "Summons a rebalanced 14 HD, 136 HP Deva for 3 turns (player-controlled priest spells, Heavy Mace +3); 1-round casting time, ignores Death Spell, and shares a 1-Deva party cap.",
+      "summary": "2-turn heavy divine bulwark (144 HP, AC -7, 2 APR, 75% magic resistance, 25% physical resistance) with Heal x2, Greater Restoration, Raise Dead, Mass Cure x2, Lesser Restoration x2, and a heavy mace (undead slay + 50% 1-round stun); 1 summoned celestial per party.",
       "access": "Cleric & Paladin HLA",
       "relatedResrefs": [
         "SPCL923"
@@ -3156,7 +3184,7 @@
         "celestial",
         "summon"
       ],
-      "summary": "Summons a rebalanced 14 HD, 136 HP Fallen Deva for 3 turns (player-controlled dark priest spells, Long Sword +3 with +1d8 fire and bleed); 1-round casting time, ignores Death Spell, and shares a 1-Deva party cap.",
+      "summary": "2-turn heavy divine bastion with vital healing (Heal, Greater Restoration, Mass Cure x2, Harm, Unholy Word) and a flaming mace (1d6 fire, 4 HP self-heal, -2 AC sunder); 1 summoned celestial per party.",
       "access": "Cleric & Paladin HLA",
       "relatedResrefs": [
         "SPCL935"
@@ -3270,6 +3298,48 @@
       "summary": "Duration shortened from 24 hours to 1 turn and refreshes on recast, matching the unified Invisibility duration.",
       "access": "Druid / Shaman / Ranger",
       "changeType": "nerf"
+    },
+    {
+      "slug": "wizard-spell-immunity",
+      "resref": "CBMSIM9",
+      "tradition": "wizard",
+      "level": 9,
+      "levelLabel": "Level 9",
+      "source": "defs:cbmsim9",
+      "origin": "new",
+      "tags": [
+        "dispel-protection"
+      ],
+      "summary": "Classic single-school Spell Immunity returns as a 9th-level abjuration spell (1 round/level, casting time 5, minimum 18 rounds), while Level 5 stays Dispelling Screen.",
+      "changeType": "new"
+    },
+    {
+      "slug": "wizard-time-stop",
+      "resref": "SPWI909",
+      "tradition": "wizard",
+      "level": 9,
+      "levelLabel": "Level 9 · HLA",
+      "source": "bg2ee:spwi909",
+      "origin": "modified",
+      "tags": [
+        "eeex"
+      ],
+      "summary": "Removed from regular Level-9 memorization; unlocked as a 1/rest innate High-Level Ability once you have both learned a scroll (or awakened one from a quick slot) and chosen the Time Stop HLA (with EEex).",
+      "changeType": "rework"
+    },
+    {
+      "slug": "wizard-wish",
+      "resref": "SPWI919",
+      "tradition": "wizard",
+      "level": 9,
+      "levelLabel": "Level 9 · HLA",
+      "source": "bg2ee:spwi919",
+      "origin": "modified",
+      "tags": [
+        "eeex"
+      ],
+      "summary": "Removed from regular Level-9 memorization; unlocked as a 1/rest innate High-Level Ability via scroll + Wish HLA, offering 7 options whose Magical Rest never recharges Wish itself (with EEex).",
+      "changeType": "rework"
     }
   ]
 }

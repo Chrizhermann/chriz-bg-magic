@@ -143,6 +143,42 @@
      "save": 4,
      "bonus": -2,
      "special": 0
+    },
+    {
+     "opcode": 215,
+     "target": 2,
+     "power": 0,
+     "p1": 0,
+     "p2": 1,
+     "timing": 0,
+     "dispel": 0,
+     "duration": 1,
+     "prob1": 25,
+     "prob2": 0,
+     "resource": "spdispma",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    },
+    {
+     "opcode": 402,
+     "target": 2,
+     "power": 0,
+     "p1": 0,
+     "p2": 0,
+     "timing": 1,
+     "dispel": 0,
+     "duration": 0,
+     "prob1": 25,
+     "prob2": 0,
+     "resource": "CBMAROW",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
     }
    ]
   }

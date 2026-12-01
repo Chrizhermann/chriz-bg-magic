@@ -90,15 +90,37 @@ The basilisk turns one creature within 50 feet to stone unless it saves vs. Poly
 The mind flayer stuns one creature within 20 feet for 60 seconds unless it saves vs. Spell. It can be used again at once.~
 @70030 = ~Gas Cloud
 The iron golem breathes a cloud of poison at a point within 20 feet: it poisons for 18 seconds, 3 damage at a time, unless a save vs. Death at -2 succeeds. It can be used again after 3 rounds.~
-@70031 = ~Shapeshift: Invisible Stalker~
-@70032 = ~Shapeshift: Invisible Stalker
+@70031 = ~Immunity: Abjuration~
+@70032 = ~Immunity: Conjuration~
+@70033 = ~Immunity: Divination~
+@70034 = ~Immunity: Enchantment~
+@70035 = ~Immunity: Illusion~
+@70036 = ~Immunity: Evocation~
+@70037 = ~Immunity: Necromancy~
+@70038 = ~Immunity: Alteration~
+@70039 = ~Spell Immunity~
+@70040 = ~Spell Immunity
+(Abjuration)
+
+Level: 9
+Range: 0
+Duration: 1 round/level
+Casting Time: 5
+Area of Effect: The caster
+Saving Throw: None
+
+Casting this spell grants the wizard protection from one spell school of <PRO_HISHER> choice for 1 round per level. After the spell is cast, the wizard must choose the school <PRO_HESHE> wishes to be protected from. All spells of this school will not be able to harm or aid the caster for the duration of this spell, including priest spells and area-of-effect spells of that school.
+
+This protection counts as a 9th-level spell protection and can only be brought down by Pierce Shield or Spellstrike.~
+@70041 = ~Shapeshift: Invisible Stalker~
+@70042 = ~Shapeshift: Invisible Stalker
 The caster becomes an invisible stalker: Strength 18/10, Dexterity 17, base Armor Class -3, THAC0 11, 1 attack per round, 2d8 crushing damage as a +2 weapon. 80% resistance to missiles, 30% to fire, cold, electricity and acid. Every round the stalker becomes improved-invisible for that round. Spells and items can be used in this form.~
-@70033 = ~Shapeshift: Marilith~
-@70034 = ~Shapeshift: Marilith
+@70043 = ~Shapeshift: Marilith~
+@70044 = ~Shapeshift: Marilith
 The caster becomes a marilith: Strength 19, Dexterity 18, base Armor Class -6, THAC0 8, 5 attacks per round, 1d8 slashing damage as a +4 weapon, which can add 1d6 damage of a random element and poison. Magic Resistance 85%, immune to fire and electricity, 50% resistance to cold, immune to charm, fear, poison and disease. Teleport takes the marilith to a point in sight and can be used again at once. Spells and items can be used in this form.~
-@70035 = ~Teleport
+@70045 = ~Teleport
 The marilith teleports to a point in sight. It can be used again at once.~
-@70036 = ~Conjure Water Elemental
+@70046 = ~Conjure Water Elemental
 (Conjuration/Summoning)
 
 Level: 6
@@ -109,8 +131,8 @@ Area of Effect: Special
 Saving Throw: None
 
 The caster summons a water elemental. At 12th level the chances of a 12-, 16-, or 24-Hit-Dice elemental are 64% / 35% / 1%. Each level through 20th shifts 1% from the 12-Hit-Dice chance to the 24-Hit-Dice chance, reaching 56% / 35% / 9%. The elemental contests the caster's control for 3 rounds; there is a 15% chance that it becomes hostile when the contest ends.~
-@70037 = ~Invulnerable to swarm attacks~
-@70038 = ~This potion confers invisibility similar to the 2nd-level wizard spell of the same name. Entering combat terminates invisibility. Barring that, the effects will last for 1 turn.
+@70047 = ~Invulnerable to swarm attacks~
+@70048 = ~This potion confers invisibility similar to the 2nd-level wizard spell of the same name. Entering combat terminates invisibility. Barring that, the effects will last for 1 turn.
 
 STATISTICS:
 
@@ -118,7 +140,7 @@ Special: Invisibility
 Duration: 1 turn
 
 Weight: 1~
-@70039 = ~Ring of Invisibility: Sandthief's Ring 
+@70049 = ~Ring of Invisibility: Sandthief's Ring 
 Held by a master Thief for the better part of a generation, this ring was put to bold use in the markets of Waterdeep. Working a crowd in broad daylight, the rogue would steal countless numbers of purses from nobles, replacing them with bags of sand so the theft would go unnoticed. His identity was never known, but the name "Sandthief" was cursed loudly in its stead. It is rumored he retired, and now lives among the nobles he used to rob.
 
 STATISTICS:
@@ -129,7 +151,7 @@ Charge abilities:
   Area of Effect: The wearer
 
 Weight: 0~
-@70040 = ~This ring is relatively unadorned, but the vile magic within radiates intense evil. Indeed, its creator, Kangaxx, was no less evil himself, even before millennia of undeath honed his power. It is said that a cadre of Netherese mages fought and imprisoned the demilich once, but being unable to truly destroy him, they became liches themselves to stand guard over his remains. The construction of the ring may have led to their enmity, as each of the gem's nine facets was supposedly empowered by sacrifice and death.
+@70050 = ~This ring is relatively unadorned, but the vile magic within radiates intense evil. Indeed, its creator, Kangaxx, was no less evil himself, even before millennia of undeath honed his power. It is said that a cadre of Netherese mages fought and imprisoned the demilich once, but being unable to truly destroy him, they became liches themselves to stand guard over his remains. The construction of the ring may have led to their enmity, as each of the gem's nine facets was supposedly empowered by sacrifice and death.
 
 STATISTICS:
 
@@ -150,7 +172,7 @@ Charge abilities:
   Area of Effect: The wearer
 
 Weight: 0~
-@70041 = ~Ring of Improved Invisibility: The Specter's Ring
+@70051 = ~Ring of Improved Invisibility: The Specter's Ring
 A ruthless assassin of Tethyr known only as the Specter used this ring to great effect many years ago. Striking completely unseen, his victims' demises were often attributed to angry ghosts and spirits.
 
 STATISTICS:
@@ -161,8 +183,8 @@ Charge abilities:
   Area of Effect: The user
 
 Weight: 0~
-@70042 = ~Invisibility Sphere~
-@70043 = ~Invisibility Sphere
+@70052 = ~Invisibility Sphere~
+@70053 = ~Invisibility Sphere
 (Illusion/Phantasm)
 
 Level: 3
@@ -173,7 +195,7 @@ Area of Effect: 10-ft. radius
 Saving Throw: None
 
 This spell causes all friendly creatures within 10 ft. of the caster to vanish from sight and be undetectable by normal vision or even infravision. Of course, the invisible creature(s) are not magically silenced, and certain other conditions can render the creature(s) detectable. Even allies cannot see the invisible creature(s) or their gear, unless these allies can normally see invisible things or employ magic to do so. Items dropped or put down by the invisible creature(s) become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature(s). The spell remains in effect until it is magically broken or dispelled, until the wizard or recipient cancels it, until the recipient attacks any creature, or until 3 rounds have passed. The invisible being(s) cannot open doors, talk, eat, climb stairs, etc. If they attack, they immediately become visible, although the invisibility enables them to attack first.~
-@70044 = ~Lightning Bolt
+@70054 = ~Lightning Bolt
 (Evocation)
 
 Level: 3
@@ -184,7 +206,7 @@ Area of Effect: Path of bolt
 Saving Throw: 1/2
 
 Upon casting this spell, the wizard releases a powerful stroke of electrical energy that inflicts 1d6 points of damage per level of the caster (maximum damage of 10d6) to each creature within its area of effect. A successful Saving Throw vs. Breath reduces this damage to half (round fractions down). If the lightning bolt intersects with a wall, it will bounce until it reaches its full length.~
-@70045 = ~Skull Trap
+@70055 = ~Skull Trap
 (Necromancy)
 
 Level: 3
@@ -195,7 +217,7 @@ Area of Effect: 11-ft. radius
 Saving Throw: 1/2
 
 When this spell is cast, a skull is thrown by the caster at the target area. The skull floats in the area until a creature comes within 8 ft. of it. When this happens, the skull is triggered and explodes damaging everyone within a 11-ft. radius. The damage inflicted is equal to 1d6 per level of the caster (to a maximum of 12d6), or half with a successful Saving Throw vs. Breath. When casting this spell, it is wise to set it far away from the party lest they set it off accidentally.~
-@70046 = ~Confusion
+@70056 = ~Confusion
 (Enchantment/Charm)
 
 Level: 4
@@ -206,7 +228,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Neg.
 
 This spell causes confusion in one or more enemy creatures within the area, creating indecision and the inability to take effective action. All enemy creatures within the area of effect are allowed Saving Throw vs. Spell with a -2 penalty. Those successfully saving are unaffected by the spell, whereas those who fail their Saving Throws will either go berserk, stand confused, or wander about for the duration of the spell. Wandering creatures move as far from the caster as possible, according to their most typical mode of movement (characters walk, fish swim, bats fly, etc.). Any confused creature that is attacked perceives the attacker as an enemy and acts according to its basic nature. The spell lasts for 4 rounds (5 rounds at 15th level and 6 rounds at 20th level).~
-@70047 = ~Cloudkill
+@70057 = ~Cloudkill
 (Conjuration/Summoning)
 
 Level: 5
@@ -217,7 +239,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Special
 
 This spell generates a billowing cloud of ghastly, yellowish green vapors that is so toxic as to slay any creature with 4 or fewer Hit Dice, and causes creatures with 5 to 6 Hit Dice to roll Saving Throws vs. Poison with a -4 penalty or be slain. Holding one's breath has no effect on the lethality of the spell. Those above 6th level (or 6 Hit Dice) must leave the cloud immediately or suffer 1d10 points of poison damage each round while in the area of effect.~
-@70048 = ~Cure Serious Wounds
+@70058 = ~Cure Serious Wounds
 (Necromancy)
 
 Level: 4
@@ -229,7 +251,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 This spell is a more potent version of the Cure Light Wounds spell. The priest targets a creature within range and heals 3d8 + 7 points of wound or other injury damage to the creature's body. This healing cannot affect noncorporeal, nonliving, or extraplanar creatures.~
-@70049 = ~Free Action
+@70059 = ~Free Action
 (Abjuration)
 
 Level: 4
@@ -241,7 +263,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 While under the effects of this spell, the recipient becomes immune to anything that affects <PRO_HISHER> movement. This includes the effects of Web, Hold Person, Grease, Entangle, Slow, and Stun.~
-@70050 = ~Neutralize Poison
+@70060 = ~Neutralize Poison
 (Necromancy)
 
 Level: 4
@@ -253,7 +275,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 This spell removes all toxins from the body, both natural and magical in nature. When this spell is cast upon an individual, it immediately neutralizes any poison and renders the target immune to poison for 1 turn per level of the caster.~
-@70051 = ~Defensive Harmony
+@70061 = ~Defensive Harmony
 (Enchantment/Charm)
 
 Level: 4
@@ -267,7 +289,7 @@ Saving Throw: None
 Defensive Harmony grants affected creatures a defensive bonus by bestowing an enchanted coordination on their attacks and defenses. This allows a group of creatures to act as a single unit for a single battle or encounter. The effect is always centered on the caster, but affects all allies within a 15-ft. radius. Those affected can move outside of this area after the spell is cast and still enjoy the benefits of the harmony. While the spell is in effect, each affected creature gains a +4 bonus to <PRO_HISHER> Armor Class. This lasts for 6 rounds or until dispelled.
 
 Typed spell effects: AC +4 (Dodge); Values may depend on caster level and target.~
-@70052 = ~Spirit Armor
+@70062 = ~Spirit Armor
 (Necromancy)
 
 Level: 4
@@ -284,7 +306,7 @@ The spirit armor does not work cumulatively with any other armor; however, Dexte
 There is a danger, however, as when the spell runs out, the external portion of the spirit is temporarily lost, inflicting 2d4 points of damage upon the target unless the creature makes a Saving Throw vs. Spell.
 
 Typed spell effects: save vs. spell +3 (Deflection); Values may depend on caster level and target.~
-@70053 = ~Cure Critical Wounds
+@70063 = ~Cure Critical Wounds
 (Necromancy)
 
 Level: 5
@@ -296,7 +318,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 The Cure Critical Wounds spell is a very potent version of the Cure Light Wounds spell. The priest targets a creature within range and heals 4d8 + 12 points of damage from wounds or other injuries. The spell does not affect creatures without corporeal bodies, those of extraplanar origin, or those not living.~
-@70054 = ~Flame Strike
+@70064 = ~Flame Strike
 (Evocation)
 
 Level: 5
@@ -308,7 +330,7 @@ Area of Effect: 1 creature
 Saving Throw: 1/2
 
 When the priest calls down a Flame Strike spell, a vertical column of fire roars downward in the exact location called for by the caster. The target must roll a Saving Throw vs. Breath. Failure means the creature sustains 1d8 points of damage per level of the caster; otherwise, the damage is halved.~
-@70055 = ~Grease
+@70065 = ~Grease
 (Conjuration/Summoning)
 
 Level: 1
@@ -319,7 +341,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Special
 
 A Grease spell covers a material surface with a slippery layer of a fatty, greasy nature. Any creature entering the area or caught in it when the spell is cast must save vs. Breath at +2 or slip and slide, unable to move effectively. Those who successfully save can move, albeit slowly, for the rest of the round (but will need to save vs. Breath again the following round). Those who remain in the area are allowed a Saving Throw each round until they escape the area. Dragons and flying and incorporeal creatures are not affected.~
-@70056 = ~Find Familiar
+@70066 = ~Find Familiar
 (Universal)
 
 Level: 1
@@ -394,7 +416,7 @@ CHAOTIC EVIL: Quasit
 – Magic Resistance: 25%
 – Combat: 3 attacks per round at 13 THAC0 for 1d6 damage
 – Special Abilities: Has 100% resistance to fire, cold, and electricity. Can cast Horror and Blur once per day. Regenerates 1 HP/round.~
-@70057 = ~Power Word, Sleep
+@70067 = ~Power Word, Sleep
 (Enchantment/Charm)
 
 Level: 2
@@ -405,7 +427,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When a wizard calls upon a Power Word, Sleep spell, <PRO_HESHE> causes a comatose slumber to come upon 1 creature (other than undead, dragons and elementals). The creature targeted must have less than 20 Hit Points and gets no Saving Throw. Magically sleeping opponents can be attacked with substantial bonuses. The Sleep effect will last for 5 rounds. This spell has no effect on creatures with more than 20 Hit Points. Any damage wakes a sleeping creature at once.~
-@70058 = ~Minor Spell Deflection
+@70068 = ~Minor Spell Deflection
 (Abjuration)
 
 Level: 3
@@ -416,7 +438,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 This spell is similar to the 6th-level spell Spell Deflection, which causes the spells cast against the wizard to be absorbed and consumed. This spell affects a total of 4 spell levels, including spells cast from scrolls and innate spell-like abilities, but excludes the following: area effects that are not centered directly upon the wizard, as well as area effects that are stationary, such as Cloudkill and Stinking Cloud. As long as the spell is cast directly at the wizard, it will be absorbed. This spell will only affect up to 4th-level spells, but if it tries to absorb a spell that goes over its limit, the spell will fail and the spell deflection will be canceled. For example, if there is only 1 level left and a 3rd-level spell is cast at the wizard, the spell will be absorbed while canceling the Spell Deflection.~
-@70059 = ~Minor Sequencer
+@70069 = ~Minor Sequencer
 (Universal)
 
 Level: 4
@@ -429,7 +451,7 @@ Saving Throw: None
 This spell allows a wizard to store two spells and activate them both at the same time from <PRO_HISHER> Special Ability button. Both spells must be of 2nd level or lower. To create a sequencer, a Mage must memorize not only Minor Sequencer but also the spells <PRO_HESHE> intends to store in it (a Sorcerer can store spells of any level for which <PRO_HESHE> still has spell slots). After casting Minor Sequencer, the player will be prompted to choose the sequenced spells from those <PRO_HESHE> has memorized.
 
 A sequencer lasts until activated and, once used, releases its spells immediately (no casting time). The Special Ability icon also disappears until the next time a sequencer is formed. A wizard can possess only one Minor Sequencer at a time, and it may not be given to other characters.~
-@70060 = ~Teleport Field
+@70070 = ~Teleport Field
 (Alteration)
 
 Level: 4
@@ -440,8 +462,8 @@ Area of Effect: 15-ft. radius
 Saving Throw: Neg.
 
 The wizard instigates a teleportation effect that randomly teleports all enemies in this area for the duration of the spell unless they make a Saving Throw vs. Spell with a -4 penalty. Teleport Field is best used against multiple enemies, serving to confuse them and allowing the wizard to concentrate on activating <PRO_HISHER> defenses.~
-@70061 = ~Dispelling Screen~
-@70062 = ~Dispelling Screen
+@70071 = ~Dispelling Screen~
+@70072 = ~Dispelling Screen
 (Abjuration)
 
 Level: 5
@@ -452,7 +474,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 This spell wards the caster and nearby allies with a protective screen against magic removal for 5 turns. For each protected creature, the screen absorbs and negates the next Dispel Magic, Remove Magic, Lesser Breach, Breach, or Arrow of Dispelling effect that strikes them, lingering for 3 seconds before dissipating. Higher-level magic attacks such as Pierce Shield and Spellstrike tear down Dispelling Screen immediately without being absorbed by it.~
-@70063 = ~Lower Resistance
+@70073 = ~Lower Resistance
 (Abjuration)
 
 Level: 5
@@ -463,7 +485,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When cast upon a target creature, this spell will lower the Magic Resistance of this creature by 30% + 1% per level of the caster. There is no Saving Throw, and the target's Magic Resistance, if any, does not affect this spell. For example, if a creature has 60% Magic Resistance and this spell is cast on it by a 15th-level Mage, then the target's Magic Resistance would be lowered by 45% automatically. This effect is cumulative for each casting of this spell: If Lower Resistance was cast upon the same creature again, the creature's Magic Resistance would be 60% - 45% (initial casting) - 45% (current casting), which would leave the creature with 0% Magic Resistance. This spell will last until its duration expires and cannot be dispelled.~
-@70064 = ~Oracle
+@70074 = ~Oracle
 (Divination)
 
 Level: 5
@@ -474,7 +496,7 @@ Area of Effect: 30-ft. radius
 Saving Throw: None
 
 When cast, this spell will cancel all Illusion/Phantasm spells of 9th level and lower within its area of effect. The spells affected are Reflected Image, Invisibility, Mirror Image, Non-Detection, Improved Invisibility, Shadow Door, Mislead, Project Image, and Mass Invisibility. The caster can control just whom this spell affects. Therefore, it will affect only creatures that are not in the caster's party. The area of effect is roughly a 30-ft. radius around the caster.~
-@70065 = ~Color Spray
+@70075 = ~Color Spray
 (Alteration)
 
 Level: 1
@@ -485,7 +507,7 @@ Area of Effect: 15-ft. cone with 90-deg. arc
 Saving Throw: Special
 
 Upon casting this spell, the wizard causes a vivid, fan-shaped spray of clashing colors to spring forth from <PRO_HISHER> hand. 1d6 creatures within the area are affected in order of increasing distance from the wizard. All creatures in the area of effect that have 4 Hit Dice or less must make a successful Saving Throw or be rendered unconscious for 5 rounds. Any damage wakes an unconscious creature at once.~
-@70066 = ~Blindness
+@70076 = ~Blindness
 (Illusion/Phantasm)
 
 Level: 1
@@ -496,7 +518,7 @@ Area of Effect: 1 creature
 Saving Throw: Neg.
 
 This 1st-level spell temporarily blinds its target. A Saving Throw is allowed and, if successful, there are no harmful effects. If a victim is blinded, <PRO_HESHE> receives a -4 penalty to <PRO_HISHER> attack rolls and Armor Class.~
-@70067 = ~Pierce Magic
+@70077 = ~Pierce Magic
 (Abjuration)
 
 Level: 6
@@ -507,7 +529,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When this spell is cast upon a target creature, there will be two major effects: First, the creature's Magic Resistance, if any, will be lowered by half its current value, rounded down, with a minimum reduction of 10 and a maximum of 40 percentage points; second, one spell protection of 8th level or lower affecting the creature, if any, will be canceled. Spells affected by Pierce Magic are Minor Spell Deflection, Minor Spell Turning, Spell Deflection, Spell Turning, Minor Globe of Invulnerability, Spell Immunity, and Globe of Invulnerability. The target's Magic Resistance, if any, does not affect this spell, nor do any of the spell protections. Magic Resistance remains lowered for 5 rounds.~
-@70068 = ~True Sight
+@70078 = ~True Sight
 (Divination)
 
 Level: 6
@@ -518,7 +540,7 @@ Area of Effect: 120-ft. radius
 Saving Throw: None
 
 When this spell is cast, an area roughly 120 ft. in radius around the caster will be affected. Instantly and once per round for 1 turn after this spell is cast, all hostile Illusion/Phantasm spells in the area of effect will be dispelled. The spells that are affected by this are Reflected Image, Invisibility, Mirror Image, Non-Detection, Improved Invisibility, Shadow Door, Mislead, Project Image, and Simulacrum. The area of effect is roughly a 120-ft. radius around the caster. The target's Magic Resistance, if any, does not come into effect with this spell. This spell only affects enemies, thus it is unable to dispel invisibility from a party member.~
-@70069 = ~Power Word, Silence
+@70079 = ~Power Word, Silence
 (Enchantment/Charm)
 
 Level: 6
@@ -529,8 +551,8 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 In using this spell, the wizard points at an individual and utters the Power Word. For the next 7 rounds, that creature cannot make any sound. This silence completely foils any spells that require verbal components. The only ways to counter this spell are either a Dispel Magic or a Vocalize spell. There is no Saving Throw.~
-@70070 = ~Improved Haste~
-@70071 = ~Improved Haste
+@70080 = ~Improved Haste~
+@70081 = ~Improved Haste
 (Alteration)
 
 Level: 6
@@ -540,10 +562,10 @@ Casting Time: 6
 Area of Effect: 15-ft. radius
 Saving Throw: None
 
-When this spell is cast, all allied creatures within a 15-ft. radius are infused with magical speed for 3 rounds plus 1 round per level. Affected creatures move at twice their normal rate (+6 movement rate), gain 1 extra attack per round, and receive a +2 bonus to THAC0, Armor Class, and Saving Throws vs. Breath. Unlike the 3rd-level Haste spell, Improved Haste does not fatigue the recipients when its duration expires.
+When this spell is cast, all allied creatures within a 15-ft. radius are infused with magical speed for 3 rounds plus 1 round per level. Affected creatures move at twice their normal rate (+6 movement rate) and gain 3/2 (1.5) extra attacks per round. Unlike the 3rd-level Haste spell, Improved Haste does not fatigue the recipients when its duration expires.
 
 Improved Haste dispels any Slow effects on the recipients and renders them immune to Slow for its duration. Its effects are dispellable and are not cumulative with Haste or other similar magical speed effects.~
-@70072 = ~Death Fog
+@70082 = ~Death Fog
 (Conjuration/Summoning)
 
 Level: 6
@@ -554,7 +576,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 The casting of a Death Fog spell creates an area of solid fog that has the additional property of being highly acidic. All animal life not immune to acid suffers 8 points of damage for each round they are exposed to the vapors of the Death Fog. Death Fog will also instantly kill all summoned creatures, regardless of their Hit Dice and immunities.~
-@70073 = ~Contingency
+@70083 = ~Contingency
 (Universal)
 
 Level: 6
@@ -569,7 +591,7 @@ Upon casting this spell, the wizard is allowed to choose a spell out of <PRO_HIS
 For example, a 12th-level wizard could place the spell Stoneskin in a contingency with the starting condition being "the wizard reaches 50% of <PRO_HISHER> Hit Points." Once the wizard is reduced to 50% of <PRO_HISHER> Hit Points or below, Stoneskin would be immediately cast upon <PRO_HIMHER>. This requires no action by the wizard, but happens automatically and instantaneously.
 
 A limitation of this spell is that the target of the spell placed in the contingency must be the caster: Therefore, it may not be an offensive spell, nor may it target any other party members.~
-@70074 = ~Conjure Fire Elemental
+@70084 = ~Conjure Fire Elemental
 (Conjuration/Summoning)
 
 Level: 6
@@ -580,7 +602,7 @@ Area of Effect: Special
 Saving Throw: None
 
 Upon casting a Conjure Fire Elemental spell, the caster opens a special gate to the Elemental Plane of Fire, and a fire elemental is summoned in the vicinity of the caster. At 12th level, there is a 64% chance that a 12-Hit-Dice elemental appears, a 35% chance that a 16-Hit-Dice elemental appears, and a 1% chance that a 24-Hit-Dice elemental appears; each caster level up to 20th shifts 1% from the 12-Hit-Dice chance to the 24-Hit-Dice chance (56% / 35% / 9% at 20th level). The elemental will do the bidding of the caster until it is slain or the duration of the spell runs out. All of the commands given to the elemental are done telepathically, so there is no time lost due to miscommunication and no need to know the language of the summoned creature. However, every time this spell is cast, there is a 15% chance that the elemental will escape the instructions of the caster, go berserk, and attack the wizard who dared summoning it. If it can't reach the summoner, it will fight its way toward <PRO_HIMHER>. This berserking elemental will also remain until slain or the spell's duration expires. The elemental is locked into a psychic contest with the caster for 3 rounds after being summoned. At the end of this time, if the caster has won, <PRO_HESHE> has control of the elemental; however, if <PRO_HESHE> has lost, the elemental goes berserk and tries to kill <PRO_HIMHER>. This does not prevent the use of other charm-type spells after the contest was lost. If charm spells are used before the contest is over, they will have no effect on the outcome.~
-@70075 = ~Conjure Air Elemental
+@70085 = ~Conjure Air Elemental
 (Conjuration/Summoning)
 
 Level: 6
@@ -591,7 +613,7 @@ Area of Effect: Special
 Saving Throw: None
 
 Upon casting a Conjure Air Elemental spell, the caster opens a special gate to the Elemental Plane of Air, and an air elemental is summoned in the vicinity of the caster. At 12th level, there is a 64% chance that a 12-Hit-Dice elemental appears, a 35% chance that a 16-Hit-Dice elemental appears, and a 1% chance that a 24-Hit-Dice elemental appears; each caster level up to 20th shifts 1% from the 12-Hit-Dice chance to the 24-Hit-Dice chance (56% / 35% / 9% at 20th level). The elemental will do the bidding of the caster until it is slain or the duration of the spell runs out. All of the commands given to the elemental are done telepathically, so there is no time lost due to miscommunication and no need to know the language of the summoned creature. However, every time this spell is cast, there is a 15% chance that the elemental will escape the instructions of the caster, go berserk, and attack the wizard who dared summoning it. If it can't reach the summoner, it will fight its way toward <PRO_HIMHER>. This berserking elemental will also remain until slain or the spell's duration expires. The elemental is locked into a psychic contest with the caster for 3 rounds after being summoned. At the end of this time, if the caster has won, <PRO_HESHE> has control of the elemental; however, if <PRO_HESHE> has lost, the elemental goes berserk and tries to kill <PRO_HIMHER>. This does not prevent the use of other charm-type spells after the contest was lost. If charm spells are used before the contest is over, they will have no effect on the outcome.~
-@70076 = ~Conjure Earth Elemental
+@70086 = ~Conjure Earth Elemental
 (Conjuration/Summoning)
 
 Level: 6
@@ -602,7 +624,7 @@ Area of Effect: Special
 Saving Throw: None
 
 Upon casting a Conjure Earth Elemental spell, the caster opens a special gate to the Elemental Plane of Earth, and an earth elemental is summoned in the vicinity of the caster. At 12th level, there is a 64% chance that a 12-Hit-Dice elemental appears, a 35% chance that a 16-Hit-Dice elemental appears, and a 1% chance that a 24-Hit-Dice elemental appears; each caster level up to 20th shifts 1% from the 12-Hit-Dice chance to the 24-Hit-Dice chance (56% / 35% / 9% at 20th level). The elemental will do the bidding of the caster until it is slain or the duration of the spell runs out. All of the commands given to the elemental are done telepathically, so there is no time lost due to miscommunication and no need to know the language of the summoned creature. However, every time this spell is cast, there is a 15% chance that the elemental will escape the instructions of the caster, go berserk, and attack the wizard who dared summoning it. If it can't reach the summoner, it will fight its way toward <PRO_HIMHER>. This berserking elemental will also remain until slain or the spell's duration expires. The elemental is locked into a psychic contest with the caster for 3 rounds after being summoned. At the end of this time, if the caster has won, <PRO_HESHE> has control of the elemental; however, if <PRO_HESHE> has lost, the elemental goes berserk and tries to kill <PRO_HIMHER>. This does not prevent the use of other charm-type spells after the contest was lost. If charm spells are used before the contest is over, they will have no effect on the outcome.~
-@70077 = ~Chromatic Orb
+@70087 = ~Chromatic Orb
 (Evocation)
 
 Level: 1
@@ -619,7 +641,7 @@ This spell causes a 2-ft. diameter sphere to appear in the caster's hand. When t
  4th Level: 1d10 magic damage and blinds the target for 4 rounds.
  5th Level: 1d12 magic damage and stuns the target for 3 rounds.
  7th Level: 2d8 magic damage and paralyzes the target for 13 rounds.~
-@70078 = ~Blur
+@70088 = ~Blur
 (Illusion/Phantasm)
 
 Level: 2
@@ -632,7 +654,7 @@ Saving Throw: None
 When a Blur spell is cast, the wizard causes the outline of <PRO_HISHER> form to become blurred, shifting and wavering. This distortion causes all missile and melee attacks against the caster to be made with a -3 penalty. The wizard also gains a +1 bonus to all of <PRO_HISHER> Saving Throws.
 
 Typed spell effects: AC +3 (Dodge); save vs. death +1 (Dodge); save vs. wands +1 (Dodge); save vs. polymorph +1 (Dodge); save vs. breath +1 (Dodge); save vs. spell +1 (Dodge); Values may depend on caster level and target.~
-@70079 = ~Cacofiend
+@70089 = ~Cacofiend
 (Conjuration/Summoning)
 
 Level: 7
@@ -643,7 +665,7 @@ Area of Effect: Special
 Saving Throw: None
 
 When this spell is cast, it teleports in a powerful fiend (a bone fiend for lawful casters, or a nabassu for neutral and chaotic casters) that will go on a rampage and attack everything in sight. Anyone under the effects of a Protection From Evil spell or scroll will not be targeted by the fiend. This is a dangerous spell to invoke, best saved for desperate times.~
-@70080 = ~Mantle
+@70090 = ~Mantle
 (Abjuration)
 
 Level: 7
@@ -654,7 +676,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 When the spell is cast, it confers complete invulnerability to all weapons of +3 or lower enchantment. This spell is incredibly powerful, yet has a very short duration and this, combined with its very short casting time, makes Mantle useful only in the thick of intense combat. This spell will not work in conjunction with Protection From Magical Weapons. This effect lasts for the duration of the spell or until dispelled.~
-@70081 = ~Spell Sequencer
+@70091 = ~Spell Sequencer
 (Universal)
 
 Level: 7
@@ -667,7 +689,7 @@ Saving Throw: None
 This spell allows a wizard to store three spells and activate them all at the same time from <PRO_HISHER> Special Ability button. All spells must be of 4th level or lower. To create a sequencer, a Mage must memorize not only Spell Sequencer but also the spells <PRO_HESHE> intends to store in it (a Sorcerer can store spells of any level for which <PRO_HESHE> still has spell slots). After casting Spell Sequencer, the player will be prompted to choose the sequenced spells from those <PRO_HESHE> has memorized.
 
 A sequencer lasts until activated and, once used, releases its spells immediately (no casting time). The Special Ability icon also disappears until the next time a sequencer is formed. A wizard can possess only one Spell Sequencer at a time, and it may not be given to other characters.~
-@70082 = ~Sphere of Chaos
+@70092 = ~Sphere of Chaos
 (Alteration)
 
 Level: 7
@@ -683,7 +705,7 @@ All enemies within the area of effect must save vs. Spell at -4 or suffer one of
  - target is panicked
  - target is put to sleep (wakes on damage)
  - target is held~
-@70083 = ~Delayed Blast Fireball
+@70093 = ~Delayed Blast Fireball
 (Invocation/Evocation)
 
 Level: 7
@@ -694,7 +716,7 @@ Area of Effect: 11-ft. radius
 Saving Throw: 1/2
 
 This spell creates a Fireball that hovers at a point determined by the caster. The Fireball will stay in position until someone walks too close to it; at that point, it will explode, dealing 15d6 points of damage. Victims are allowed a Saving Throw vs. Breath for half damage.~
-@70084 = ~Finger of Death
+@70094 = ~Finger of Death
 (Necromancy)
 
 Level: 7
@@ -705,7 +727,7 @@ Area of Effect: 1 creature
 Saving Throw: Neg.
 
 The Finger of Death spell snuffs out the victim's life force. The caster points <PRO_HISHER> finger at the victim after the incantation is complete, effectively ripping the life out of its body unless a Save vs. Death at -2 is made. A creature that successfully saves still receives 2d8+1 points of damage.~
-@70085 = ~Power Word, Stun
+@70095 = ~Power Word, Stun
 (Enchantment/Charm)
 
 Level: 7
@@ -721,7 +743,7 @@ When a Power Word, Stun spell is uttered, any creature of the Mage's choice with
  60 to 89 Hit Points: Stunned for 1d4 rounds;
  90 or more Hit Points: unaffected.
 Note that if a creature is weakened so that its Hit Points are below its usual maximum, the current number of Hit Points is used to determine this spell's effects. Free Action protects against this spell.~
-@70086 = ~Invisibility
+@70096 = ~Invisibility
 (Illusion/Phantasm)
 
 Level: 2
@@ -732,7 +754,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 This spell causes the creature touched to vanish from sight and be undetectable by normal vision or even infravision. Of course, the invisible creature is not magically silenced, and certain other conditions can render the creature detectable. Even allies cannot see the invisible creature or its gear, unless these allies can normally see invisible things or employ magic to do so. Items dropped or put down by the invisible creature become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature. The spell remains in effect until it is magically broken or dispelled, until the recipient attacks any creature, or until 1 turn has passed. The caster cannot perform any actions that manipulate the environment around <PRO_HIMHER>, such as opening doors, disarming a trap, or opening a chest. The caster can, however, cast defensive spells on <PRO_HIMHER>self and fellow party members. And if <PRO_HESHE> attacks, <PRO_HESHE> immediately becomes visible, although the invisibility enables <PRO_HIMHER> to attack first.~
-@70087 = ~Luck
+@70097 = ~Luck
 (Enchantment/Charm)
 
 Level: 2
@@ -745,7 +767,7 @@ Saving Throw: None
 The recipient of this spell gains extraordinary luck for the next 15 rounds, receiving a +1 bonus to <PRO_HISHER> Saving Throws, attack rolls, and minimum damage/healing rolls as well as +5% to all thieving skills. Furthermore, damage dice for all effects outside a weapon's base damage is reduced by 1. For example, a 6d6 fireball will do 6d5 damage, and a flaming long sword that deals 1d8+2 slashing plus 1d3 fire damage will deal 1d8+2 slashing plus 1d2 fire damage instead.
 
 Typed spell effects: save vs. spell +1 (Luck); save vs. breath +1 (Luck); save vs. polymorph +1 (Luck); save vs. wands +1 (Luck); save vs. death +1 (Luck); Luck +1 (Luck); Values may depend on caster level and target.~
-@70088 = ~Stinking Cloud
+@70098 = ~Stinking Cloud
 (Conjuration/Summoning)
 
 Level: 2
@@ -756,7 +778,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Neg.
 
 When casting a Stinking Cloud spell, the wizard creates a billowing mass of nauseous vapors up to 90 ft. away from <PRO_HISHER> position. Any creature caught within the cloud must roll a successful Saving Throw vs. Poison at +2 or be sent reeling and fall down for 1d2 rounds. Those who make successful Saving Throws can leave the cloud without suffering any ill effects, although those remaining in the cloud must continue to save each round. A Dispel Magic will remove the nausea on a particular character, but if they remain in the cloud, then they are still subject to its effects. Undead, golems, elementals and slimes do not breathe and are not affected. Any damage wakes a fallen creature at once.~
-@70089 = ~Strength
+@70099 = ~Strength
 (Alteration)
 
 Level: 2
@@ -767,7 +789,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 Application of this spell sets the Strength of the character to 18 and then adds a +50% bonus on top of this. The character receives any strength bonuses appropriate. For example, if a character has between 18/50 and 18/00 Strength, then <PRO_HISHER> Strength will just be set to 18/00. If a character has a Strength between 18/01 and 18/50, then <PRO_HISHER> Strength will become 18/50 + original percentage. If <PRO_HISHER> Strength is less than 18, then it will just become 18/50. A Strength of 19 or more is not lowered. Bonuses and penalties from other sources apply in addition.~
-@70090 = ~Web
+@70100 = ~Web
 (Conjuration/Summoning)
 
 Level: 2
@@ -778,7 +800,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Neg.
 
 A Web spell creates a many-layered mass of strong, sticky strands similar to spider webs but far larger and tougher. The Web spell covers a maximum area of about 15 ft. in radius (roughly the same size as a Fireball). Creatures caught within webs, or simply touching them, become stuck among the gluey fibers. Anyone in the area when the spell is cast must roll a Saving Throw vs. Breath with a -2 penalty. If the Saving Throw is successful, then the creature is free to move out of the area. A failed Saving Throw means the creature is stuck in the webs unable to move. Each round that a creature remains in the web, it must make a Saving Throw or be unable to move. Spiders, slimes and other amorphous creatures, dragons, and flying and incorporeal creatures are not affected.~
-@70091 = ~Pierce Shield
+@70101 = ~Pierce Shield
 (Abjuration)
 
 Level: 8
@@ -788,8 +810,8 @@ Casting Time: 8
 Area of Effect: 1 creature
 Saving Throw: None
 
-When this spell is cast, it launches a massive attack on an enemy wizard's spell defenses. The target's Magic Resistance will be lowered by 10% + 1% per level of the caster. Next, Pierce Shield will cancel one spell protection of any level. For example, if this spell was cast by a 15th-level wizard, the target creature would lose 25% Magic Resistance from its current total, reducing it to 0 if less than that remains, as well as canceling one spell protection if the Mage currently has one. The list of spells that this includes: Minor Spell Deflection, Minor Spell Turning, Spell Deflection, Minor Globe of Invulnerability, Dispelling Screen, Globe Of Invulnerability, Spell Turning, Spell Shield, and Spell Trap. Magic Resistance does not affect this spell, nor do any of the spell protections. The resistance remains lowered for 1 round per level of the caster. It cannot be dispelled.~
-@70092 = ~Summon Fiend
+When this spell is cast, it launches a massive attack on an enemy wizard's spell defenses. The target's Magic Resistance will be lowered by 10% + 1% per level of the caster. Next, Pierce Shield will cancel one spell protection of any level. For example, if this spell was cast by a 15th-level wizard, the target creature would lose 25% Magic Resistance from its current total, reducing it to 0 if less than that remains, as well as canceling one spell protection if the Mage currently has one. The list of spells that this includes: Minor Spell Deflection, Minor Spell Turning, Spell Deflection, Minor Globe of Invulnerability, Dispelling Screen, Spell Immunity, Globe Of Invulnerability, Spell Turning, Spell Shield, and Spell Trap. Magic Resistance does not affect this spell, nor do any of the spell protections. The resistance remains lowered for 1 round per level of the caster. It cannot be dispelled.~
+@70102 = ~Summon Fiend
 (Conjuration/Summoning)
 
 Level: 8
@@ -800,7 +822,7 @@ Area of Effect: Special
 Saving Throw: None
 
 More powerful than the 7th-level variant, casting this Cacofiend spell summons a frenzied cornugon (for lawful casters) or glabrezu (for neutral and chaotic casters). This fiend will attack everyone in the area who is not protected by a Protection From Evil spell. Only desperate or suicidal wizards use this spell.~
-@70093 = ~Improved Mantle
+@70103 = ~Improved Mantle
 (Abjuration)
 
 Level: 8
@@ -811,7 +833,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 When the spell is cast, it confers complete invulnerability to all weapons of +4 or lower enchantment. This spell is incredibly powerful, yet has a very short duration, and this, combined with its very short casting time, makes Improved Mantle useful only in the thick of intense combat. This spell will not work in conjunction with Protection From Magical Weapons. This effect lasts for the duration of the spell or until dispelled.~
-@70094 = ~Spell Trigger
+@70104 = ~Spell Trigger
 (Universal)
 
 Level: 8
@@ -822,7 +844,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 This spell allows a wizard to store spells in a magical ability (accessed via the Special Ability button) that is created by the spell. This item, the trigger, can store three spells to be released simultaneously, all of which must be of 6th level or lower. A wizard can only possess one spell trigger at a time, and the trigger may not be given to other characters. Once the spell trigger is used, the icon will disappear from the Special Ability button.~
-@70095 = ~Incendiary Cloud
+@70105 = ~Incendiary Cloud
 (Conjuration/Summoning)
 
 Level: 8
@@ -833,7 +855,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: 1/2
 
 This spell creates a billowing cloud of roaring flame. Any in the area of the spell must leave the cloud immediately or suffer 1d4 points of fire damage per level of the caster each round while in the area of effect, with a Save vs. Breath for half.~
-@70096 = ~Symbol, Fear
+@70106 = ~Symbol, Fear
 (Enchantment/Charm)
 
 Level: 8
@@ -844,7 +866,7 @@ Area of Effect: 12-ft. radius
 Saving Throw: Neg.
 
 Symbol, Fear is a powerful enchantment that allows the wizard to inscribe a symbol on the ground or any other surface. The symbol will remain there until an opponent comes too close, at which point it will explode, causing all enemies within the area to make a Save vs. Spell at a -4 penalty or be affected by fear for 2 rounds + 1 round for every 3 levels of the caster.~
-@70097 = ~Power Word, Blind
+@70107 = ~Power Word, Blind
 (Enchantment/Charm)
 
 Level: 8
@@ -855,7 +877,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When a Power Word, Blind spell is cast, one creature of the spellcaster's choice becomes sightless. This lasts for 6 rounds or until dispelled. All of the effects of blindness apply to the victim, such as a penalty to hit and to AC. The visibility range of the afflicted character is also decreased.~
-@70098 = ~Spellstrike
+@70108 = ~Spellstrike
 (Abjuration)
 
 Level: 9
@@ -865,8 +887,8 @@ Casting Time: 5
 Area of Effect: 1 creature
 Saving Throw: None
 
-When this spell is cast at a target creature, it will dispel all of the magical protections that surround that creature. This includes Minor Spell Turning, Minor Globe of Invulnerability, Dispelling Screen, Globe Of Invulnerability, Minor Spell Deflection, Spell Turning, Spell Shield, Spell Deflection, and Spell Trap. The target's Magic Resistance, if any, does not affect this spell.~
-@70099 = ~Gate
+When this spell is cast at a target creature, it will dispel all of the magical protections that surround that creature. This includes Minor Spell Turning, Minor Globe of Invulnerability, Dispelling Screen, Spell Immunity, Globe Of Invulnerability, Minor Spell Deflection, Spell Turning, Spell Shield, Spell Deflection, and Spell Trap. The target's Magic Resistance, if any, does not affect this spell.~
+@70109 = ~Gate
 (Conjuration/Summoning)
 
 Level: 9
@@ -877,7 +899,7 @@ Area of Effect: Special
 Saving Throw: None
 
 By means of this spell, the caster calls an outer-planar creature (a pit fiend for lawful casters, or a balor for neutral and chaotic casters) to attack <PRO_HISHER> foes as well as <PRO_HIMHER>self, if <PRO_HESHE>'s not careful. The caster must use a Protection From Evil spell on <PRO_HIMHER>self (and comrades) to keep the devil from noticing <PRO_HIMHER>. If the caster fails to protect <PRO_HIMHER>self in this manner, the pit fiend will tear the caster and <PRO_HISHER> companions apart piece by piece, then feast on the remains.~
-@70100 = ~Absolute Immunity
+@70110 = ~Absolute Immunity
 (Abjuration)
 
 Level: 9
@@ -888,7 +910,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 When the spell is cast, it confers complete invulnerability to all weapons up to +6 enchantment. This spell is incredibly powerful, hence the short duration. However, the casting time is also very short, making this spell incredibly useful in the thick of combat, where buying a few seconds can mean the difference between life or death. It is important to note that this spell does not work in combination with Protection From Magical Weapons. This spell lasts for the duration or until dispelled.~
-@70101 = ~Chain Contingency
+@70111 = ~Chain Contingency
 (Universal)
 
 Level: 9
@@ -899,7 +921,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 Chain Contingency channels some of the magical energy of the wizard and releases it only under certain circumstances. The wizard chooses three spells that will be released under certain conditions, such as being hit by an enemy. When this condition occurs, all three spells are cast immediately. Spells of 8th level or lower may be used in the contingency.~
-@70102 = ~Power Word, Kill
+@70112 = ~Power Word, Kill
 (Enchantment/Charm)
 
 Level: 9
@@ -910,7 +932,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When a Power Word, Kill spell is uttered, one creature within the spell range is slain. The creature must have 60 or fewer current Hit Points, otherwise the spell has no effect. There is no Saving Throw.~
-@70103 = ~Symbol, Death
+@70113 = ~Symbol, Death
 (Enchantment/Charm)
 
 Level: 8
@@ -921,7 +943,7 @@ Area of Effect: 12-ft. radius
 Saving Throw: Neg.
 
 Symbol, Death is a powerful enchantment that allows the wizard to inscribe a symbol on the ground or any other surface. The symbol will remain there until an opponent comes too close, at which point it will explode, causing all enemies within the area to make a Save vs. Death or die. Creatures with more than 60 current Hit Points are immune to this effect.~
-@70104 = ~Symbol, Stun
+@70114 = ~Symbol, Stun
 (Enchantment/Charm)
 
 Level: 8
@@ -932,7 +954,7 @@ Area of Effect: 12-ft. radius
 Saving Throw: Neg.
 
 Symbol, Stun is a powerful enchantment that allows the wizard to inscribe a symbol on the ground or any other surface. The symbol will remain there until an opponent comes too close, at which point it will explode, causing all enemies within the area to make a Save vs. Spell at a -4 penalty or be stunned for 2 rounds + 1 round for every 3 levels of the caster. Free Action protects against this effect.~
-@70105 = ~Dispel Magic
+@70115 = ~Dispel Magic
 (Abjuration)
 
 Range: 40 ft.
@@ -942,75 +964,75 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 This ability dispels magical effects upon enemies within the area at 1.5 times the Inquisitor's level. This includes effects given from spells, potions, and certain magical items such as wands. It does not affect enchanted magical items or spell protections such as Spell Turning and Spell Deflection. A Dispelling Screen absorbs the spell: the screen dissipates, and the creature it protected keeps its other magical effects. Each active buff or debuff group on a target rolls independently: the base chance is 50%, increasing by 5% per level above the effect's caster level and decreasing by 5% per level below, from a minimum of 10% to a maximum of 90%.~
-@70106 = ~Greater Sun
+@70116 = ~Greater Sun
 The character wreathes <PRO_HIMHER>self in flames that act as a Fireshield (Red), granting <PRO_HIMHER> 50% Fire Resistance and protecting <PRO_HIMHER> from attacks made within a 5-ft. radius. Any opponents that hit the character with any weapons or spells within this radius suffer 1d8+2 points of fire damage. The flames also destroy insect swarms: an active Summon Insects, Insect Plague or Creeping Doom on the character ends, and no new swarm can settle on the character while the ability lasts.~
-@70107 = ~Trap~
-@70108 = ~Summon Deva
+@70117 = ~Trap~
+@70118 = ~Summon Deva
 (Conjuration/Summoning)
 
-Level: Quest
+Level: 10
 Range: 30 ft.
-Duration: 3 turns
+Duration: 2 turns
 Casting Time: 9
 Area of Effect: Special
 Saving Throw: None
 
-A deva answers the call and fights at the caster's side until the spell ends or it falls in battle. It follows the caster's orders, and the caster chooses which of its spells it casts. The party can have one deva or fallen deva and one planetar or dark planetar at the same time. A second of the same kind leaves as soon as it arrives.
+A deva answers the call as the party's divine bulwark and healer until the spell ends or it falls in battle. The caster directs its actions and spells. The party can have only one summoned celestial at a time (deva, fallen deva, planetar, or dark planetar); a second one leaves as soon as it arrives.
 
 Deva: 14 Hit Dice, chaotic good
-STR 19, DEX 18, CON 18, INT 18, WIS 18, CHA 20
-Hit Points 136, AC -5, THAC0 4, saving throws 3/5/4/4/6
-2 attacks per round with a Heavy Mace +3: 1d10+10 crushing damage. Undead that are hit must save vs. Death at -4 or be destroyed. Every hit has a 50% chance to stun for 2 rounds unless the target saves vs. Spell.
+STR 20, DEX 18, CON 18, INT 18, WIS 18, CHA 20
+Hit Points 144, AC -7, THAC0 2, saving throws 3/5/4/4/6
+Combat: 2 attacks per round with a Heavy Mace +3 (2d8+13 crushing damage). Undead struck must save vs. Death at -4 or be destroyed. Every hit has a 50% chance to stun for 1 round unless the target saves vs. Spell.
 
-Only weapons of +2 or better can hit it. It cannot be affected by level drain, death magic, imprisonment, maze, petrification or poison.
-Resistances: cold and electricity 100%, fire 50%, magic 70%, physical damage 10%.
+Defenses: Immune to weapons below +3, charm, confusion, fear, sleep, stun, hold, feeblemind, level drain, death magic, imprisonment, maze, petrification, backstab, and poison.
+Resistances: cold and electricity 100%, fire 50%, magic 75%, physical damage 25%. Casts spells with a +4 speed bonus.
 
 Spells by level:
-1: Bless (x3); Remove Fear (x3)
-2: Aid (x3); Find Traps; Know Alignment; Draw Upon Holy Might
-3: Remove Curse (x2); Holy Smite (x2); Cure Disease (x2)
-4: Cure Serious Wounds (x2); Neutralize Poison (x2); Protection From Evil, 10' Radius
-5: Raise Dead; True Seeing; Mass Cure
-6: Blade Barrier; Heal
-7: Holy Word~
-@70109 = ~Summon Fallen Deva
+1: Bless (x2); Remove Fear (x2)
+2: Chant
+3: Dispel Magic (x2); Remove Paralysis (x2); Holy Smite (x2); Cure Disease
+4: Free Action (x2); Neutralize Poison (x2); Defensive Harmony; Protection From Evil, 10' Radius; Death Ward (x2); Lesser Restoration (x2)
+5: Cure Critical Wounds (x2); Raise Dead; Chaotic Commands (x2); Mass Cure (x2)
+6: Blade Barrier; Heal (x2)
+7: Holy Word; Greater Restoration~
+@70119 = ~Summon Fallen Deva
 (Conjuration/Summoning)
 
-Level: Quest
+Level: 10
 Range: 30 ft.
-Duration: 3 turns
+Duration: 2 turns
 Casting Time: 9
 Area of Effect: Special
 Saving Throw: None
 
-A fallen deva answers the call and fights at the caster's side until the spell ends or it falls in battle. It follows the caster's orders, and the caster chooses which of its spells it casts. The party can have one deva or fallen deva and one planetar or dark planetar at the same time. A second of the same kind leaves as soon as it arrives.
+A fallen deva answers the call as a ruthless divine bastion with vital healing and dark disruption until the spell ends or it falls in battle. The caster directs its actions and spells. The party can have only one summoned celestial at a time (deva, fallen deva, planetar, or dark planetar); a second one leaves as soon as it arrives.
 
 Fallen Deva: 14 Hit Dice, chaotic evil
-STR 19, DEX 18, CON 18, INT 18, WIS 18, CHA 20
-Hit Points 136, AC -5, THAC0 4, saving throws 3/5/4/4/6
-2 attacks per round with a Long Sword +3: 1d8+10 slashing and 1d8 fire damage. Every hit also bleeds for 1 Hit Point per round for 5 rounds.
+STR 20, DEX 18, CON 18, INT 18, WIS 18, CHA 20
+Hit Points 144, AC -7, THAC0 2, saving throws 3/5/4/4/6
+Combat: 2 attacks per round with a Heavy Mace +3 (2d8+13 crushing plus 1d6 fire damage), healing the fallen deva for 4 Hit Points and lowering the target's Armor Class by 2 (non-stacking) for 3 rounds on every hit.
 
-Only weapons of +2 or better can hit it. It cannot be affected by level drain, death magic, imprisonment, maze, petrification or poison.
-Resistances: fire and electricity 100%, acid 50%, magic 70%, physical damage 10%.
+Defenses: Immune to weapons below +3, charm, confusion, fear, sleep, stun, hold, feeblemind, level drain, death magic, imprisonment, maze, petrification, backstab, and poison.
+Resistances: fire and electricity 100%, acid 50%, magic 75%, physical damage 25%. Casts spells with a +4 speed bonus.
 
 Spells by level:
-1: Doom (x3); Remove Fear (x3)
-2: Hold Person (x3); Find Traps; Know Alignment; Silence, 15' Radius
-3: Remove Curse (x2); Rigid Thinking (x2); Unholy Blight (x2)
-4: Cause Serious Wounds (x2); Poison (x2); Cloak of Fear
-5: Flame Strike; True Seeing; Greater Command
-6: Blade Barrier; Harm
-7: Unholy Word~
-@70110 = ~Shapeshift: Mind Flayer~
-@70111 = ~Shapeshift: Mind Flayer
+1: Remove Fear (x2); Doom (x2)
+2: Chant
+3: Dispel Magic (x2); Unholy Blight (x2)
+4: Free Action; Neutralize Poison; Protection From Evil, 10' Radius; Death Ward (x2); Poison (x2); Lesser Restoration
+5: Cure Critical Wounds (x2); Flame Strike (x2); Chaotic Commands (x2); Slay Living; Mass Cure (x2)
+6: Blade Barrier; Heal; Harm
+7: Greater Restoration; Unholy Word~
+@70120 = ~Shapeshift: Mind Flayer~
+@70121 = ~Shapeshift: Mind Flayer
 The caster becomes a mind flayer: Strength 10, Dexterity 10, base Armor Class 3, THAC0 11, 4 attacks per round, 1d2 crushing damage as a +2 weapon; each hit lowers the target's Intelligence by 5 for 30 seconds. Magic Resistance 90%, 50% resistance to slashing, crushing, piercing and missile damage. Psionic Blast stuns one creature within 20 feet for 60 seconds unless it saves vs. Spell, and can be used again at once. Spells and items can be used in this form.~
-@70112 = ~Shapeshift: Iron Golem~
-@70113 = ~Shapeshift: Iron Golem
+@70122 = ~Shapeshift: Iron Golem~
+@70123 = ~Shapeshift: Iron Golem
 The caster becomes an iron golem: Strength 24, Dexterity 9, base Armor Class 3, THAC0 3, 1 attack per round, 4d10 crushing damage as a +4 weapon. Magic Resistance 100%, fire resistance 125% (fire heals), 100% resistance to cold, electricity and acid, 20% to slashing, crushing, piercing and missile damage; only weapons of +3 or better can hurt it, and it cannot be backstabbed. Gas Cloud: a cloud of poison around a point within 20 feet poisons those who fail a save vs. Death at -2 for 18 seconds, 3 damage at a time; it can be used again after 3 rounds. No spells or items can be used in this form.~
-@70114 = ~Shapeshift: Giant Troll~
-@70115 = ~Shapeshift: Giant Troll
+@70124 = ~Shapeshift: Giant Troll~
+@70125 = ~Shapeshift: Giant Troll
 The caster becomes a giant troll: Strength 22, Dexterity 18, base Armor Class 4, THAC0 8, 3 attacks per round, 2d6 piercing damage as a +2 weapon. It regenerates 5 Hit Points every few seconds (about 2 a second), moves faster and is immune to hold, paralysis, sleep, stun and unconsciousness. Spells and items can be used in this form.~
-@70116 = ~Bless
+@70126 = ~Bless
 (Conjuration/Summoning)
 
 Level: 1
@@ -1024,7 +1046,7 @@ Saving Throw: None
 Upon uttering the Bless spell, the caster raises the morale of friendly creatures by +1. Furthermore, it raises their attack and damage rolls by +1. The caster determines at what range (up to 40 ft.) the spell will be cast. At the instant the spell is completed, it affects all creatures in a 15-ft. radius centered on the point selected by the caster (thus, affected creatures leaving the area are still subject to the spell's effects; those entering the area after the casting is completed are not).
 
 Typed spell effects: THAC0 +1 (Favor); damage +1 (Favor); Values may depend on caster level and target.~
-@70117 = ~Command
+@70127 = ~Command
 (Enchantment/Charm)
 
 Level: 1
@@ -1035,7 +1057,7 @@ Area of Effect: 1 creature
 Saving Throw: Spell negates
 
 The target falls asleep for 1 round unless it succeeds at a Save vs. Spell, and cannot be awakened by taking damage. The saving throw penalty is -1 for every two caster levels after 1st, to a maximum of -4 at 9th level.~
-@70118 = ~Cure Light Wounds
+@70128 = ~Cure Light Wounds
 (Necromancy)
 
 Level: 1
@@ -1049,7 +1071,7 @@ Saving Throw: None
 By casting this spell on a creature within range, the priest causes 1d8 + 5 points of wound or other injury damage to the creature's body to be healed. This healing cannot affect creatures without corporeal bodies, nor can it cure wounds of creatures not living or of extraplanar origin.
 
 Curing is permanent only insofar as the creature does not sustain further damage; caused wounds will heal—or can be cured—just as any normal injury.~
-@70119 = ~Entangle
+@70129 = ~Entangle
 (Alteration)
 
 Level: 1
@@ -1061,7 +1083,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Neg.
 
 By means of this spell, the caster is able to cause plants in the area of effect to entangle creatures within the area. The grasses, weeds, bushes, and even trees wrap, twist, and entwine about the creatures, holding them fast. Once per round, a creature can attempt to save vs. Breath with a +3 bonus to avoid entanglement. An entangled creature can still attack, but receives a -2 penalty to its Armor Class. Giants, ettins, elementals, dragons, and flying and incorporeal creatures are not affected.~
-@70120 = ~Magical Stone
+@70130 = ~Magical Stone
 (Enchantment)
 
 Level: 1
@@ -1073,8 +1095,8 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 By using this spell, the priest can create a small magical pebble, which then flies out and hits a target opponent. The stone deals 3d4 points of crushing damage to whomever it hits (6d4 to undead). The stones are considered +1 weapons for determining if a creature can be struck (those struck only by magical weapons, for instance), although they do not have an attack or damage bonus.~
-@70121 = ~Faerie Fire~
-@70122 = ~Faerie Fire
+@70131 = ~Faerie Fire~
+@70132 = ~Faerie Fire
 (Evocation)
 
 Level: 1
@@ -1086,7 +1108,7 @@ Area of Effect: 5-ft. radius
 Saving Throw: Neg.
 
 This spell outlines enemies in the area of effect with a pale violet glow. Outlined creatures suffer a -2 penalty to Armor Class and cannot become invisible for 4 rounds unless they make a Saving Throw vs. Spell.~
-@70123 = ~Doom
+@70133 = ~Doom
 (Alteration)
 
 Level: 1
@@ -1100,7 +1122,7 @@ Saving Throw: Neg.
 This spell causes a feeling of doom to overwhelm the target. For the duration of the spell, the target receives a -2 penalty to THAC0, damage rolls, and Saving Throws unless the target makes a Saving Throw vs. Spell (with an additional -1 penalty at 3rd, 5th, 7th, and 9th level, up to -4).
 
 Typed spell effects: THAC0 -2 (Curse); damage -2 (Curse); save vs. death -2 (Curse); save vs. wands -2 (Curse); save vs. polymorph -2 (Curse); save vs. breath -2 (Curse); save vs. spell -2 (Curse); Values may depend on caster level and target.~
-@70124 = ~Aid
+@70134 = ~Aid
 (Necromancy, Conjuration)
 
 Level: 2
@@ -1114,7 +1136,7 @@ Saving Throw: None
 The recipient of this spell gains a special bonus of 1d8 additional Hit Points +1 per level of the caster (up to a maximum of 1d8+10) for the duration of the spell. The Aid spell enables the recipient to actually have more Hit Points than <PRO_HISHER> current maximum. The bonus Hit Points are lost first when the recipient takes damage and may not be regained by curative magic.
 
 Example: A 1st-level Fighter has 8 Hit Points, suffers 2 points of damage (8 - 2 = 6), then receives an Aid spell that grants <PRO_HIMHER> 5 additional Hit Points. The Fighter now has 11 Hit Points, 3 of which are temporary. If <PRO_HESHE> is then hit for 7 points of damage, 4 normal Hit Points and all 3 temporary Hit Points are lost. The Fighter then receives a Cure Light Wounds spell that heals 4 points of damage, restoring <PRO_HIMHER> to <PRO_HISHER> original 8 Hit Points.~
-@70125 = ~Barkskin
+@70135 = ~Barkskin
 (Alteration)
 
 Level: 2
@@ -1128,7 +1150,7 @@ Saving Throw: None
 When a priest casts the Barkskin spell upon a creature, its skin becomes as tough as bark, increasing its base Armor Class to 6, plus 1 for every 4 levels of the priest: Armor Class 5 at 4th level, Armor Class 4 at 8th, and so on. In addition, Saving Throws vs. all attack forms except magic gain a +1 bonus. This spell can be placed on the caster or on any other creature <PRO_HESHE> touches.
 
 Typed spell effects: save vs. death +1 (Deflection); save vs. wands +1 (Deflection); save vs. polymorph +1 (Deflection); save vs. breath +1 (Deflection); Values may depend on caster level and target.~
-@70126 = ~Flame Blade
+@70136 = ~Flame Blade
 (Evocation)
 
 Level: 2
@@ -1140,7 +1162,7 @@ Area of Effect: Special
 Saving Throw: None
 
 With this spell, the caster causes a blazing ray of red-hot fire to spring forth from <PRO_HISHER> hand. This blade-like ray is wielded as if it were a sword that the caster already knows how to use, hence there are no bonuses or penalties. If the caster successfully hits with the flame blade in melee combat, the creature struck suffers 1d4 points of slashing damage, plus an additional 1d2+4 points of fire damage. However, it is treated as a magical weapon, so creatures struck only by magical weapons can be harmed by it.~
-@70127 = ~Silence, 15' Radius
+@70137 = ~Silence, 15' Radius
 (Alteration)
 
 Level: 2
@@ -1152,7 +1174,7 @@ Area of Effect: 15-ft. radius sphere
 Saving Throw: Neg.
 
 Upon casting this spell, complete silence prevails in the affected area. All sound is stopped: Conversation is impossible and spells cannot be cast. Each enemy creature in the area must make a Saving Throw vs. Spell with a -5 penalty; if the save is failed then they are silenced for the duration of the spell. Note that this spell does not continue to affect the area after being cast; only those in the area at the time of the casting are affected by the silence.~
-@70128 = ~Call Lightning
+@70138 = ~Call Lightning
 (Alteration)
 
 Level: 3
@@ -1164,7 +1186,7 @@ Area of Effect: 360-ft. radius
 Saving Throw: 1/2
 
 Call Lightning must be cast outside; otherwise, it will not work, and the spell is wasted. The caster is able to call down one bolt of lightning per round. The spell has a duration of 1 round per level of the caster (to a maximum of 11 rounds). Each bolt causes 2d8 points of electrical damage, plus an additional 1d8 points per level of the caster. Thus, an 8th-level caster will call down eight bolts, each dealing 10d8 (2d8 + 8d8) points of damage. The bolt of lightning flashes down in a vertical stroke at any of the priest's enemies. The first enemy struck by the lightning will be the enemy targeted. After that, any enemy (but no allies) may be struck by the ensuing lightning storm.~
-@70129 = ~Dispel Magic
+@70139 = ~Dispel Magic
 (Abjuration)
 
 Level: 3
@@ -1178,7 +1200,7 @@ Saving Throw: None
 A Dispel Magic spell removes magical effects upon anyone within the area. This includes effects given from spells, potions and certain magical items such as wands. It does not, however, affect enchanted magical items or spell protections such as Spell Turning and Spell Deflection. A Dispelling Screen absorbs the spell: the screen dissipates, and the creature it protected keeps its other magical effects. Each active buff or debuff group on a target rolls independently against the caster's level. The base chance of successfully dispelling a group is 50%, increasing by 5% for each level the caster is above the effect's caster level and decreasing by 5% for each level below, with a minimum chance of 10% and a maximum chance of 90%.
 
 Note: While this spell dispels the individual effects of Grease, Web, Stinking Cloud, and other such spells, it does not dispel the area of effect.~
-@70130 = ~Glyph of Warding
+@70140 = ~Glyph of Warding
 (Abjuration, Evocation)
 
 Level: 3
@@ -1190,7 +1212,7 @@ Area of Effect: 12-ft. radius
 Saving Throw: 1/2
 
 A Glyph of Warding is a powerful inscription magically drawn to prevent unauthorized or hostile creatures from passing, entering, or opening. It can be used to guard a small bridge, to ward an entry, or as a trap on a chest or box. Any creature violating the warded area is subject to the magic it stores, although a successful Saving Throw vs. Breath enables the creature to take half damage from the glyph. When the spell is cast, the priest weaves a tracery of faintly glowing lines around the warding sigil. When the glyph is activated, it deals 1d4 points of electrical damage per level of the caster.~
-@70131 = ~Invisibility Purge
+@70141 = ~Invisibility Purge
 (Divination)
 
 Level: 3
@@ -1202,7 +1224,7 @@ Area of Effect: 120-ft. radius
 Saving Throw: None
 
 Any enemy invisible creatures within the area of effect have their invisibility dispelled. This includes creatures under the effects of Improved Invisibility, Shadow Door, Invisibility, Mislead, and so on.~
-@70132 = ~Strength of One
+@70142 = ~Strength of One
 (Alteration)
 
 Level: 3
@@ -1214,7 +1236,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 When this spell is cast, party members within the area of effect are given a Strength score of 18/75. If a party member already has a Strength score of 18/75 or higher, <PRO_HISHER> Strength is not lowered. Bonuses and penalties from other sources apply in addition. The spell lasts for 1 turn, whereupon everyone's Strength returns to normal.~
-@70133 = ~Unholy Blight
+@70143 = ~Unholy Blight
 (Necromancy)
 
 Level: 3
@@ -1228,7 +1250,7 @@ Saving Throw: Special
 This spell calls upon energy from the Negative Energy Plane in order to open a channel between it and the targets. The result is that any good creatures within the spell's area of effect take 1d4 points of damage per level of the caster, or half damage upon a successful Saving Throw vs. Spell. If the victims fail their Saving Throw, they also receive a -2 penalty to all their rolls for 4 rounds.
 
 Typed spell effects: all saves -2 (Curse); THAC0 -2 (Curse); Values may depend on caster level and target.~
-@70134 = ~Cure Medium Wounds
+@70144 = ~Cure Medium Wounds
 (Necromancy)
 
 Level: 3
@@ -1240,8 +1262,8 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 By casting this spell on a creature within range, the priest heals 2d8 + 7 points of wound or other injury damage from the creature's body. This healing cannot affect creatures without corporeal bodies, nor can it cure wounds of creatures not living or of extraplanar origin. Curing is permanent only insofar as the creature does not sustain further damage; caused wounds will heal—or can be cured—just as any normal injury.~
-@70135 = ~Protection From Cold~
-@70136 = ~Protection From Cold
+@70145 = ~Protection From Cold~
+@70146 = ~Protection From Cold
 (Abjuration)
 
 Level: 3
@@ -1253,7 +1275,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 The effects of a Protection From Cold spell last no longer than 3 rounds plus 1 round per level of the caster. When the spell is cast, it confers complete invulnerability to normal cold and to exposure to magical cold (icy dragon breath, winter wolf breath, spells such as Chill Touch, Cone of Cold, Ice Storm, and so on), absorbing 80% of all the damage dealt by such magical sources.~
-@70137 = ~Summon Insects
+@70147 = ~Summon Insects
 (Conjuration/Summoning)
 
 Level: 3
@@ -1265,7 +1287,7 @@ Area of Effect: 1 creature
 Saving Throw: Neg.
 
 The Summon Insects spell attracts a cloud or swarm of normal insects to attack one enemy of the caster. This swarm gathers at a point chosen by the caster within the spell's range and attacks any single creature the caster points to. The victim may make a Saving Throw vs. Breath Weapon with a -4 penalty to escape the swarm; otherwise, the victim receives 1 point of damage every 2 seconds for the duration of the spell. Moreover, the victim fights with a -2 penalty to <PRO_HISHER> attack roll and a -2 penalty to <PRO_HISHER> Armor Class. The swarm will repeatedly bite the target, forcing the target to make a Saving Throw vs. Breath Weapon each round or suffer a 50% chance of spell failure. Each damage tick removes a Stoneskin layer while Stoneskin holds off the secondary penalties until the skins run out; Fire Shield and immunity to normal weapons protect against the swarm, and undead are immune.~
-@70138 = ~Death Ward
+@70148 = ~Death Ward
 (Necromancy)
 
 Level: 4
@@ -1276,8 +1298,8 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 This spell protects the target from all forms of death magic for the duration of the spell. This includes, but is not limited to, Disintegrate; Power Word, Kill; Death Spell; and Finger of Death.~
-@70139 = ~Divine Power~
-@70140 = ~Divine Power
+@70149 = ~Divine Power~
+@70150 = ~Divine Power
 (Evocation)
 
 Level: 4
@@ -1288,7 +1310,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 Through this spell, the caster imbues <PRO_HIMHER>self with the strength and skill of a Fighter of the same level. The priest's Strength score becomes 18/00 unless it is already higher, and bonuses and penalties from other sources apply in addition. The priest's THAC0 becomes that of a Fighter of the same level (including base attacks per round at levels 7 and 13), and <PRO_HESHE> gains 1 temporary Hit Point per level. This will last for the duration of the spell or until dispelled. Divine Power does not take hold while Righteous Magic, Champion's Strength or Tenser's Transformation is active on the caster, and each of those ends it.~
-@70141 = ~Negative Plane Protection
+@70151 = ~Negative Plane Protection
 (Abjuration)
 
 Level: 4
@@ -1300,7 +1322,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 This spell affords the caster or the touched creature partial protection from undead monsters with Negative Energy Plane connections (such as vampires), and certain weapons and spells that drain energy levels. The Negative Plane Protection spell opens a channel to the Positive Energy Plane, possibly offsetting the effects of the negative energy attack. A protected creature struck by a negative energy attack is protected against any form of level draining for the duration of the spell. The protected creature suffers only normal Hit Point damage from the attack and does not suffer any drain of experience. This spell cannot be cast on the Negative Energy Plane.~
-@70142 = ~Cause Serious Wounds
+@70152 = ~Cause Serious Wounds
 (Necromancy)
 
 Level: 4
@@ -1312,7 +1334,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 This spell is the reverse of Cure Serious Wounds. Instead of healing the creature touched, it causes damage. On a successful touch from the priest, the spell inflicts 3d8 + 7 points of damage upon the target. The next attack that the priest makes will inflict this effect, however, <PRO_HESHE> only has 2 rounds to make the attack before the spell fizzles. If the priest misses the target creature, the spell is wasted. There is no Saving Throw. Undead are healed for 3d8 + 7 Hit Points.~
-@70143 = ~Lesser Restoration
+@70153 = ~Lesser Restoration
 (Necromancy)
 
 Level: 4
@@ -1324,8 +1346,8 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When this spell is cast, the life energy level of the recipient is raised. This reverses any previous life energy level drain of the creature by a force or monster. The spell also ends every temporary drain of Strength, Dexterity, Constitution, Intelligence, Wisdom or Charisma that a spell, a weapon or a monster inflicted, such as Ray of Enfeeblement or the touch of a mind flayer. It does not cure disease, does not undo a permanent loss, and does not lift the exhaustion that follows Blood Rage. The casting of this spell is very draining on the priest and <PRO_HESHE> will likely require rest immediately after the casting, as it will cause days' worth of fatigue almost instantaneously.~
-@70144 = ~Protection From Acid~
-@70145 = ~Protection From Acid
+@70154 = ~Protection From Acid~
+@70155 = ~Protection From Acid
 (Abjuration)
 
 Level: 4
@@ -1337,7 +1359,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When the spell is cast, it confers complete invulnerability to all acid-based attacks, whether magical or non-magical, such as Melf's Acid Arrow, acid breath, or a creature's special attacks. The protection will last for the duration of the spell or until successfully dispelled.~
-@70146 = ~True Seeing
+@70156 = ~True Seeing
 (Divination)
 
 Level: 5
@@ -1349,8 +1371,8 @@ Area of Effect: 120-ft. radius
 Saving Throw: None
 
 When this spell is cast, an area roughly 120 ft. in radius around the caster will be affected. Instantly and once each round for 1 turn after this spell is cast, all hostile Illusion/Phantasm spells in the area of effect will be dispelled. The spells that are affected by this are Reflected Image, Invisibility, Mirror Image, Non-Detection, Improved Invisibility, Shadow Door, Mislead, Project Image, and Simulacrum. The area of effect is roughly a 120-ft. radius around the caster. The target's Magic Resistance, if any, does not come into effect with this spell. This spell only affects enemies; thus, it is unable to dispel the invisibility from a party member.~
-@70147 = ~Stoneskin~
-@70148 = ~Stoneskin
+@70157 = ~Stoneskin~
+@70158 = ~Stoneskin
 (Alteration)
 
 Sphere: Elemental
@@ -1362,7 +1384,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 When a Druid casts this powerful spell upon <PRO_HIMHER>self, an outer skin of stone will move up from the ground, completely covering <PRO_HIMHER>. This skin is, of course, magical and will hinder the Druid in no way. The effect of this is to protect the Druid from physical attacks such as melee weapons and projectiles. For every 2 levels of the caster, an additional skin is gained upon casting. For example, a 10th-level Druid would receive 5 skins. For each skin the Druid possesses, the spell will stop one attack, so a 10th-level Druid would be protected from the first 5 attacks made against <PRO_HIMHER> but the 6th would affect <PRO_HIMHER> normally. The skins will remain on the Druid until <PRO_HESHE> is affected by a Dispel Magic, all of the skins are removed due to physical attacks, or the spell's duration expires. It is important to note that this will not protect the Druid from any area attacks such as Fireball; however, it will protect <PRO_HIMHER> from physical magical attacks such as Magic Missile.~
-@70149 = ~Champion's Strength
+@70159 = ~Champion's Strength
 (Alteration)
 
 Level: 5
@@ -1376,7 +1398,7 @@ Saving Throw: None
 When this spell is cast, the priest effectively draws on the strength of <PRO_HISHER> god and lends it to the target creature, in effect creating a champion. The target gains a bonus to <PRO_HISHER> THAC0 at a rate of 1 for every 3 levels of the caster. So a 9th level priest would confer a THAC0 bonus of 3 to the target, and so on. Also the target's Strength becomes 18/00 for the duration of the spell unless it is already higher, with all the bonuses to hit and damage rolls that this Strength confers; bonuses and penalties from other sources apply in addition. Champion's Strength ends an active Draw Upon Divine Might, Divine Power or Righteous Magic on the target and keeps a new Draw Upon Divine Might or Divine Power from taking hold while it lasts. It does not take hold while Tenser's Transformation is active on the target.
 
 The drawback to this is that the priest must concentrate on the connection between the target and <PRO_HISHER> god for the duration of the spell, hence losing the ability to cast any spells during this time. The effect lasts for 3 rounds for every level of the caster or until dispelled.~
-@70150 = ~Magic Resistance
+@70160 = ~Magic Resistance
 (Alteration)
 
 Level: 5
@@ -1388,7 +1410,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When this spell is cast, the recipient receives a resistance to all magic. The resistance conferred is 2% per level of the caster, up to a maximum of 40% at 20th level. This resistance is added to any Magic Resistance the target already has, and casting the spell again on the same creature replaces the previous casting. This effect will last for the duration of the spell or until dispelled.~
-@70151 = ~Cause Critical Wounds
+@70161 = ~Cause Critical Wounds
 (Necromancy)
 
 Level: 5
@@ -1400,7 +1422,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 This spell is the reverse of Cure Critical Wounds. Instead of healing the creature touched, it causes damage. On a successful touch from the priest, the spell inflicts 4d8 + 12 points of damage upon the target. The next attack that the priest makes will cause this effect; however, <PRO_HESHE> only has 2 rounds to make the attack before the spell fizzles. If the priest misses the target creature, the spell is wasted. There is no Saving Throw. Undead are healed for 4d8 + 12 Hit Points.~
-@70152 = ~Greater Command
+@70162 = ~Greater Command
 (Enchantment/Charm)
 
 Level: 5
@@ -1412,7 +1434,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Neg.
 
 As with the 1st-level spell Command, this spell enables the priest to command hostile creatures in the area to "die" (sleep) for 2 rounds. Commanded creatures cannot be awakened by taking damage. At the end of the 2 rounds, any surviving creatures awaken unharmed.~
-@70153 = ~Righteous Magic
+@70163 = ~Righteous Magic
 (Alteration)
 
 Level: 5
@@ -1424,7 +1446,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 This is a powerful combat spell that enhances the priest's physical prowess, transforming <PRO_HIMHER> into a juggernaut of destruction. The effect adds 1 temporary Hit Point per level of the caster, adds 1 point of Strength every 3 levels of the caster (to a maximum of 25), and causes every successful hit to inflict maximum damage. The effects last for the duration of the spell or until dispelled. Righteous Magic ends an active Divine Power or Champion's Strength on the caster and keeps a new Divine Power from taking hold while it lasts. It does not take hold while Tenser's Transformation is active on the caster.~
-@70154 = ~Mass Cure
+@70164 = ~Mass Cure
 (Necromancy)
 
 Level: 5
@@ -1436,7 +1458,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 When casting this spell, the priest must picture the faces of <PRO_HISHER> fellow party members clearly and focus on the unity of the group. Upon completion, all party members within a 15-ft. radius of the caster are healed 1d8 + 1/level Hit Points. Curing is permanent only insofar as the creature does not sustain further damage; caused wounds will heal—or can be cured—just as any normal injury.~
-@70155 = ~Pixie Dust
+@70165 = ~Pixie Dust
 (Illusion/Phantasm)
 
 Level: 5
@@ -1450,7 +1472,7 @@ Saving Throw: None
 This spell creates a small handful of pixie dust that the caster can use to toss into the air. Any ally hit by the dust becomes invisible (the range of the dust is about 15 ft.). Of course, the invisible creature is not magically silenced, and certain other conditions can render the creature detectable. Even allies cannot see the invisible creature or its gear, unless these allies can normally see invisible things or employ magic to do so. Items dropped or put down by the invisible creature become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature.
 
 The spell remains in effect until it is magically broken or dispelled, until the caster or recipient cancels it, until the recipient attacks any creature, or until 1 turn has passed. Thus, the invisible being can walk around and cast defensive spells; however, if <PRO_HESHE> attacks, <PRO_HESHE> immediately becomes visible, although the invisibility enables <PRO_HIMHER> to attack first.~
-@70156 = ~Insect Plague
+@70166 = ~Insect Plague
 (Conjuration/Summoning)
 
 Sphere: Combat
@@ -1462,8 +1484,8 @@ Area of Effect: 15-ft. radius
 Saving Throw: Special
 
 When this spell is cast by the priest, a horde of creeping, hopping, and flying insects gather and swarm. This swarm will jump first to the enemy target, then to the nearest allies of the target's, until up to 6 creatures have been affected. Creatures within the swarm must make a Saving Throw vs. Breath Weapon at -2 each round or suffer a 100% chance of spell failure (each damage tick removes a Stoneskin layer while Stoneskin holds off the secondary penalties until the skins run out; Fire Shield and immunity to normal weapons protect against the swarm, and undead are immune). Creatures in the insect plague sustain 1 point of damage each second they remain within regardless of their Armor Class, due to the bites and stings of the insects. Invisibility is no protection. Due to the suffocating nature of the writhing insect swarm, each victim must make a Saving Throw vs. Spell at -2 or run away in fear for 1 round.~
-@70157 = ~Mass Regenerate~
-@70158 = ~Mass Regenerate
+@70167 = ~Mass Regenerate~
+@70168 = ~Mass Regenerate
 (Alteration)
 
 Level: 5
@@ -1475,7 +1497,7 @@ Area of Effect: Sight
 Saving Throw: None
 
 When cast, this spell grants the druid and all party members within sight steady regeneration of 2 Hit Points per round (1 Hit Point every 3 seconds) for 1 turn plus 2 rounds per level of the caster (up to 30 rounds at 10th level). Multiple castings do not stack.~
-@70159 = ~Blade Barrier
+@70169 = ~Blade Barrier
 (Evocation)
 
 Level: 6
@@ -1487,7 +1509,7 @@ Area of Effect: Special
 Saving Throw: Special
 
 The priest employs this spell to set up a wall of circling, razor-sharp blades. These whirl and flash around the caster, creating an impenetrable barrier. Any enemy attempting to pass through the Blade Barrier suffers 8d8 points of damage. Creatures within the area of the barrier when it is invoked are entitled to a Saving Throw vs. Spell to take half damage. The barrier remains for 1 turn.~
-@70160 = ~Conjure Fire Elemental
+@70170 = ~Conjure Fire Elemental
 (Conjuration/Summoning)
 
 Level: 6
@@ -1499,7 +1521,7 @@ Area of Effect: Special
 Saving Throw: None
 
 Upon casting a Conjure Fire Elemental spell, the caster opens a special gate to the Elemental Plane of Fire, and a fire elemental is summoned in the vicinity of the caster. The chance of summoning a 12-, 16-, or 24-Hit-Dice elemental scales with caster level from 64% / 35% / 1% at 11th level (61% / 37% / 2% at 12th, 52% / 42% / 6% at 15th) up to 37% / 51% / 12% at 20th level. The elemental will do the bidding of the caster until it is slain or the duration of the spell runs out. All the commands given to the elemental are done telepathically, so there is no time lost due to miscommunication and no need to know the language of the summoned creature. Unlike Mages, priests do not have to engage in a battle of the minds to control their elemental.~
-@70161 = ~Fire Seeds
+@70171 = ~Fire Seeds
 (Conjuration/Summoning)
 
 Level: 6
@@ -1511,7 +1533,7 @@ Area of Effect: The caster
 Saving Throw: 1/2
 
 Casting the Fire Seed spell creates 4 fire seeds that will appear in the caster's inventory. The seeds will remain in existence for 3 turns after the spell is cast. If they are thrown at an enemy, a fireball will ensue, causing 2d8 points of damage to all within a 7-ft. radius unless they make a Saving Throw vs. Spell for half damage.~
-@70162 = ~Heal
+@70172 = ~Heal
 (Necromancy)
 
 Level: 6
@@ -1523,7 +1545,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 The very potent Heal spell enables the priest to wipe away disease and injury in the creature who receives the benefits of the spell. It completely cures all disease and blindness in the recipient and heals all points of damage suffered due to wounds or injury. It also dispels a Feeblemind spell and cures those mental disorders caused by spells or injury to the brain. Naturally, the effects can be negated by later wounds, injuries, and diseases.~
-@70163 = ~Harm
+@70173 = ~Harm
 (Necromancy)
 
 Level: 6
@@ -1535,7 +1557,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 This spell is the reverse of Heal. Instead of healing the creature touched, it causes damage. On a successful touch from the priest, the spell reduces the target to 1 Hit Point. Undead are healed completely instead. The next attack that the priest makes will inflict this effect; however, <PRO_HESHE> only has 2 rounds to make the attack before the spell fizzles. If the priest misses the target creature, the spell is wasted. There is no Saving Throw.~
-@70164 = ~Bolt of Glory
+@70174 = ~Bolt of Glory
 (Invocation/Evocation)
 
 Level: 6
@@ -1553,7 +1575,7 @@ Creature Type                       Damage
  Elemental                             3d4
  Undead                                8d6
  Demon                                 10d6~
-@70165 = ~Conjure Earth Elemental
+@70175 = ~Conjure Earth Elemental
 (Conjuration/Summoning)
 
 Level: 7
@@ -1565,7 +1587,7 @@ Area of Effect: Special
 Saving Throw: None
 
 Upon casting a Conjure Earth Elemental spell, the caster opens a special gate to the Elemental Plane of Earth, and an earth elemental is summoned in the vicinity of the caster. The chance of summoning a 12-, 16-, or 24-Hit-Dice elemental scales with caster level from 64% / 35% / 1% at 11th level (61% / 37% / 2% at 12th, 52% / 42% / 6% at 15th) up to 37% / 51% / 12% at 20th level. All of the commands given to the elemental are done telepathically, so there is no time lost due to miscommunication, and it is not necessary to know the language of the summoned creature. Unlike Mages, priests do not have to engage in a battle of the minds to control their summoned elemental.~
-@70166 = ~Gate
+@70176 = ~Gate
 (Conjuration/Summoning)
 
 Level: 7
@@ -1577,7 +1599,7 @@ Area of Effect: Special
 Saving Throw: None
 
 By means of this spell, the caster calls an outer-planar creature (a pit fiend for lawful casters, or a balor for neutral and chaotic casters) to attack <PRO_HISHER> foes as well as <PRO_HIMHER>self, if <PRO_HESHE>'s not careful. The caster must use a Protection From Evil spell on <PRO_HIMHER>self (and comrades) to keep the devil from noticing <PRO_HIMHER>. If the caster fails to protect <PRO_HIMHER>self in this manner, the pit fiend will tear the caster and <PRO_HISHER> companions apart piece by piece, then feast on the remains.~
-@70167 = ~Nature's Beauty
+@70177 = ~Nature's Beauty
 (Illusion/Phantasm)
 
 Level: 7
@@ -1589,7 +1611,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Neg.
 
 When this spell is cast, the caster appears to undergo a remarkable transformation. The caster becomes the very ideal of beauty: For a male, this is usually a nymph; for a female, it varies. As with a nymph, anyone viewing the disguised caster must make a Saving Throw vs. Spell with +3 bonus or be permanently blinded (and slain instantly if humanoid). If the Saving Throw is successful, viewers are blinded for 3 rounds. The transformation is instantaneous, but lasts only seconds, affecting those near the caster (excluding fellow party members).~
-@70168 = ~Symbol, Fear
+@70178 = ~Symbol, Fear
 (Enchantment/Charm)
 
 Level: 7
@@ -1601,7 +1623,7 @@ Area of Effect: 12-ft. radius
 Saving Throw: Neg.
 
 Symbol, Fear is a powerful enchantment that allows the priest to inscribe a symbol on the ground or any other surface. The symbol will remain there until an opponent comes too close, at which point it will explode causing all enemies within the area to make a Saving Throw vs. Spell with a -4 penalty or be affected by fear for 2 rounds + 1 round every 3 levels of the caster.~
-@70169 = ~Finger of Death
+@70179 = ~Finger of Death
 (Necromancy)
 
 Level: 7
@@ -1613,8 +1635,8 @@ Area of Effect: 1 creature
 Saving Throw: Neg.
 
 The Finger of Death spell snuffs out the victim's life force. The caster points <PRO_HISHER> finger at the victim after the incantation is complete and, unless the victim saves vs. Death at -2, <PRO_HESHE> dies. A creature successfully making the Saving Throw still receives 2d8 points of damage + 1 per level of the caster.~
-@70170 = ~Sphere of Chaos~
-@70171 = ~Sphere of Chaos
+@70180 = ~Sphere of Chaos~
+@70181 = ~Sphere of Chaos
 (Enchantment/Charm)
 
 Level: 7
@@ -1625,7 +1647,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Spell negates at -4
 
 Each round, enemies in the area must save vs. Spell at -4 or suffer one equally likely effect for 1 round: feeblemind, confusion, panic, sleep that ends on damage, or hold.~
-@70172 = ~Regeneration
+@70182 = ~Regeneration
 (Necromancy)
 
 Level: 7
@@ -1637,7 +1659,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 This powerful spell enables the priest to imbue one creature with the ability to regenerate. This regeneration will heal any wounds and even regenerate lost limbs. The creature affected will regain 2 Hit Points per second, and multiple castings do not stack. The effect lasts for 1 round per level of the caster or until dispelled. For example, a 14th-level priest would regenerate 12 Hit Points per round for 14 rounds.~
-@70173 = ~Greater Restoration
+@70183 = ~Greater Restoration
 (Necromancy)
 
 Level: 7
@@ -1649,7 +1671,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When this spell is cast, the life energy level of the recipient is raised. This reverses any previous life energy level drain of the creature by a force or monster. A Greater Restoration spell will also restore the Intelligence score of a creature affected by the Feeblemind spell and negate any form of insanity, such as confusion or berserk. It fully heals the target and cures any diseases, poisons, blindness, deafness, curses, petrification, polymorph, hold, stun, or sleep. The casting of this spell is very draining on the priest, and <PRO_HESHE> will likely require rest immediately afterward.~
-@70174 = ~Creeping Doom
+@70184 = ~Creeping Doom
 (Conjuration/Summoning)
 
 Level: 7
@@ -1661,7 +1683,7 @@ Area of Effect: Special
 Saving Throw: Special
 
 When the caster utters the spell Creeping Doom, <PRO_HESHE> calls forth a mass of venomous, biting and stinging arachnids, insects, and myriapods. This carpetlike mass swarms over a large area, spreading to all enemy creatures within 30 ft. of the target. Those trapped by the insects suffer 2 points of damage each second and must make a Saving Throw vs. Breath Weapon at -2 each round or suffer a spell failure rate of 100%. Each damage tick removes a Stoneskin layer while Stoneskin holds off the secondary penalties until the skins run out; Fire Shield and immunity to normal weapons protect against the swarm, and undead are immune. For each round the victim remains inside the cloud, <PRO_HESHE> must make a Save vs. Spell at -2 or run away in fear for one round. The advantage of Creeping Doom over its 5th-level counterpart Insect Plague is that it does twice as much damage in half the amount of time.~
-@70175 = ~Symbol, Stun
+@70185 = ~Symbol, Stun
 (Enchantment/Charm)
 
 Level: 7
@@ -1673,7 +1695,7 @@ Area of Effect: 12-ft. radius
 Saving Throw: Neg.
 
 Symbol, Stun is a powerful enchantment that allows the priest to inscribe a symbol on the ground or any other surface. The symbol will remain there until an opponent comes too close, at which point it will explode, causing all enemies within the area of effect to make a Saving Throw vs. Spell with a -4 penalty or be stunned for 2 rounds + 1 round every 3 levels of the caster. Free Action protects against this effect.~
-@70176 = ~Symbol, Death
+@70186 = ~Symbol, Death
 (Enchantment/Charm)
 
 Level: 7
@@ -1685,7 +1707,7 @@ Area of Effect: 12-ft. radius
 Saving Throw: Neg.
 
 Symbol, Death is a powerful enchantment that allows the priest to inscribe a symbol on the ground or any other surface. The symbol will remain there until an opponent comes too close, at which point it will explode, causing all enemies within the area of effect to make a Saving Throw vs. Death or die. Creatures with more than 60 current Hit Points are immune to this effect.~
-@70177 = ~Globe of Blades
+@70187 = ~Globe of Blades
 (Evocation)
 
 Level: Quest
@@ -1697,7 +1719,63 @@ Area of Effect: Special
 Saving Throw: Special
 
 The priest employs this spell to set up a globe of razor-sharp blades. These whirl and flash around the caster, creating a dangerous barrier. Any enemy attempting to pass through the blade barrier suffers 10d10 points of damage. Creatures within the area of the barrier when it is invoked are entitled to a Saving Throw vs. Spell at -2. If this is successful, the damage is halved. The barrier remains for 1 turn.~
-@70178 = ~Aura of Flaming Death
+@70188 = ~Summon Deva
+(Conjuration/Summoning)
+
+Level: Quest
+Range: 30 ft.
+Duration: 2 turns
+Casting Time: 9
+Area of Effect: Special
+Saving Throw: None
+
+A deva answers the call as the party's divine bulwark and healer until the spell ends or it falls in battle. The caster directs its actions and spells. The party can have only one summoned celestial at a time (deva, fallen deva, planetar, or dark planetar); a second one leaves as soon as it arrives.
+
+Deva: 14 Hit Dice, chaotic good
+STR 20, DEX 18, CON 18, INT 18, WIS 18, CHA 20
+Hit Points 144, AC -7, THAC0 2, saving throws 3/5/4/4/6
+Combat: 2 attacks per round with a Heavy Mace +3 (2d8+13 crushing damage). Undead struck must save vs. Death at -4 or be destroyed. Every hit has a 50% chance to stun for 1 round unless the target saves vs. Spell.
+
+Defenses: Immune to weapons below +3, charm, confusion, fear, sleep, stun, hold, feeblemind, level drain, death magic, imprisonment, maze, petrification, backstab, and poison.
+Resistances: cold and electricity 100%, fire 50%, magic 75%, physical damage 25%. Casts spells with a +4 speed bonus.
+
+Spells by level:
+1: Bless (x2); Remove Fear (x2)
+2: Chant
+3: Dispel Magic (x2); Remove Paralysis (x2); Holy Smite (x2); Cure Disease
+4: Free Action (x2); Neutralize Poison (x2); Defensive Harmony; Protection From Evil, 10' Radius; Death Ward (x2); Lesser Restoration (x2)
+5: Cure Critical Wounds (x2); Raise Dead; Chaotic Commands (x2); Mass Cure (x2)
+6: Blade Barrier; Heal (x2)
+7: Holy Word; Greater Restoration~
+@70189 = ~Summon Fallen Deva
+(Conjuration/Summoning)
+
+Level: Quest
+Range: 30 ft.
+Duration: 2 turns
+Casting Time: 9
+Area of Effect: Special
+Saving Throw: None
+
+A fallen deva answers the call as a ruthless divine bastion with vital healing and dark disruption until the spell ends or it falls in battle. The caster directs its actions and spells. The party can have only one summoned celestial at a time (deva, fallen deva, planetar, or dark planetar); a second one leaves as soon as it arrives.
+
+Fallen Deva: 14 Hit Dice, chaotic evil
+STR 20, DEX 18, CON 18, INT 18, WIS 18, CHA 20
+Hit Points 144, AC -7, THAC0 2, saving throws 3/5/4/4/6
+Combat: 2 attacks per round with a Heavy Mace +3 (2d8+13 crushing plus 1d6 fire damage), healing the fallen deva for 4 Hit Points and lowering the target's Armor Class by 2 (non-stacking) for 3 rounds on every hit.
+
+Defenses: Immune to weapons below +3, charm, confusion, fear, sleep, stun, hold, feeblemind, level drain, death magic, imprisonment, maze, petrification, backstab, and poison.
+Resistances: fire and electricity 100%, acid 50%, magic 75%, physical damage 25%. Casts spells with a +4 speed bonus.
+
+Spells by level:
+1: Remove Fear (x2); Doom (x2)
+2: Chant
+3: Dispel Magic (x2); Unholy Blight (x2)
+4: Free Action; Neutralize Poison; Protection From Evil, 10' Radius; Death Ward (x2); Poison (x2); Lesser Restoration
+5: Cure Critical Wounds (x2); Flame Strike (x2); Chaotic Commands (x2); Slay Living; Mass Cure (x2)
+6: Blade Barrier; Heal; Harm
+7: Greater Restoration; Unholy Word~
+@70190 = ~Aura of Flaming Death
 (Evocation, Alteration)
 
 Level: Quest
@@ -1710,7 +1788,7 @@ Saving Throw: None
 This spell causes the caster to be enveloped by an aura of intense flame that both injures opponents and protects the caster from damage. This shield not only grants the user 90% Fire Resistance and an AC bonus of 4, but also protects <PRO_HIMHER> from attacks made within a 5-ft. radius. An opponent that hits the caster with any weapons or spells within this radius suffers 2d10+2 fire damage. In addition, the intense heat protects the caster from all non-magical weapons, melee or missile.
 
 Typed spell effects: AC +4 (Deflection); Values may depend on caster level and target.~
-@70179 = ~Sleep
+@70191 = ~Sleep
 (Enchantment/Charm)
 
 Level: 1
@@ -1721,7 +1799,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Neg.
 
 When a wizard casts a Sleep spell, <PRO_HESHE> causes a comatose slumber to come upon one or more enemies (other than undead and certain other creatures specifically excluded from the spell's effects). All creatures to be affected by the Sleep spell must be within a 15-ft. radius. Creatures in the area of effect must make a Saving Throw vs. Death with a -3 penalty or fall asleep. Monsters with 5 Hit Dice or more are unaffected. Attacks against sleeping opponents never miss. Any damage wakes a sleeping creature at once.~
-@70180 = ~Reflected Image
+@70192 = ~Reflected Image
 (Illusion/Phantasm)
 
 Level: 1
@@ -1732,7 +1810,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 Upon casting this spell, the wizard creates 1 image of <PRO_HIMHER>self that will travel alongside <PRO_HIMHER>. The image will perform all of the actions that the wizard does so that if any enemies are trying to attack the wizard, they will not know which one is real. There is a 50% chance that the attacker will attack the image and a 50% chance that he will attack the caster. The image will disappear with a successful Dispel Magic, when attacked, or when the spell's duration expires. A new casting replaces the earlier image. The spell has no effect while a Mirror Image spell lasts on the wizard, and casting Mirror Image ends it.~
-@70181 = ~Spook
+@70193 = ~Spook
 (Illusion/Phantasm)
 
 Level: 1
@@ -1743,7 +1821,7 @@ Area of Effect: 1 creature
 Saving Throw: Neg.
 
 A Spook spell enables the wizard to play upon natural fears to cause the target creature to perceive the caster as someone or something inimical, which then appears to advance upon it in a threatening manner. If the creature does not make a successful Saving Throw vs. Spell, it turns and flees at maximum speed as far from the wizard as possible. The creature suffers a Saving Throw penalty of -1 every 2 levels of the caster, up to a maximum of -6 at 12th level. Although the caster does not actually pursue the fleeing creature, a phantasm from its own mind does. Undead are completely unaffected, as is any creature under the effect of True Sight or True Seeing.~
-@70182 = ~Mirror Image
+@70194 = ~Mirror Image
 (Illusion/Phantasm)
 
 Level: 2
@@ -1754,7 +1832,7 @@ Area of Effect: Special
 Saving Throw: None
 
 When a Mirror Image spell is invoked, the caster causes from 2 to 8 exact duplicates of <PRO_HIMHER>self to come into being around <PRO_HIMHER>. These images do exactly what the wizard does. Since the spell causes a blurring and slight distortion when cast, it is impossible for opponents to be certain which are the illusions and which is the actual wizard. When an image is struck by a melee or missile attack—magical or otherwise—it disappears, but any other existing images remain intact until they are struck. However, it is important to note that this will not protect the caster against every attack, as it is possible for an enemy to choose the real caster amongst all the images. A new casting replaces the earlier images, and Mirror Image ends a Reflected Image and keeps a new one from forming while it lasts.~
-@70183 = ~Dispel Magic
+@70195 = ~Dispel Magic
 (Abjuration)
 
 Level: 3
@@ -1767,7 +1845,7 @@ Saving Throw: None
 A Dispel Magic spell removes magical effects upon anyone within the area. This includes effects given from spells, potions and certain magical items such as wands. It does not, however, affect enchanted magical items or spell protections such as Spell Turning and Spell Deflection. A Dispelling Screen absorbs the spell: the screen dissipates, and the creature it protected keeps its other magical effects. Each active buff or debuff group on a target rolls independently against the caster's level. The base chance of successfully dispelling a group is 50%, increasing by 5% for each level the caster is above the effect's caster level and decreasing by 5% for each level below, with a minimum chance of 10% and a maximum chance of 90%.
 
 Note: While this spell dispels the individual effects of Grease, Web, Stinking Cloud, and other such spells, it does not dispel the area of effect.~
-@70184 = ~Fireball
+@70196 = ~Fireball
 (Evocation)
 
 Level: 3
@@ -1778,7 +1856,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: 1/2
 
 A Fireball is an explosive burst of flame, which detonates with a low roar and delivers damage proportional to the level of the wizard who cast it—1d6 points of damage for each level of experience of the caster (up to a maximum of 10d6). The wizard points <PRO_HISHER> finger and speaks the range (distance and height) at which the Fireball is to burst. A streak flashes from the pointing digit and, unless it impacts upon a material body or solid barrier prior to attaining the prescribed range, blossoms into the fireball (an early impact results in an early detonation). Creatures failing their Saving Throws vs. Breath each suffer full damage from the blast. Those who roll successful Saving Throws manage to dodge, fall flat, or roll aside, each receiving half.~
-@70185 = ~Haste
+@70197 = ~Haste
 (Alteration)
 
 Level: 3
@@ -1789,7 +1867,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 When this spell is cast, all creatures affected function at double their normal movement rate, gain a -2 initiative bonus, and receive an extra attack per round. Thus, a creature moving at 6 and attacking once per round would move at 12 and attack twice per round. At the instant the spell is completed, it affects all allied creatures in a 15-ft. radius centered on a point selected by the caster (thus, creatures leaving the area are still subject to the spell's effect; those entering the area after the casting is completed are not). This spell is not cumulative with itself or with other similar magic. Spellcasting and spell effects are not affected. Note that Haste and Slow cancel each other: cast on a slowed creature, this spell only ends the Slow, and the creature returns to its normal speed.~
-@70186 = ~Slow
+@70198 = ~Slow
 (Alteration)
 
 Level: 3
@@ -1800,7 +1878,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Neg.
 
 A Slow spell causes creatures to move and attack at half of their normal rates. It negates Haste, but does not otherwise affect magically hasted or slowed creatures: a hasted creature only loses its Haste and returns to its normal speed, and no Saving Throw prevents this. Slowed creatures have an Armor Class and attack penalty of -4. Creatures save at -4 vs. Spell.~
-@70187 = ~Wraithform
+@70199 = ~Wraithform
 (Alteration, Illusion)
 
 Level: 3
@@ -1811,7 +1889,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 When this spell is cast, the wizard and all of <PRO_HISHER> gear become insubstantial. The caster is subject only to magical or special attacks, including those by weapons of +1 or better enchantment, or by creatures otherwise able to affect those struck only by magical weapons. The wizard also gains 25% resistance to magic damage. While in wraithform, the caster cannot cast either arcane or divine spells. Insect swarms cannot bite an insubstantial body: an active Summon Insects, Insect Plague or Creeping Doom on the caster ends, and no swarm can harm the caster while the spell lasts.~
-@70188 = ~Remove Magic
+@70200 = ~Remove Magic
 (Abjuration)
 
 Level: 3
@@ -1824,7 +1902,7 @@ Saving Throw: None
 This is the combat version of Dispel Magic; it will only affect opponents. A Remove Magic dispels the magical effects upon any enemies within the area. This includes effects given from spells, potions, and certain magical items such as wands. It does not, however, affect enchanted magical items or spell protections such as Spell Turning and Spell Deflection. A Dispelling Screen absorbs the spell: the screen dissipates, and the creature it protected keeps its other magical effects. Each active buff or debuff group on a target rolls independently against the caster's level. The base chance of successfully dispelling a group is 50%, increasing by 5% for each level the caster is above the effect's caster level and decreasing by 5% for each level below, with a minimum chance of 10% and a maximum chance of 90%.
 
 Note: While this spell dispels the individual effects of Grease, Web, Stinking Cloud, and other such spells, it does not dispel the area of effect.~
-@70189 = ~Fireshield (Blue)
+@70201 = ~Fireshield (Blue)
 (Evocation)
 
 Level: 4
@@ -1835,7 +1913,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 The blue Fireshield protects the user from cold damage by surrounding the caster with a shield of ice flame. This shield not only grants the user 50% Cold Resistance, but also protects the caster from attacks made within a 5-ft. radius around the caster. An opponent that hits the caster with any weapons or spells within this radius suffers 1d8+2 cold damage. The shield also destroys insect swarms: an active Summon Insects, Insect Plague or Creeping Doom on the caster ends, and no new swarm can settle on the caster while the spell lasts.~
-@70190 = ~Polymorph Self
+@70202 = ~Polymorph Self
 (Alteration)
 
 Level: 4
@@ -1853,7 +1931,7 @@ Spider: Strength 15, Dexterity 17, base Armor Class 4, 2 attacks per round, 1d4+
 Mustard Jelly: Strength 14, Dexterity 9, the wizard's own Armor Class, 1 attack per round at up to 15 feet, 5d4 crushing as a +3 weapon that slows and poisons; Magic Resistance 125% and strong resistances.
 Hell Hound: Strength 18, Dexterity 15, base Armor Class 4, 1 attack per round, 1d10 piercing plus 1d6 fire as a +1 weapon; immune to fire; Fiery Breath every 3 rounds.
 Rat: Strength 10, Dexterity 20, base Armor Class 4, 1 attack per round, 1d2 piercing as a +1 weapon; can Hide at any time.~
-@70191 = ~Fireshield (Red)
+@70203 = ~Fireshield (Red)
 (Evocation)
 
 Level: 4
@@ -1864,13 +1942,13 @@ Area of Effect: The caster
 Saving Throw: None
 
 The red Fireshield protects the user from fire damage by surrounding the caster with a shield of flame. This shield does not only grant the user a 50% Fire Resistance, but also protects <PRO_HIMHER> from attacks made from within a 5-ft. radius around <PRO_HIMHER>. An opponent that hits the caster with any weapons or spells within this radius suffers 1d8+2 points of fire damage. The shield also destroys insect swarms: an active Summon Insects, Insect Plague or Creeping Doom on the caster ends, and no new swarm can settle on the caster while the spell lasts.~
-@70192 = ~Shapeshift: Spider~
-@70193 = ~Shapeshift: Spider
+@70204 = ~Shapeshift: Spider~
+@70205 = ~Shapeshift: Spider
 The caster becomes a giant spider: Strength 15, Dexterity 17, base Armor Class 4, 2 attacks per round, 1d4+1 piercing damage as a +1 weapon; a bite poisons the target for 30 seconds unless it saves vs. Death at +1. The spider moves faster and cannot be caught in webs. Each time the caster takes this form, <PRO_HESHE> can spit Web Tangle once. No spells or items can be used in this form.~
-@70194 = ~Shapeshift: Mustard Jelly~
-@70195 = ~Shapeshift: Mustard Jelly
+@70206 = ~Shapeshift: Mustard Jelly~
+@70207 = ~Shapeshift: Mustard Jelly
 The caster becomes a mustard jelly: Strength 14, Dexterity 9, the caster's own Armor Class, 1 attack per round at up to 15 feet, 5d4 crushing damage as a +3 weapon. A hit slows the target for 200 seconds unless it saves vs. Polymorph at -2, and poisons it for 30 seconds unless it saves vs. Death at +2. The jelly moves faster, has 125% Magic Resistance, 100% resistance to electricity and piercing damage, 85% to missiles, 50% to cold and 30% to slashing and crushing damage, and is immune to non-magical weapons, poison, charm, confusion, fear, sleep, hold, stun, petrification, level drain and death magic, to Cloudkill, Chaos, Confusion, Hold Person, Nature's Beauty and swarms. No spells or items can be used in this form.~
-@70196 = ~Cone of Cold
+@70208 = ~Cone of Cold
 (Evocation)
 
 Level: 5
@@ -1881,7 +1959,7 @@ Area of Effect: 18-ft. cone with 90-deg. arc
 Saving Throw: 1/2
 
 When this spell is cast, it generates a cone-shaped area of extreme cold originating at the wizard's hand and extending outward in a cone 18 ft. long with a 90-deg. arc. It drains heat and causes 1d4+1 points of damage per level of the caster. For example, a 10th-level wizard would cast a cone of cold causing 10d4+10 points of damage. A successful Saving Throw vs. Breath halves the damage.~
-@70197 = ~Chaos
+@70209 = ~Chaos
 (Enchantment/Charm)
 
 Level: 5
@@ -1892,7 +1970,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: Special
 
 Creatures with 4 Hit Dice or fewer are confused automatically. Creatures with 5 Hit Dice or more may save vs. Spell at -4 to resist.~
-@70198 = ~Protection From Normal Weapons
+@70210 = ~Protection From Normal Weapons
 (Abjuration)
 
 Level: 5
@@ -1903,7 +1981,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 When the spell is cast, it confers complete invulnerability to all non-magical weapons. This does not include weapons that are blessed or enchanted. Insect swarms are kept off in the same way: an active Summon Insects, Insect Plague or Creeping Doom on the caster ends, and no swarm can harm the caster while the spell lasts. This spell may not be cast on someone who is protected from magical weapons. This effect lasts for the duration of the spell or until dispelled.~
-@70199 = ~Breach
+@70211 = ~Breach
 (Abjuration)
 
 Level: 5
@@ -1914,19 +1992,19 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When this spell is cast at a creature, it breaches and dispels all of the specific and combat protections on the target creature. Here is a complete list of all the specific protection spells that are dispelled by Breach: Shield, Protection Circle, Resist Fear, Protection From Fire/Cold, Fireshield, Protection From Acid, Protection From Electricity, Protection From Magic Energy, Protection From The Elements, and Protection From Energy. The combat protection spells dispelled by Breach are Protection From Normal Missiles, Protection From Normal Weapons, Protection From Magical Weapons, Stoneskin, Armor, Ghost Armor, Spirit Armor, Absolute Immunity, Mantle, and Improved Mantle. The target's Magic Resistance, if any, does not affect this spell. A Dispelling Screen on the target absorbs the Breach: the screen dissipates, and the target keeps its other protections.~
-@70200 = ~Magic Resistance lowered by 39%~
-@70201 = ~Magic Resistance lowered by 40%~
-@70202 = ~Magic Resistance lowered by 41%~
-@70203 = ~Magic Resistance lowered by 42%~
-@70204 = ~Magic Resistance lowered by 43%~
-@70205 = ~Magic Resistance lowered by 44%~
-@70206 = ~Magic Resistance lowered by 45%~
-@70207 = ~Magic Resistance lowered by 46%~
-@70208 = ~Magic Resistance lowered by 47%~
-@70209 = ~Magic Resistance lowered by 48%~
-@70210 = ~Magic Resistance lowered by 49%~
-@70211 = ~Magic Resistance lowered by 50%~
-@70212 = ~Conjure Lesser Fire Elemental
+@70212 = ~Magic Resistance lowered by 39%~
+@70213 = ~Magic Resistance lowered by 40%~
+@70214 = ~Magic Resistance lowered by 41%~
+@70215 = ~Magic Resistance lowered by 42%~
+@70216 = ~Magic Resistance lowered by 43%~
+@70217 = ~Magic Resistance lowered by 44%~
+@70218 = ~Magic Resistance lowered by 45%~
+@70219 = ~Magic Resistance lowered by 46%~
+@70220 = ~Magic Resistance lowered by 47%~
+@70221 = ~Magic Resistance lowered by 48%~
+@70222 = ~Magic Resistance lowered by 49%~
+@70223 = ~Magic Resistance lowered by 50%~
+@70224 = ~Conjure Lesser Fire Elemental
 (Conjuration/Summoning)
 
 Level: 5
@@ -1937,7 +2015,7 @@ Area of Effect: Special
 Saving Throw: None
 
 The caster summons an 8-Hit-Dice fire elemental. The elemental contests the caster's control for 3 rounds; there is a 15% chance that it becomes hostile when the contest ends.~
-@70213 = ~Spell Shield
+@70225 = ~Spell Shield
 (Abjuration)
 
 Level: 5
@@ -1948,7 +2026,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 When this spell is cast, the wizard is protected from the next spell-protection attack against <PRO_HIMHER>. The spells from which the wizard is protected are Spell Thrust, Secret Word, Pierce Magic, Ruby Ray of Reversal, Khelben's Warding Whip, Pierce Shield, Spellstrike, and Beholder anti-magic rays. If one of these attacks strikes the wizard, Spell Shield absorbs it completely and immediately dissipates. It does not block Breach or Lower Resistance. Otherwise, it will last for its duration.~
-@70214 = ~Conjure Lesser Air Elemental
+@70226 = ~Conjure Lesser Air Elemental
 (Conjuration/Summoning)
 
 Level: 5
@@ -1959,7 +2037,7 @@ Area of Effect: Special
 Saving Throw: None
 
 The caster summons an 8-Hit-Dice air elemental. The elemental contests the caster's control for 3 rounds; there is a 15% chance that it becomes hostile when the contest ends.~
-@70215 = ~Conjure Lesser Earth Elemental
+@70227 = ~Conjure Lesser Earth Elemental
 (Conjuration/Summoning)
 
 Level: 5
@@ -1970,7 +2048,7 @@ Area of Effect: Special
 Saving Throw: None
 
 The caster summons an 8-Hit-Dice earth elemental. The elemental contests the caster's control for 3 rounds; there is a 15% chance that it becomes hostile when the contest ends.~
-@70216 = ~Tenser's Transformation
+@70228 = ~Tenser's Transformation
 (Alteration)
 
 Level: 6
@@ -1983,7 +2061,7 @@ Saving Throw: None
 Tenser's Transformation is a sight guaranteed to astound any creature not aware of its power, for when the wizard casts the spell, <PRO_HESHE> undergoes a startling transformation. The size and strength of the wizard increase to heroic proportions, and <PRO_HESHE> becomes a formidable fighting machine.
 
 The spell causes the caster to become a berserk Fighter: <PRO_HISHER> Hit Points double, and all damage <PRO_HESHE> sustains is first detracted from this magically-gained life; <PRO_HISHER> Armor Class gains a +4 bonus up to a maximum Armor Class of -10; and all <PRO_HISHER> attacks are made as though <PRO_HESHE> were a Fighter of the same level (i.e. the wizard uses the combat values normally reserved to Fighters, although no extra attacks per round are gained). Each attack also receives a +2 bonus to hit and damage rolls. The effect lasts for the duration of the spell or until dispelled. Tenser's Transformation ends an active Divine Power, Righteous Magic or Champion's Strength on the caster and keeps a new one from taking hold while it lasts.~
-@70217 = ~Death Spell
+@70229 = ~Death Spell
 (Necromancy)
 
 Level: 6
@@ -1994,7 +2072,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 When a Death Spell is cast, it snuffs out the life force of creatures within the area of effect, instantly and irrevocably. Creatures with more than 8 Hit Dice are immune to this spell with the exception of summoned creatures, which are automatically slain. Only enemies are affected by this spell, but it also disperses the insect swarms of Summon Insects, Insect Plague and Creeping Doom that plague the caster's allies within the area.~
-@70218 = ~Disintegrate
+@70230 = ~Disintegrate
 (Alteration)
 
 Level: 6
@@ -2005,7 +2083,7 @@ Area of Effect: 1 creature
 Saving Throw: Neg.
 
 When this spell is cast at another creature, a thin green ray is shot out. Upon contact with the ray, the creature must make a Saving Throw vs. Spell or be transformed into dust. This transformation is instantaneous and irreversible. There is also a good chance that this will destroy some if not all of the items that the creature is carrying. Mordenkainen's Sword is destroyed outright, with no Saving Throw.~
-@70219 = ~Simulacrum
+@70231 = ~Simulacrum
 (Illusion/Phantasm)
 
 Level: 8
@@ -2016,7 +2094,7 @@ Area of Effect: Special
 Saving Throw: None
 
 A duplicate of the caster is created with this spell. The duplicate is almost identical to the caster, making it a very powerful ally. It is created at 60% of the caster's level and has all the spells that the caster would have at that level. Of the caster's special abilities it keeps those that its class and kit give at that level, as often as that level gives them, and no more uses than the caster had left; abilities from items, quests or anything else are lost. It cannot use quick-slot items. It also has 60% of the caster's Hit Points and is fully under <PRO_HISHER> control.~
-@70220 = ~Abi-Dalzim's Horrid Wilting
+@70232 = ~Abi-Dalzim's Horrid Wilting
 (Necromancy)
 
 Level: 8
@@ -2027,7 +2105,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: 1/2
 
 This spell evaporates moisture from the bodies of every living creature within the area of effect, inflicting 1d8 damage per level of the caster. Affected creatures are allowed a Saving Throw vs. Spell for half damage. This spell is especially devastating to water elementals and plant creatures, who receive a penalty of -2 to their Saving Throws. Creatures with no moisture to lose are immune: undead, golems, animated swords such as Mordenkainen's Sword, and air, earth and fire elementals. This spell will not harm party members.~
-@70221 = ~Shapechange
+@70233 = ~Shapechange
 (Alteration)
 
 Level: 9
@@ -2045,7 +2123,7 @@ Giant Troll: Strength 22, 3 attacks per round; regenerates about 2 Hit Points a 
 Marilith: 5 attacks per round, base Armor Class -6; Magic Resistance 85%, immune to fire and electricity; Teleport.
 Greater Basilisk: 3 poisonous attacks per round; Petrifying Gaze.
 Invisible Stalker: improved-invisible every round; 80% resistance to missiles.~
-@70222 = ~Summon Planetar
+@70234 = ~Summon Planetar
 (Conjuration/Summoning)
 
 Level: 10
@@ -2055,25 +2133,25 @@ Casting Time: 9
 Area of Effect: Special
 Saving Throw: None
 
-A planetar answers the call and fights at the caster's side until the spell ends or it falls in battle. It follows the caster's orders, and the caster chooses which of its spells it casts. The party can have one deva or fallen deva and one planetar or dark planetar at the same time. A second of the same kind leaves as soon as it arrives.
+A planetar answers the call as a pure offensive celestial champion until the spell ends or it falls in battle. The caster directs its actions and spells. The party can have only one summoned celestial at a time (deva, fallen deva, planetar, or dark planetar); a second one leaves as soon as it arrives.
 
 Planetar: 18 Hit Dice, chaotic good
-STR 19, DEX 19, CON 18, INT 18, WIS 21, CHA 22
-Hit Points 152, AC -7, THAC0 1, saving throws 3/5/4/4/6
-3 attacks per round with a Greatsword +3: 2d6+10 slashing damage. Every hit has a 15% chance to kill unless the target saves vs. Death at -2.
+STR 20, DEX 19, CON 18, INT 18, WIS 21, CHA 22
+Hit Points 152, AC -7, THAC0 0, saving throws 3/5/4/4/6
+Combat: 3 attacks per round with a Greatsword +3 (2d6+11 slashing damage). Every hit has a 15% chance to slay unless the target saves vs. Death at -2, and a 25% chance to strip one active protection or buff group from the outside in (absorbed by Dispelling Screen).
 
-Only weapons of +3 or better can hit it. It regenerates 2 Hit Points per round. It cannot be affected by charm, confusion, feeblemindedness, level drain, death magic, imprisonment, maze, petrification or poison.
+Defenses: Moves at heightened speed (+6 movement rate), regenerates 2 Hit Points per round, and casts spells with a +6 speed bonus. Immune to weapons below +3, charm, confusion, fear, sleep, stun, hold, feeblemind, level drain, death magic, imprisonment, maze, petrification, backstab, and poison.
 Resistances: cold and electricity 100%, fire 50%, magic 75%, physical damage 20%.
 
 Spells by level:
-1: Bless (x3); Remove Fear (x3)
-2: Aid (x3); Find Traps; Know Alignment; Draw Upon Holy Might
-3: Remove Curse (x2); Holy Smite (x2); Cure Disease (x2)
-4: Cure Serious Wounds (x2); Neutralize Poison (x2); Protection From Evil, 10' Radius (x2); Death Ward (x2)
-5: Raise Dead (x2); True Seeing (x2); Chaotic Commands (x2)
-6: Blade Barrier (x2); Heal; Bolt of Glory
-7: Holy Word; Greater Restoration~
-@70223 = ~Summon Dark Planetar
+1: Bless (x2); Command (x3)
+2: Silence, 15' Radius (x2); Draw Upon Holy Might (x2)
+3: Dispel Magic (x2); Invisibility Purge (x2); Holy Smite (x3)
+4: Protection From Evil, 10' Radius; Holy Power
+5: Flame Strike (x3); True Seeing (x2); Righteous Magic
+6: Blade Barrier (x2); Bolt of Glory (x2)
+7: Holy Word; Symbol, Stun; Globe of Blades~
+@70235 = ~Summon Dark Planetar
 (Conjuration/Summoning)
 
 Level: 10
@@ -2083,25 +2161,25 @@ Casting Time: 9
 Area of Effect: Special
 Saving Throw: None
 
-A dark planetar answers the call and fights at the caster's side until the spell ends or it falls in battle. It follows the caster's orders, and the caster chooses which of its spells it casts. The party can have one deva or fallen deva and one planetar or dark planetar at the same time. A second of the same kind leaves as soon as it arrives.
+A dark planetar answers the call as a pure offensive celestial destroyer until the spell ends or it falls in battle. The caster directs its actions and spells. The party can have only one summoned celestial at a time (deva, fallen deva, planetar, or dark planetar); a second one leaves as soon as it arrives.
 
 Dark Planetar: 18 Hit Dice, chaotic evil
-STR 19, DEX 19, CON 18, INT 18, WIS 21, CHA 22
-Hit Points 152, AC -7, THAC0 1, saving throws 3/5/4/4/6
-3 attacks per round with a Greatsword +3: 2d6+10 slashing damage. Every hit has a 15% chance to kill unless the target saves vs. Death at -2.
+STR 20, DEX 19, CON 18, INT 18, WIS 21, CHA 22
+Hit Points 152, AC -7, THAC0 0, saving throws 3/5/4/4/6
+Combat: 3 attacks per round with a Greatsword +3 (2d6+11 slashing damage). Every hit has a 15% chance to slay unless the target saves vs. Death at -2, and a 25% chance to strip one active protection or buff group from the outside in (absorbed by Dispelling Screen).
 
-Only weapons of +3 or better can hit it. It regenerates 2 Hit Points per round. It cannot be affected by charm, confusion, feeblemindedness, level drain, death magic, imprisonment, maze, petrification or poison.
+Defenses: Moves at heightened speed (+6 movement rate), regenerates 2 Hit Points per round, and casts spells with a +6 speed bonus. Immune to weapons below +3, charm, confusion, fear, sleep, stun, hold, feeblemind, level drain, death magic, imprisonment, maze, petrification, backstab, and poison.
 Resistances: fire and electricity 100%, acid 50%, magic 75%, physical damage 20%.
 
 Spells by level:
-1: Doom (x3); Remove Fear (x3)
-2: Hold Person (x3); Find Traps; Know Alignment; Silence, 15' Radius
-3: Remove Curse (x2); Rigid Thinking (x2); Unholy Blight (x2)
-4: Mental Domination (x2); Poison (x2); Cause Serious Wounds (x2); Cloak of Fear (x2)
-5: Flame Strike (x2); True Seeing (x2); Greater Command (x2)
-6: Blade Barrier (x2); Harm; Dolorous Decay
-7: Fire Storm; Unholy Word~
-@70224 = ~Strength
+1: Doom (x3)
+2: Silence, 15' Radius (x2); Draw Upon Holy Might (x2)
+3: Dispel Magic (x2); Invisibility Purge (x2); Unholy Blight (x3)
+4: Protection From Evil, 10' Radius; Poison (x2); Cloak of Fear (x2)
+5: Flame Strike (x2); True Seeing (x2); Righteous Magic; Insect Plague
+6: Blade Barrier (x2); Dolorous Decay (x2)
+7: Fire Storm; Symbol, Fear; Unholy Word; Symbol, Stun; Globe of Blades~
+@70236 = ~Strength
 (Alteration)
 
 Level: 2
@@ -2112,7 +2190,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 Application of this spell sets the Strength of the character to 18 and then adds a +50% bonus on top of this. The character receives any strength bonuses appropriate. For example, if a character has between 18/50 and 18/00 Strength, then <PRO_HISHER> Strength will just be set to 18/00. If a character has a Strength between 18/01 and 18/50, then <PRO_HISHER> Strength will become 18/50 + original percentage. If <PRO_HISHER> Strength is less than 18, then it will just become 18/50. However, this spell will actually lower a character's Strength if it is already 19 or more.~
-@70225 = ~Dispel Magic
+@70237 = ~Dispel Magic
 (Abjuration)
 
 Level: 3
@@ -2126,7 +2204,7 @@ Saving Throw: None
 A Dispel Magic spell removes magical effects upon anyone within the area. This includes effects given from spells, potions and certain magical items such as wands. It does not, however, affect enchanted magical items or spell protections such as Spell Turning and Spell Deflection. A Dispelling Screen absorbs the spell: the screen dissipates, and the creature it protected keeps its other magical effects. The chance of the dispel succeeding is determined by the level of the caster and the level of the magic being dispelled. The base chance of successfully dispelling is 50%. For every level that the caster of the Dispel Magic is above the original caster, <PRO_HISHER> chance of success increases by 5%. For every level that the caster of Dispel Magic is below the original caster, <PRO_HISHER> chance of success decreases by 10%. However, despite the difference in levels, there is always at least a 5% chance of success or failure. Thus, if a caster is 10 levels higher than the magic <PRO_HESHE> is trying to dispel, there is only a 5% chance of failure. Similarly if the caster is 4 levels lower than the magic <PRO_HESHE> is trying to dispel, there is only a 10% chance of success. Intuitively, this spell is almost useless if the target is 5 or more levels higher than the caster.
 
 Note: While this spell dispels the individual effects of Grease, Web, Stinking Cloud, and other such spells, it does not dispel the area of effect.~
-@70226 = ~Strength of One
+@70238 = ~Strength of One
 (Alteration)
 
 Level: 3
@@ -2138,7 +2216,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 When this spell is cast, party members within the area of effect are given a Strength score of 18/75. If a party member already has a Strength score of 18/75 or higher, <PRO_HISHER> Strength is not lowered. The spell lasts for 1 turn, whereupon everyone's Strength returns to normal.~
-@70227 = ~Divine Power
+@70239 = ~Divine Power
 (Evocation)
 
 Level: 4
@@ -2149,7 +2227,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 Through this spell, the caster imbues <PRO_HIMHER>self with the strength and skill of a Fighter of the same level. The priest's Strength score is set to 18/00—even if it is normally higher—<PRO_HISHER> THAC0 becomes that of a Fighter of the same level (including base attacks per round at levels 7 and 13), and <PRO_HESHE> gains 1 temporary Hit Point per level. This will last for the duration of the spell or until dispelled.~
-@70228 = ~Remove Magic
+@70240 = ~Remove Magic
 (Abjuration)
 
 Level: 3
@@ -2162,7 +2240,7 @@ Saving Throw: None
 This is the combat version of Dispel Magic; it will only affect opponents. A Remove Magic dispels the magical effects upon any enemies within the area. This includes effects given from spells, potions, and certain magical items such as wands. It does not, however, affect enchanted magical items. A Dispelling Screen absorbs the spell: the screen dissipates, and the creature it protected keeps its other magical effects. The chance of the dispel succeeding is determined by the level of the caster and the level of the magic being dispelled. The base chance of successfully dispelling is 50%. For every level that the caster of Remove Magic is above the original caster, <PRO_HISHER> chance of success increases by 5%. For every level that the caster of Remove Magic is below the original caster, <PRO_HISHER> chance of success decreases by 10%. However, despite the difference in levels, there is always at least a 1% chance of success or failure. Thus, if a caster is 10 levels higher than the magic <PRO_HESHE> is trying to dispel, there is only a 1% chance of failure. Similarly, if the caster is 4 levels lower than the magic <PRO_HESHE> is trying to dispel, there is only a 10% chance of success. Intuitively, this spell is almost useless if the target is 5 or more levels higher than the caster.
 
 Note: While this spell dispels the individual effects of Grease, Web, Stinking Cloud, and other such spells, it does not dispel the area of effect.~
-@70229 = ~Dispel Magic
+@70241 = ~Dispel Magic
 (Abjuration)
 
 Level: 3
@@ -2175,29 +2253,29 @@ Saving Throw: None
 A Dispel Magic spell removes magical effects upon anyone within the area. This includes effects given from spells, potions and certain magical items such as wands. It does not, however, affect enchanted magical items or spell protections such as Spell Turning and Spell Deflection. A Dispelling Screen absorbs the spell: the screen dissipates, and the creature it protected keeps its other magical effects. The chance of the dispel succeeding is determined by the level of the caster and the level of the magic being dispelled. The base chance of successfully dispelling is 50%. For every level that the caster of the Dispel Magic is above the original caster, <PRO_HISHER> chance of success increases by 5%. For every level that the caster of Dispel Magic is below the original caster, <PRO_HISHER> chance of success decreases by 10%. However, despite the difference in levels, there is always at least a 5% chance of success or failure. Thus, if a caster is 10 levels higher than the magic <PRO_HESHE> is trying to dispel, there is only a 5% chance of failure. Similarly if the caster is 4 levels lower than the magic <PRO_HESHE> is trying to dispel, there is only a 10% chance of success. Intuitively, this spell is almost useless if the target is 5 or more levels higher than the caster.
 
 Note: While this spell dispels the individual effects of Grease, Web, Stinking Cloud, and other such spells, it does not dispel the area of effect.~
-@70230 = ~Dispelling Screen Dissipates~
-@70231 = ~Aid~
-@70232 = ~Pain~
-@70233 = ~Insect Swarm~
-@70234 = ~Invisible~
-@70235 = ~Improved Invisibility~
-@70236 = ~Sanctuary~
-@70237 = ~Mirror Image~
-@70238 = ~Reflected Image~
-@70239 = ~Shield of the Archons~
-@70240 = ~Minor Spell Deflection~
-@70241 = ~Minor Spell Turning~
-@70242 = ~Wraithform~
-@70243 = ~Protection From Good~
-@70244 = ~Shadow Form~
-@70245 = ~Defensive Stance~
-@70246 = ~Blur~
-@70247 = ~Divine Favor~
-@70248 = ~Fire Resistance Lowered~
-@70249 = ~Electrical Resistance Lowered~
-@70250 = ~Selûne's Blessing~
-@70251 = ~Enhanced Attributes~
-@70252 = ~Hit Points Lowered~
-@70253 = ~Blinded~
-@70254 = ~Stunned~
-@70255 = ~Deafened~
+@70242 = ~Dispelling Screen Dissipates~
+@70243 = ~Aid~
+@70244 = ~Pain~
+@70245 = ~Insect Swarm~
+@70246 = ~Invisible~
+@70247 = ~Improved Invisibility~
+@70248 = ~Sanctuary~
+@70249 = ~Mirror Image~
+@70250 = ~Reflected Image~
+@70251 = ~Shield of the Archons~
+@70252 = ~Minor Spell Deflection~
+@70253 = ~Minor Spell Turning~
+@70254 = ~Wraithform~
+@70255 = ~Protection From Good~
+@70256 = ~Shadow Form~
+@70257 = ~Defensive Stance~
+@70258 = ~Blur~
+@70259 = ~Divine Favor~
+@70260 = ~Fire Resistance Lowered~
+@70261 = ~Electrical Resistance Lowered~
+@70262 = ~Selûne's Blessing~
+@70263 = ~Enhanced Attributes~
+@70264 = ~Hit Points Lowered~
+@70265 = ~Blinded~
+@70266 = ~Stunned~
+@70267 = ~Deafened~

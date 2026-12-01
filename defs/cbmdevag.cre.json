@@ -4,19 +4,19 @@
  "tooltip": 63839,
  "flags": 0,
  "xp": 0,
- "hp": 100,
- "animation": 24577,
+ "hp": 108,
+ "animation": 32571,
  "colors": [
-  105,
-  25,
-  105,
-  10,
-  105,
-  105,
-  17
+  19,
+  33,
+  33,
+  4,
+  14,
+  19,
+  0
  ],
- "ac": -1,
- "thac0": 10,
+ "ac": -3,
+ "thac0": 8,
  "attacks": 1,
  "saves": [
   3,
@@ -30,13 +30,13 @@
   100,
   100,
   0,
-  70,
+  75,
   50,
   100,
-  10,
-  10,
-  10,
-  10
+  25,
+  25,
+  25,
+  25
  ],
  "lore": 5,
  "levels": [
@@ -46,7 +46,7 @@
  ],
  "sex": 1,
  "attributes": [
-  19,
+  20,
   0,
   18,
   18,
@@ -81,42 +81,43 @@
  "alignment": 49,
  "spells": [
   {
-   "SPPR101": 3,
-   "SPPR108": 3
+   "SPPR101": 2,
+   "SPPR108": 2
   },
   {
-   "SPPR201": 3,
-   "SPPR205": 1,
-   "SPPR209": 1,
-   "SPPR214": 1
+   "SPPR203": 1
   },
   {
-   "SPPR307": 2,
+   "SPPR303": 2,
+   "SPPR308": 2,
    "SPPR313": 2,
-   "SPPR317": 2
+   "SPPR317": 1
   },
   {
-   "SPPR401": 2,
+   "SPPR403": 2,
    "SPPR404": 2,
-   "SPPR408": 1
+   "SPPR406": 1,
+   "SPPR408": 1,
+   "SPPR409": 2,
+   "SPPR417": 2
   },
   {
+   "SPPR502": 2,
    "SPPR504": 1,
-   "SPPR505": 1,
-   "SPPR514": 1
+   "SPPR508": 2,
+   "SPPR514": 2
   },
   {
    "SPPR603": 1,
-   "SPPR607": 1
+   "SPPR607": 2
   },
   {
-   "SPPR710": 1
+   "SPPR710": 1,
+   "SPPR713": 1
   }
  ],
  "items": {
-  "helmet": "CBMCELWG",
-  "armor": "CBMDEVGA",
-  "ring_left": "IMMUNE2",
+  "ring_left": "IMMUNE3",
   "ring_right": "CBMDEVGR",
   "weapon": "CBMDEVGW"
  }

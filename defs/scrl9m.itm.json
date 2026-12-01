@@ -7,7 +7,7 @@
   "raw_10": "009c8c40000504006c0000000b00805e726020200000000000400900002000000000000010270000320053505749393033410000475343524c30310000000000",
   "description": -1,
   "description_identified": {
-   "text": "Spellstrike\n(Abjuration)\n\nLevel: 9\nRange: 80 ft.\nDuration: Instant\nCasting Time: 5\nArea of Effect: 1 creature\nSaving Throw: None\n\nWhen this spell is cast at a target creature, it will dispel all of the magical protections that surround that creature. This includes Minor Spell Turning, Minor Globe of Invulnerability, Dispelling Screen, Globe Of Invulnerability, Minor Spell Deflection, Spell Turning, Spell Shield, Spell Deflection, and Spell Trap. The target's Magic Resistance, if any, does not affect this spell.",
+   "text": "Spellstrike\n(Abjuration)\n\nLevel: 9\nRange: 80 ft.\nDuration: Instant\nCasting Time: 5\nArea of Effect: 1 creature\nSaving Throw: None\n\nWhen this spell is cast at a target creature, it will dispel all of the magical protections that surround that creature. This includes Minor Spell Turning, Minor Globe of Invulnerability, Dispelling Screen, Spell Immunity, Globe Of Invulnerability, Minor Spell Deflection, Spell Turning, Spell Shield, Spell Deflection, and Spell Trap. The target's Magic Resistance, if any, does not affect this spell.",
    "old": 26315
   },
   "raw_58": "435343524c30310000000000"

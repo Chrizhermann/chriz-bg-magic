@@ -20,7 +20,7 @@ Saving Throw: None
 
 This spell bestows a form of divine madness upon the priest's allies, improving their combat skills. All the priest's allies in the area of effect gain a +1 to attack rolls and Saving Throws, plus 8 bonus Hit Points for the duration of the spell (these Hit Points can take a target beyond <PRO_HISHER> Hit Point maximum). Allies of the same alignment, however, gain an extra attack every round, a +2 bonus to their attack rolls and Saving Throws, and immunity to charm and hold spells. Anyone affected by Righteous Wrath of the Faithful will suffer fatigue when the spell wears off.
 
-Haste, Improved Haste and this spell can all run on one creature, but only one extra attack counts.~
+Haste, Righteous Wrath of the Faithful, and Improved Haste can all run on one creature, but only the strongest extra-attack bonus applies.~
 
 // --- Record entries that follow a state (@61000+) ---
 @61000 = ~Invisible~
@@ -209,6 +209,114 @@ The priest places a hostile magical symbol. When an enemy triggers it, enemies i
 @60133 = ~Water Elemental~
 @60134 = ~Greater Water Elemental~
 @60135 = ~Elder Water Elemental~
+
+// Scroll-unlocked arcane innates and HLAs (Tier 2, EEex).
+@60201 = ~Minor Sequencer
+(Universal)
+
+Level: 4
+Range: 0
+Duration: Permanent
+Casting Time: 9
+Area of Effect: Special
+Saving Throw: None
+
+This spell allows a wizard to store two spells of 2nd level or lower and activate them both at the same time from <PRO_HISHER> Special Ability button. Once triggered, its spells are released immediately without a casting time and the stored activation disappears until a new sequencer is formed. A wizard can maintain only one Minor Sequencer at a time.
+
+Minor Sequencer cannot be memorized into normal spell slots or chosen at Sorcerer level-up. Learning this scroll (or casting one from a quick slot as a Sorcerer) permanently unlocks Minor Sequencer as a 1/rest Special Ability once you can cast 4th-level arcane spells. Extra scrolls can still be cast directly from quick slots.~
+
+@60202 = ~Contingency
+(Universal)
+
+Level: 6
+Range: Visual range of the caster
+Duration: Permanent until triggered
+Casting Time: 9
+Area of Effect: Special
+Saving Throw: None
+
+Upon casting this spell, the wizard chooses one spell targeting only <PRO_HIMHER>self (up to 1 spell level per 3 caster levels, maximum 6th level at 18th level) and pairs it with a triggering condition such as dropping below 50% Hit Points or sighting an enemy. When that condition occurs, the chosen spell takes effect immediately without requiring an action.
+
+Contingency cannot be memorized into normal spell slots or chosen at Sorcerer level-up. Learning this scroll (or casting one from a quick slot as a Sorcerer) permanently unlocks Contingency as a 1/rest Special Ability once you can cast 6th-level arcane spells. Extra scrolls can still be cast directly from quick slots.~
+
+@60203 = ~Spell Sequencer
+(Universal)
+
+Level: 7
+Range: 0
+Duration: Permanent
+Casting Time: 9
+Area of Effect: Special
+Saving Throw: None
+
+This spell allows a wizard to store three spells of 4th level or lower and activate them all at once from <PRO_HISHER> Special Ability button. Once triggered, its spells are released immediately without a casting time and the stored activation disappears until a new sequencer is formed. A wizard can maintain only one Spell Sequencer at a time.
+
+Spell Sequencer cannot be memorized into normal spell slots or chosen at Sorcerer level-up. Learning this scroll (or casting one from a quick slot as a Sorcerer) permanently unlocks Spell Sequencer as a 1/rest Special Ability once you can cast 7th-level arcane spells. Extra scrolls can still be cast directly from quick slots.~
+
+@60204 = ~Spell Trigger
+(Universal)
+
+Level: 8
+Range: 0
+Duration: Permanent
+Casting Time: 9
+Area of Effect: The caster
+Saving Throw: None
+
+This spell stores up to three spells of 6th level or lower into a trigger activated via the Special Ability button, releasing all three simultaneously. Once the trigger is used, its icon disappears until formed again. A wizard can maintain only one Spell Trigger at a time.
+
+Spell Trigger cannot be memorized into normal spell slots or chosen at Sorcerer level-up. Learning this scroll (or casting one from a quick slot as a Sorcerer) permanently unlocks Spell Trigger as a 1/rest Special Ability once you can cast 8th-level arcane spells. Extra scrolls can still be cast directly from quick slots.~
+
+@60205 = ~Chain Contingency
+(Universal)
+
+Level: 9
+Range: 0
+Duration: Permanent until triggered
+Casting Time: 9
+Area of Effect: The caster
+Saving Throw: None
+
+Chain Contingency stores up to three spells of 8th level or lower and releases all three simultaneously when the chosen trigger condition occurs (such as being hit or helpless).
+
+Chain Contingency cannot be memorized into normal spell slots or chosen at Sorcerer level-up. Learning this scroll (or casting one from a quick slot as a Sorcerer) permanently unlocks Chain Contingency as a 1/rest Special Ability once you can cast 9th-level arcane spells. Extra scrolls can still be cast directly from quick slots.~
+
+@60206 = ~Time Stop
+(Alteration)
+
+Level: 9
+Range: 0
+Duration: Special
+Casting Time: 9
+Area of Effect: Special
+Saving Throw: None
+
+Time Stop freezes the flow of time for everyone except the caster for 3 rounds of apparent time, allowing <PRO_HIMHER> to act freely while all other creatures remain frozen between clock ticks. Spells cast during Time Stop resolve as normal time resumes.
+
+Time Stop cannot be memorized into normal spell slots or chosen at Sorcerer level-up. Once you have learned a Time Stop scroll (or cast one from a quick slot as a Sorcerer) and selected the Time Stop High-Level Ability, you gain Time Stop as a 1/rest Special Ability. Extra scrolls can still be cast directly from quick slots.~
+
+@60207 = ~Wish
+(Any School)
+
+Level: 9
+Range: Unlimited
+Duration: Special
+Casting Time: 5
+Area of Effect: Special
+Saving Throw: None
+
+Wish bends reality to grant one of seven possible wishes offered by an efreeti; higher Wisdom improves the selection offered. Calling upon a wish of magical rest restores the party's other spells and abilities, but never recharges Wish itself—only a full rest restores your daily use.
+
+Wish cannot be memorized into normal spell slots or chosen at Sorcerer level-up. Once you have learned a Wish scroll (or cast one from a quick slot as a Sorcerer) and selected the Wish High-Level Ability, you gain Wish as a 1/rest Special Ability. Extra scrolls can still be cast directly from quick slots.~
+
+@60210 = ~Time Stop~
+@60211 = ~Time Stop (High-Level Ability)
+
+Selecting this ability fulfills the High-Level Ability half of the Time Stop unlock. Combined with having learned a Time Stop scroll (or cast one from a quick slot), it grants Time Stop as a 1/rest Special Ability.~
+@60212 = ~Wish~
+@60213 = ~Wish (High-Level Ability)
+
+Selecting this ability fulfills the High-Level Ability half of the Wish unlock. Combined with having learned a Wish scroll (or cast one from a quick slot), it grants Wish as a 1/rest Special Ability.~
 @60108 = ~Animal Rage
 (Enchantment)
 

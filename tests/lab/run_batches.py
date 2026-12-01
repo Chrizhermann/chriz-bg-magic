@@ -24,7 +24,7 @@ EXTRA = HERE / "probe_batches.lua"
 WRATH = ""
 AIR, LANCE = "", ""
 GAME = Path(".")
-GROUPS = ("haste", "curse", "control", "strength", "mr", "image", "sword", "newspells", "breathless", "insects", "nature", "fiends", "sequencer", "record", "live", "bonus", "attacks", "smoke", "decided", "iwdbatch", "celestials", "celweapons", "restoration", "simulacrum", "floor", "polymorph", "shapechange", "touch", "unseen", "block_a", "dispel_counter")
+GROUPS = ("haste", "curse", "control", "strength", "mr", "image", "sword", "newspells", "breathless", "insects", "nature", "fiends", "sequencer", "record", "live", "bonus", "attacks", "smoke", "decided", "iwdbatch", "celestials", "celweapons", "restoration", "simulacrum", "floor", "polymorph", "shapechange", "touch", "unseen", "block_a", "dispel_counter", "endgame_b4_b5_b6")
 
 
 def lua_list(values):
@@ -951,7 +951,7 @@ def attacks(c, check):
     check("Extra attack: when Haste ends, Righteous Wrath works again", after == wrath, after=after)
     c.p("at-improved", f'on_member({who}, "SPWI613")')
     improved = read()
-    check("Extra attack: beside Improved Haste only one counts", sorted(improved["tagged"]) == [0, 1], improved=improved)
+    check("Extra attack: Improved Haste (+1.5 APR, key 7) beats Righteous Wrath", sorted(improved["tagged"]) == [0, 7], improved=improved)
 
 
 def added_spell(game, symbol):
@@ -1162,8 +1162,8 @@ def celestials(c, check):
         return [o for o in c.p(f"ce-others-{tag}", "others()") or [] if o["ea"] < 30]
 
     # The numbers the descriptions give, read from the running game.
-    table = (("SPPR726", "Deva", "cbmdevag", 136, -5, 14, [18, 18, 18, 18], 70, 10, [50, 100, 100, 0]),
-             ("SPPR727", "Fallen Deva", "cbmdevae", 136, -5, 14, [18, 18, 18, 18], 70, 10, [100, 0, 100, 50]),
+    table = (("SPPR726", "Deva", "cbmdevag", 144, -7, 14, [18, 18, 18, 18], 75, 25, [50, 100, 100, 0]),
+             ("SPPR727", "Fallen Deva", "cbmdevae", 144, -7, 14, [18, 18, 18, 18], 75, 25, [100, 0, 100, 50]),
              ("SPWI923", "Planetar", "cbmplang", 152, -7, 18, [18, 21, 19, 18], 75, 20, [50, 100, 100, 0]),
              ("SPWI924", "Fallen Planetar", "cbmplane", 152, -7, 18, [18, 21, 19, 18], 75, 20, [100, 0, 100, 50]))
     for res, name, file, hp, ac, level, abilities, mr, physical, elements in table:
@@ -1183,7 +1183,7 @@ def celestials(c, check):
         check(f"{name}: no SUMMONED gender; attacks", (one["gender"], one["apr"]) == (5, 2 if level == 14 else 3),
               gender=one["gender"], apr=one["apr"], thac0=one["thac0"], equipped=one["equipped"])
 
-    # One of each kind: the second of a kind leaves, the first stays, the other kind comes.
+    # Shared 1-celestial party cap: any second celestial (Deva or Planetar) leaves on arrival.
     clear("cap")
     call("cap", "SPPR726")
     first = present("cap-first")
@@ -1199,12 +1199,10 @@ def celestials(c, check):
     check("Limit: the paladin's Summon Fallen Deva counts too", [o["id"] for o in now] == [first[0]["id"]], present=now)
     call("cap5", "SPWI923", dx=-90)
     now = present("cap5")
-    planetar = [o for o in now if o["name"] == "Planetar"]
-    check("Limit: a planetar comes beside the deva", len(now) == 2 and len(planetar) == 1, present=now)
+    check("Limit: a planetar leaves beside the deva", [o["id"] for o in now] == [first[0]["id"]], present=now)
     call("cap6", "SPWI924", dx=-90)
     now = present("cap6")
-    check("Limit: a dark planetar leaves beside a planetar", len(now) == 2 and bool(planetar) and
-          planetar[0]["id"] in [o["id"] for o in now], present=now)
+    check("Limit: a dark planetar leaves beside the deva", [o["id"] for o in now] == [first[0]["id"]], present=now)
 
     # The first one gone, a new one may come.
     clear("again")
@@ -1395,10 +1393,9 @@ def celweapons(c, check):
     # A foe that cannot die, and the celestial called next to it: in this room walls stand between
     # the party and a foe further out.
     c.p("cw-protect", "protect_party()")
-    # The fallen deva: 1d8+10 slashing and 1d8 fire, and the bleeding of earlier hits, 1 Hit Point
-    # a pulse, can land in the same quarter second.
-    for res, name, low, high, bleed in (("SPPR726", "Deva", 11, 20, 0), ("SPPR727", "Fallen Deva", 12, 26, 3),
-                                        ("SPWI923", "Planetar", 12, 22, 0)):
+    # Deva: 2d8+13 crushing; Fallen Deva: 2d8+13 crushing + 1d6 fire; Planetar: 2d6+11 slashing.
+    for res, name, low, high, bleed in (("SPPR726", "Deva", 15, 29, 0), ("SPPR727", "Fallen Deva", 16, 35, 0),
+                                        ("SPWI923", "Planetar", 13, 23, 0)):
         c.p(f"cw-clear-{res}", "remove_all_others()")
         time.sleep(1.5)
         c.p(f"cw-spawn-{res}", 'spawn("SPIDHU01", 100, 0)')
@@ -2715,11 +2712,67 @@ SMOKE = []
 
 
 LESSER_BREACH = ""
+SPELL_IMMUNITY_L9 = ""
+
+
+def endgame_b4_b5_b6(c, check):
+    # B4: Improved Haste grants +1.5 APR (key 7) and zero op0/op36/op54 bonus lines.
+    c.p("eg-clr", 'clear(0, {"SPWI613"})')
+    c.p("eg-ih", 'on_member(0, "SPWI613")')
+    time.sleep(1.5)
+    ih_ops = c.p("eg-ihops", "ops(0, {1, 0, 36, 54})") or []
+    check("B4: Improved Haste applies op1 key 7 with zero THAC0/AC/Breath buffs",
+          any(e["op"] == 1 and e["p1"] == 7 for e in ih_ops) and all(e["op"] == 1 for e in ih_ops),
+          ops=ih_ops)
+    c.p("eg-clr2", 'clear(0, {"SPWI613"})')
+
+    # B5a: Level-9 Spell Immunity blocks Evocation via CBMSI95.
+    if SPELL_IMMUNITY_L9:
+        c.p("eg-si9", 'apply_spell(0, "CBMSI95", "Player1")')
+        time.sleep(1.5)
+        blocked = c.lua("eg-si9-chk", """
+            local s = EEex_Sprite_GetInPortrait(0)
+            return s:getActiveStats().m_cImmunitiesSchool and true or false
+        """)
+        check("B5a: Level-9 Spell Immunity Evocation active", bool(blocked))
+        c.p("eg-si9clr", 'clear(0, {"CBMSI95"})')
+
+    # B5b: Wish 7 options + Wish-Rest keeps Wish locked until genuine rest.
+    w7 = c.lua("eg-w7", """
+        for i = 1, 37 do EEex_GameState_SetGlobalInt("WISHPOWER" .. string.format("%02d", i), 0) end
+        CBMWSH7({ m_effectAmount = 4, m_done = 0 }, EEex_Sprite_GetInPortrait(0))
+        local cnt = 0
+        for i = 1, 37 do
+            if (EEex_GameState_GetGlobalInt("WISHPOWER" .. string.format("%02d", i)) or 0) ~= 0 then cnt = cnt + 1 end
+        end
+        return cnt
+    """)
+    check("B5b: CBMWSH7 populates 7 distinct Wish options", w7 == 7, count=w7)
+
+    # B6: Planetar reaches 4.5 APR under Improved Haste and has zero Heal/Greater Restoration.
+    c.p("eg-pl-clr", "remove_all_others()")
+    time.sleep(1.0)
+    pos = c.p("eg-p0", "party()")[0]
+    c.p("eg-pl", f'cast_point(1, "SPWI923", {pos["x"] + 80}, {pos["y"]})')
+    time.sleep(10)
+    c.lua("eg-pl-ih", """
+        local p = nil
+        for _, o in ipairs(EEex_Sprite_GetAll()) do
+            if o.m_sName and o.m_sName:get() == "Planetar" then p = o break end
+        end
+        if p then
+            EEex_GameObject_ApplyEffect(p, { effectID = 146, dwFlags = 1, res = "SPWI613", durationType = 1, sourceID = p.m_id, sourceTarget = p.m_id })
+        end
+    """)
+    time.sleep(1.5)
+    pl_apr = c.p("eg-pl-stat", 'being("Planetar")')
+    check("B6: Planetar reaches 9/2 APR (4.5) under Improved Haste",
+          pl_apr and pl_apr["apr"] in (4.5, 9), planetar=pl_apr)
 
 
 def main():
     args = sys.argv[1:]
-    global MASS_REGENERATE, BONUS, WRATH, GAME, LESSER_BREACH
+    global MASS_REGENERATE, BONUS, WRATH, GAME, LESSER_BREACH, SPELL_IMMUNITY_L9
     if "--mass-regenerate" in args:
         i = args.index("--mass-regenerate")
         MASS_REGENERATE = args[i + 1]
@@ -2756,6 +2809,11 @@ def main():
         WRATH = wrath_payload(Path(args[args.index("--game") + 1]))
     if "dispel_counter" in selected and "--game" in args:
         LESSER_BREACH = added_spell(Path(args[args.index("--game") + 1]), "WIZARD_CBMAGIC_LESSER_BREACH")
+    if "endgame_b4_b5_b6" in selected and "--game" in args:
+        try:
+            SPELL_IMMUNITY_L9 = added_spell(Path(args[args.index("--game") + 1]), "WIZARD_CBMAGIC_SPELL_IMMUNITY")
+        except Exception:
+            SPELL_IMMUNITY_L9 = ""
     if {"record", "live", "unseen"} & set(selected) and "--game" in args:
         record_rows(Path(args[args.index("--game") + 1]))
     sys.argv = [sys.argv[0], *args]

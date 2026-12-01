@@ -147,6 +147,11 @@
    "file": "cbmlbrch.spl",
    "type": 2,
    "level": 3
+  },
+  "WIZARD_CBMAGIC_SPELL_IMMUNITY": {
+   "file": "cbmsim9.spl",
+   "type": 2,
+   "level": 9
   }
  },
  "projectiles": [
