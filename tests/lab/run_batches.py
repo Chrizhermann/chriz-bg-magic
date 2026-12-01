@@ -24,7 +24,7 @@ EXTRA = HERE / "probe_batches.lua"
 WRATH = ""
 AIR, LANCE = "", ""
 GAME = Path(".")
-GROUPS = ("haste", "curse", "control", "strength", "mr", "image", "sword", "newspells", "breathless", "insects", "nature", "fiends", "sequencer", "record", "live", "bonus", "attacks", "smoke", "decided", "iwdbatch", "celestials", "celweapons", "restoration", "simulacrum", "floor", "polymorph", "shapechange", "touch", "unseen")
+GROUPS = ("haste", "curse", "control", "strength", "mr", "image", "sword", "newspells", "breathless", "insects", "nature", "fiends", "sequencer", "record", "live", "bonus", "attacks", "smoke", "decided", "iwdbatch", "celestials", "celweapons", "restoration", "simulacrum", "floor", "polymorph", "shapechange", "touch", "unseen", "block_a")
 
 
 def lua_list(values):
@@ -2219,6 +2219,239 @@ def bonus(c, check, report):
 
 def lua_strings(values):
     return "{" + ", ".join(json.dumps(v) for v in values) + "}"
+
+
+def block_a(c, check):
+    # A1/A3 live EEex hooks, A1 cone delivery, A2 Dispelling Screen 2s linger & recast cancel & instant Pierce Shield,
+    # A3 Spell Shield vs Breach & same-tick/Sequencer double Secret Word, A4 Command/Greater Command non-wake + 2r cap,
+    # A5 Invisibility durations + ITM checks, A6 Finger of Death -2 Save vs Death.
+    hooks = c.p("ba-hooks", "block_a_hooks()")
+    check("A1: CBMCON cone template hook active in Baldur.exe",
+          hooks.get("cone_status") == "active" and hooks.get("cone_call_byte") == 0xE9
+          and hooks.get("cone_step_byte") == 2 and (hooks.get("cone_prepare_sweep") or 0) >= 80,
+          hooks=hooks)
+    check("A3: CBMSH Spell Shield hook active in Baldur.exe",
+          hooks.get("shield_status") == "active" and hooks.get("shield_call_byte") == 0xE9,
+          hooks=hooks)
+
+    # A1: Cone projectiles in live combat (Cone of Cold 300/300 cone; verify cspray/conecold PRO)
+    c.p("ba-ai-off", "party_ai(false)")
+    pro_checks = {}
+    for pname in ("cspray.pro", "conecold.pro"):
+        raw = (GAME / "override" / pname).read_bytes()
+        trap_sz, exp_sz = struct.unpack_from("<HH", raw, 0x204)
+        cw = struct.unpack_from("<H", raw, 0x224)[0]
+        pro_checks[pname] = {"trap": trap_sz, "exp": exp_sz, "cw": cw}
+    orig_p1 = c.p("ba-p1-orig", "portrait(1)")
+    c.p("ba-a1-jmp", 'order_party(1, "JumpToPoint([1470.456])")')
+    c.p("ba-a1-spawn", 'order_party(1, \'CreateCreature("TASLOI01",[1600.456],0)\')')
+    time.sleep(2.0)
+    p1 = c.p("ba-p1", "portrait(1)")
+    t_pos = c.p("ba-a1-pin", 'pin("Tasloi")')
+    c.p("ba-a1-saves", 'set_saves("Tasloi", {death = 20, breath = 20, spell = 20}, 300)')
+    c.p("ba-a1-clrlog", "take_log()")
+    c.p("ba-a1-watch", 'watch("Tasloi", 20)')
+    hp_before = t_pos["hp"]
+    aim_x, aim_y = 1640, 456
+    c.p("ba-a1-coc", f'cast_point(1, "SPWI503", {aim_x}, {aim_y})')
+    time.sleep(3.5)
+    coc_hit = c.p("ba-a1-coc-read", 'creature("Tasloi")')
+    coc_log = c.p("ba-a1-coc-log", "take_log()") or []
+    check("A1: Cone projectiles (cspray 250/250, conecold 300/300, 90 deg) installed & Cone of Cold hits pinned cone target",
+          pro_checks["cspray.pro"] == {"trap": 250, "exp": 250, "cw": 90}
+          and pro_checks["conecold.pro"] == {"trap": 300, "exp": 300, "cw": 90}
+          and coc_hit["hp"] < hp_before,
+          pro_checks=pro_checks, p1=(p1["x"], p1["y"]), aim=(aim_x, aim_y), t_pos=(t_pos["x"], t_pos["y"]),
+          hp=[hp_before, coc_hit["hp"]], log=coc_log)
+    c.p("ba-a1-tidy", "remove_all_others()")
+    ox, oy = orig_p1["x"], orig_p1["y"]
+    c.p("ba-a1-back", f'order_party(1, "JumpToPoint([{ox}.{oy}])")')
+    time.sleep(1.5)
+
+    # A2: Dispelling Screen 2s linger against double Breach, recast cancel, and instant Pierce Shield
+    c.p("ba-a2-stone", 'on_member(1, "SPWI408")')
+    c.p("ba-a2-ds1", 'on_member(1, "SPWI510")')
+    time.sleep(2.5)
+    c.p("ba-a2-dbl", 'double_op146_same_tick(0, 1, "SPWI513")')
+    time.sleep(0.8)
+    mid = c.p("ba-a2-mid", "bonus_snapshot(1)")
+    mid_ds = [e for e in mid["effects"] if e["src"] == "SPWI510" and e["op"] in (101, 206)]
+    mid_ss = [e for e in mid["effects"] if e["src"] == "SPWI408" and e["op"] == 218]
+    time.sleep(2.7)
+    after = c.p("ba-a2-after", "bonus_snapshot(1)")
+    after_ds = [e for e in after["effects"] if e["src"] == "SPWI510" and e["op"] in (101, 206)]
+    after_ss = [e for e in after["effects"] if e["src"] == "SPWI408" and e["op"] == 218]
+    check("A2: Dispelling Screen lingers ~2s blocking double Breach then expires while Stoneskin survives",
+          bool(mid_ds) and bool(mid_ss) and not after_ds and bool(after_ss),
+          mid_ds=len(mid_ds), mid_ss=len(mid_ss), after_ds=len(after_ds), after_ss=len(after_ss))
+
+    # A2: Recasting Dispelling Screen cancels pending 2s CBHDSRM removal
+    c.p("ba-a2-ds2", 'on_member(1, "SPWI510")')
+    time.sleep(1.5)
+    c.p("ba-a2-breach1", 'apply_spell(0, "SPWI513", "Player2")')
+    time.sleep(0.7)
+    c.p("ba-a2-ds-recast", 'on_member(1, "SPWI510")')
+    time.sleep(3.0)
+    recast = c.p("ba-a2-recast-read", "bonus_snapshot(1)")
+    recast_ds = [e for e in recast["effects"] if e["src"] == "SPWI510" and e["op"] in (101, 206)]
+    check("A2: Recasting Dispelling Screen cancels pending 2s removal", bool(recast_ds), count=len(recast_ds))
+
+    # A2: Pierce Shield strips Dispelling Screen immediately (0s linger)
+    c.p("ba-a2-ps", 'cast(0, "SPWI805", "Player2")')
+    time.sleep(1.2)
+    ps_read = c.p("ba-a2-ps-read", "bonus_snapshot(1)")
+    ps_ds = [e for e in ps_read["effects"] if e["src"] == "SPWI510" and e["op"] in (101, 206)]
+    check("A2: Pierce Shield removes Dispelling Screen immediately (<2s)", not ps_ds, remaining=ps_ds)
+    c.p("ba-a2-clear", 'clear(1, {"SPWI408", "SPWI510", "CBHDSRM", "SPWI805"})')
+
+    # A3: Breach separated from Spell Shield; 1x Secret Word absorbed; same-tick 2x Secret Word passes 2nd; real Sequencer
+    c.p("ba-a3-sh1", 'on_member(1, "SPWI519")')
+    c.p("ba-a3-stone", 'on_member(1, "SPWI408")')
+    time.sleep(2.0)
+    c.p("ba-a3-breach", 'cast(0, "SPWI513", "Player2")')
+    time.sleep(2.5)
+    br_read = c.p("ba-a3-br-read", "bonus_snapshot(1)")
+    br_sh = [e for e in br_read["effects"] if e["op"] == 226]
+    br_ss = [e for e in br_read["effects"] if e["src"] == "SPWI408" and e["op"] == 218]
+    check("A3: Breach strips Stoneskin and ignores Spell Shield", bool(br_sh) and not br_ss,
+          spell_shield=br_sh, stoneskin=br_ss)
+
+    c.p("ba-a3-globe1", 'on_member(1, "SPWI406")')
+    time.sleep(1.5)
+    c.p("ba-a3-sw1", 'cast(0, "SPWI419", "Player2")')
+    time.sleep(2.5)
+    one_read = c.p("ba-a3-sw1-read", "bonus_snapshot(1)")
+    one_sh = [e for e in one_read["effects"] if e["op"] == 226]
+    one_gl = [e for e in one_read["effects"] if e["src"] == "SPWI406" and e["op"] == 102]
+    check("A3: 1x Secret Word consumes Spell Shield while Minor Globe survives", not one_sh and bool(one_gl),
+          spell_shield=one_sh, minor_globe=len(one_gl))
+    c.p("ba-a3-cl1", 'clear(1, {"SPWI519", "SPWI406", "SPWI408"})')
+
+    # Same-tick 2x Secret Word via op146
+    c.p("ba-a3-sh2", 'on_member(1, "SPWI519")')
+    c.p("ba-a3-gl2", 'on_member(1, "SPWI406")')
+    time.sleep(2.0)
+    c.p("ba-a3-dblsw", 'double_op146_same_tick(0, 1, "SPWI419")')
+    time.sleep(2.5)
+    dbl_read = c.p("ba-a3-dbl-read", "bonus_snapshot(1)")
+    dbl_sh = [e for e in dbl_read["effects"] if e["op"] == 226]
+    dbl_gl = [e for e in dbl_read["effects"] if e["src"] == "SPWI406" and e["op"] == 102]
+    check("A3: Same-tick 2x Secret Word breaks Spell Shield AND strips Minor Globe",
+          not dbl_sh and not dbl_gl, spell_shield=dbl_sh, minor_globe=dbl_gl)
+    c.p("ba-a3-cl2", 'clear(1, {"SPWI519", "SPWI406"})')
+
+    # Real Spell Sequencer (SPWI710 -> SPWI710D) with 2x Secret Word on Player1
+    c.p("ba-a3-learn", 'learn_wizard(1, {"SPWI419", "SPWI321"})')
+    c.p("ba-a3-book", "book_console()")
+    c.p("ba-a3-open710", 'apply_spell(1, "SPWI710", "Player2")')
+    time.sleep(3.5)
+    book4 = c.p("ba-a3-list4", "book_list(4)")
+    picked710 = c.p("ba-a3-pick710", 'book_pick({{"SPWI419", ""}, {"SPWI419", ""}, {"SPWI321", ""}})')
+    c.p("ba-a3-done710", "book_done()")
+    c.p("ba-a3-p0-sh", 'on_member(0, "SPWI519")')
+    c.p("ba-a3-p0-gl", 'on_member(0, "SPWI406")')
+    time.sleep(2.0)
+    c.p("ba-a3-fire710", 'cast(1, "SPWI710D", "Player1")')
+    time.sleep(3.5)
+    seq_read = c.p("ba-a3-seq-read", "bonus_snapshot(0)")
+    seq_sh = [e for e in seq_read["effects"] if e["op"] == 226]
+    seq_gl = [e for e in seq_read["effects"] if e["src"] == "SPWI406" and e["op"] == 102]
+    check("A3: Real Spell Sequencer (2x Secret Word) breaks Spell Shield and lands 2nd spell on Minor Globe",
+          book4.get("screen") == "SPWI710" and picked710 == 3 and not seq_sh and not seq_gl,
+          screen=book4.get("screen"), picked=picked710, spell_shield=seq_sh, minor_globe=seq_gl)
+    c.p("ba-a3-cl0", 'clear(0, {"SPWI519", "SPWI406"})')
+
+    # A4: Command & Greater Command do not wake on damage; Greater Command capped at 2 rounds (12s) even at L18
+    c.p("ba-a4-spawn", 'spawn("SPIDHU01", 120, 0)')
+    time.sleep(2)
+    c.p("ba-a4-pin", 'pin("spidhu01")')
+    c.p("ba-a4-saves", 'set_saves("spidhu01", {death = 20, spell = 20}, 300)')
+    c.p("ba-a4-cmd", 'cast(2, "SPPR102", \'"spidhu01"\')')
+    time.sleep(2.5)
+    cmd_a = c.p("ba-a4-cmd-a", 'creature("spidhu01", "SPPR102")')
+    c.p("ba-a4-cmd-hit", 'damage("spidhu01", 1)')
+    time.sleep(1.0)
+    cmd_h = c.p("ba-a4-cmd-h", 'creature("spidhu01", "SPPR102")')
+    time.sleep(6.5)
+    cmd_end = c.p("ba-a4-cmd-e", 'creature("spidhu01", "SPPR102")')
+    check("A4: Command sleeps, refuses wake on damage, and ends after 1 round",
+          bool(cmd_a["state"] & 1) and bool(cmd_h["state"] & 1) and not (cmd_end["state"] & 1)
+          and any(e["op"] == 39 and e["p2"] == 1 for e in cmd_a["effects"]),
+          states=[hex(cmd_a["state"]), hex(cmd_h["state"]), hex(cmd_end["state"])])
+
+    c.p("ba-a4-gc", 'cast(2, "SPPR512", \'"spidhu01"\')')
+    time.sleep(2.5)
+    gc_a = c.p("ba-a4-gc-a", 'creature("spidhu01", "SPPR512")')
+    c.p("ba-a4-gc-hit", 'damage("spidhu01", 1)')
+    time.sleep(1.0)
+    gc_h = c.p("ba-a4-gc-h", 'creature("spidhu01", "SPPR512")')
+    time.sleep(5.5)
+    gc_mid = c.p("ba-a4-gc-m", 'creature("spidhu01", "SPPR512")')
+    time.sleep(8.5)
+    gc_end = c.p("ba-a4-gc-e", 'creature("spidhu01", "SPPR512")')
+    check("A4: Greater Command ignores damage and wakes on fixed 2-round (12s) expiry at L18",
+          bool(gc_a["state"] & 1) and bool(gc_h["state"] & 1) and bool(gc_mid["state"] & 1)
+          and not (gc_end["state"] & 1) and any(e["op"] == 39 and e["p2"] == 1 for e in gc_a["effects"]),
+          states=[hex(gc_a["state"]), hex(gc_h["state"]), hex(gc_mid["state"]), hex(gc_end["state"])])
+    c.p("ba-a4-tidy", "remove_all_others()")
+    time.sleep(1)
+
+    # A5: Invisibility family durations (60s spells/items, 18s Sphere + CT 2, STAF11 intact)
+    c.p("ba-a5-invis", 'on_member(0, "SPWI206")')
+    time.sleep(1.5)
+    sn206 = c.p("ba-a5-r206", "bonus_snapshot(0)")
+    dur206 = [round((e["dur"] - sn206["time"]) / 15.0, 1) for e in sn206["effects"] if e["src"] == "SPWI206" and e["op"] == 20]
+    c.p("ba-a5-c206", 'clear(0, {"SPWI206"})')
+
+    c.p("ba-a5-pixie", 'cast(2, "SPPR516", "Myself")')
+    time.sleep(2.0)
+    sn516 = c.p("ba-a5-r516", "bonus_snapshot(2)")
+    dur516 = [round((e["dur"] - sn516["time"]) / 15.0, 1) for e in sn516["effects"] if e["src"] == "SPPR516" and e["op"] == 20]
+    for i in range(3):
+        c.p(f"ba-a5-c516-{i}", f'clear({i}, {{"SPPR516"}})')
+
+    c.p("ba-a5-sph", 'cast(1, "SPWI307", "Myself")')
+    time.sleep(2.0)
+    sn307 = c.p("ba-a5-r307", "bonus_snapshot(1)")
+    dur307 = [round((e["dur"] - sn307["time"]) / 15.0, 1) for e in sn307["effects"] if e["src"] == "SPWI307" and e["op"] == 20]
+    time.sleep(18.5)
+    sn307_end = c.p("ba-a5-r307-e", "bonus_snapshot(1)")
+    left307 = [e for e in sn307_end["effects"] if e["src"] == "SPWI307" and e["op"] == 20]
+    for i in range(3):
+        c.p(f"ba-a5-c307-{i}", f'clear({i}, {{"SPWI307"}})')
+
+    itm_info = c.p("ba-a5-itm", 'itm_op20_info({"POTN10", "RING05", "RING39", "RING42", "STAF11"})')
+    check("A5: Invisibility 1 turn (60s), Sphere 3 rounds (18s) & expires cleanly, items 60s, STAF11 untouched",
+          bool(dur206) and 55 <= dur206[0] <= 62
+          and bool(dur516) and 55 <= dur516[0] <= 62
+          and bool(dur307) and 14 <= dur307[0] <= 20 and not left307
+          and all(itm_info[k]["ab0"] and itm_info[k]["ab0"][0]["dur"] == 60 for k in ("POTN10", "RING05", "RING39", "RING42"))
+          and itm_info["STAF11"]["eq"] and itm_info["STAF11"]["eq"][0]["timing"] == 2,
+          dur206=dur206, dur516=dur516, dur307=dur307, left307=left307, itm_info=itm_info)
+
+    # A6: Finger of Death (wizard & priest) -2 Save vs Death (op55 save == 4, bonus == -2) while save damage is (0, 0)
+    fod_logs = []
+    for idx, res in ((1, "SPWI713"), (2, "SPPR708")):
+        c.p(f"ba-a6-spawn-{res}", 'spawn("SPIDHU01", -85, 0)')
+        time.sleep(2)
+        c.p(f"ba-a6-pin-{res}", 'pin("spidhu01")')
+        c.p(f"ba-a6-saves-{res}", 'set_saves("spidhu01", {death = 0, spell = 20}, 120)')
+        c.p(f"ba-a6-clr-{res}", "take_log()")
+        c.p(f"ba-a6-watch-{res}", 'watch("spidhu01", 15)')
+        c.p(f"ba-a6-cast-{res}", f'cast({idx}, "{res}", \'"spidhu01"\')')
+        time.sleep(3)
+        fod_logs.extend(c.p(f"ba-a6-log-{res}", "take_log()") or [])
+        c.p(f"ba-a6-tidy-{res}", "remove_all_others()")
+        time.sleep(1)
+    wiz_slay = [e for e in fod_logs if str(e.get("src", "")).upper() == "SPWI713" and e["op"] == 55]
+    pri_slay = [e for e in fod_logs if str(e.get("src", "")).upper() == "SPPR708" and e["op"] == 55]
+    dmg_fod = [e for e in fod_logs if str(e.get("src", "")).upper() in ("SPWI713", "SPPR708") and e["op"] == 12]
+    check("A6: Finger of Death (arcane & divine) carries -2 Save vs Death while save damage is unpenalized",
+          bool(wiz_slay) and wiz_slay[0]["save"] == 4 and wiz_slay[0]["bonus"] == -2
+          and bool(pri_slay) and pri_slay[0]["save"] == 4 and pri_slay[0]["bonus"] == -2
+          and all(e["save"] == 0 and e["bonus"] == 0 for e in dmg_fod),
+          wiz_slay=wiz_slay, pri_slay=pri_slay, dmg_fod=dmg_fod)
+    c.p("ba-ai-on", "party_ai(true)")
 
 
 def bonus_values(snapshot):

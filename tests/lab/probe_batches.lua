@@ -622,4 +622,98 @@ function P.res_meta(spells, items, cres)
     return out
 end
 
+function P.block_a_hooks()
+    local callCon = EEex_LabelDefault("CBMCON-RenderAOE-DrawConeCall", nil)
+    local stepCon = EEex_LabelDefault("CBMCON-DrawEllipseArc-ConeStep", nil)
+    local callSh = EEex_LabelDefault("CBMSH-CheckAdd-SecTypeOnListCall", nil)
+    local sweep = nil
+    if callCon and CBMCON_Prepare then
+        local pt = EEex_Malloc(8)
+        EEex_WriteU32(pt, 100)
+        EEex_WriteU32(pt + 4, 200)
+        sweep = CBMCON_Prepare(pt, 250, 200, 250, 0, 90)
+        EEex_Free(pt)
+    end
+    return {
+        cone_status = CBMCON and CBMCON.hook and CBMCON.hook.status or nil,
+        cone_call_byte = callCon and EEex_ReadU8(callCon) or nil,
+        cone_step_byte = stepCon and EEex_ReadU8(stepCon + 1) or nil,
+        cone_prepare_sweep = sweep,
+        shield_status = CBMSH and CBMSH.hook and CBMSH.hook.status or nil,
+        shield_call_byte = callSh and EEex_ReadU8(callSh) or nil,
+    }
+end
+
+function P.double_op146_same_tick(casterIdx, targetIdx, res)
+    local c = party(casterIdx)
+    local t = party(targetIdx)
+    for _ = 1, 2 do
+        EEex_GameObject_ApplyEffect(t, {
+            effectID = 146, dwFlags = 1, res = res, durationType = 1,
+            sourceID = c.m_id, sourceTarget = t.m_id,
+        })
+    end
+    return true
+end
+
+function P.double_cast_same_tick(casterIdx, targetIdx, res)
+    local c = party(casterIdx)
+    local t = "Player" .. tostring(targetIdx + 1)
+    EEex_Action_QueueResponseStringOnAIBase(
+        string.format('ReallyForceSpellRES("%s",%s) ReallyForceSpellRES("%s",%s)', res, t, res, t), c)
+    return true
+end
+
+function P.itm_op20_info(items)
+    local out = {}
+    for _, res in ipairs(items) do
+        local h = EEex_Resource_Demand(res, "ITM")
+        if h then
+            local p = EEex_UDToPtr(h)
+            local ab_off = EEex_Read32(p + 0x64)
+            local ab_cnt = EEex_ReadU16(p + 0x68)
+            local fx_off = EEex_Read32(p + 0x6A)
+            local eq_idx = EEex_ReadU16(p + 0x6E)
+            local eq_cnt = EEex_ReadU16(p + 0x70)
+            local eq20, ab20 = {}, {}
+            for i = 0, eq_cnt - 1 do
+                local ep = p + fx_off + (eq_idx + i) * 0x30
+                if EEex_ReadU16(ep) == 20 then
+                    eq20[#eq20 + 1] = { timing = EEex_ReadU8(ep + 0x0C), dur = EEex_Read32(ep + 0x0E) }
+                end
+            end
+            if ab_cnt >= 1 then
+                local ap = p + ab_off
+                local afx_cnt = EEex_ReadU16(ap + 0x1E)
+                local afx_idx = EEex_ReadU16(ap + 0x20)
+                for i = 0, afx_cnt - 1 do
+                    local ep = p + fx_off + (afx_idx + i) * 0x30
+                    if EEex_ReadU16(ep) == 20 then
+                        ab20[#ab20 + 1] = { timing = EEex_ReadU8(ep + 0x0C), dur = EEex_Read32(ep + 0x0E) }
+                    end
+                end
+            end
+            out[res:upper()] = { eq = eq20, ab0 = ab20 }
+        end
+    end
+    return out
+end
+
+function P.pro_cone_info(list)
+    local out = {}
+    for _, res in ipairs(list) do
+        local h = EEex_Resource_Demand(res, "PRO")
+        if h then
+            local p = EEex_UDToPtr(h)
+            out[res:upper()] = {
+                area_flags = EEex_ReadU16(p + 0x200),
+                trap = EEex_ReadU16(p + 0x204),
+                exp = EEex_ReadU16(p + 0x206),
+                cone_width = EEex_ReadU16(p + 0x224),
+            }
+        end
+    end
+    return out
+end
+
 return true

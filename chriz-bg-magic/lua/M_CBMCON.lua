@@ -72,7 +72,7 @@ end
 
 if not (EEex_LabelDefault and EEex_HookBeforeCallWithLabels and EEex_GenLuaCall
         and EEex_DisableCodeProtection and EEex_EnableCodeProtection
-        and EEex_Malloc and EEex_WriteU32 and EEex_WriteU8 and EEex_ReadU8 and EEex_ReadS32) then
+        and EEex_Malloc and EEex_WriteU32 and EEex_WriteU8 and EEex_ReadU8 and EEex_Read32) then
     return
 end
 
@@ -92,8 +92,8 @@ local ryCell = EEex_Malloc(4)
 local rotCell = EEex_Malloc(4)
 
 function CBMCON_Prepare(origPt, aimX, aimY, baseR, pulse, coneWidth)
-    local origX = EEex_ReadS32(origPt)
-    local origY = EEex_ReadS32(origPt + 4)
+    local origX = EEex_Read32(origPt)
+    local origY = EEex_Read32(origPt + 4)
     -- Sign-extend unsigned 32-bit GPR values pushed as 64-bit stack slots if needed.
     if pulse > 0x7FFFFFFF then pulse = pulse - 0x100000000 end
     if baseR > 0x7FFFFFFF then baseR = baseR - 0x100000000 end
@@ -133,7 +133,7 @@ end
         EEex_HookBeforeCallWithLabels(callAddr, {},
             EEex_FlattenTable({
                 {[[
-                    #MAKE_SHADOW_SPACE(24)
+                    #MAKE_SHADOW_SPACE(112)
                     mov qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-8)], rcx
                     mov qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-16)], rdx
                     mov qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-24)], r9
@@ -145,11 +145,11 @@ end
                             mov qword ptr ss:[rsp+#$(1)], rax ]], {rspOffset}, [[ #ENDL
                         ]]} end,
                         function(rspOffset) return {[[
-                            mov eax, dword ptr ds:[rbp+67h]
+                            mov eax, dword ptr ds:[rbp+0x67]
                             mov qword ptr ss:[rsp+#$(1)], rax ]], {rspOffset}, [[ #ENDL
                         ]]} end,
                         function(rspOffset) return {[[
-                            mov eax, dword ptr ds:[rbp+6Bh]
+                            mov eax, dword ptr ds:[rbp+0x6B]
                             mov qword ptr ss:[rsp+#$(1)], rax ]], {rspOffset}, [[ #ENDL
                         ]]} end,
                         function(rspOffset) return {[[
@@ -168,28 +168,30 @@ end
                     ["returnType"] = EEex_LuaCallReturnType.Number,
                 }),
                 {[[
-                    jmp cbmcon_ok
+                    jmp cbmcon_after_call
 
                     call_error:
+                    mov rax, -1
+
+                    cbmcon_after_call:
                     mov r9, qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-24)]
                     mov rdx, qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-16)]
                     mov rcx, qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-8)]
                     #DESTROY_SHADOW_SPACE
-                    jmp cbmcon_done
 
-                    cbmcon_ok:
+                    cmp rax, 0
+                    jl cbmcon_done
+
                     mov r8d, eax
-                    mov r9, qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-24)]
-                    mov rdx, qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-16)]
-                    mov rcx, qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-8)]
-                    #DESTROY_SHADOW_SPACE
-
-                    mov eax, dword ptr ds:[#$(1)] ]], {rxCell}, [[ #ENDL
-                    mov dword ptr ss:[rsp+20h], eax
-                    mov eax, dword ptr ds:[#$(1)] ]], {ryCell}, [[ #ENDL
-                    mov dword ptr ss:[rsp+28h], eax
-                    mov eax, dword ptr ds:[#$(1)] ]], {rotCell}, [[ #ENDL
-                    mov dword ptr ss:[rsp+48h], eax
+                    mov r10, #$(1) ]], {rxCell}, [[ #ENDL
+                    mov eax, dword ptr ds:[r10]
+                    mov dword ptr ss:[rsp+0x20], eax
+                    mov r10, #$(1) ]], {ryCell}, [[ #ENDL
+                    mov eax, dword ptr ds:[r10]
+                    mov dword ptr ss:[rsp+0x28], eax
+                    mov r10, #$(1) ]], {rotCell}, [[ #ENDL
+                    mov eax, dword ptr ds:[r10]
+                    mov dword ptr ss:[rsp+0x48], eax
 
                     cbmcon_done:
                 ]]},

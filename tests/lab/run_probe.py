@@ -230,10 +230,16 @@ def wake(c, check):
         c.p(f"wk-hit-{spell}", 'damage("spidhu01", 1)')
         time.sleep(1.5)
         awake = c.p(f"wk-awake-{spell}", 'creature("spidhu01", "' + spell + '")')
-        check(f"{label}: a hit wakes the sleeper",
-              asleep["state"] & 1 and not awake["state"] & 1,
-              state=[hex(asleep["state"]), hex(awake["state"])],
-              sleep_effects=[(e["op"], e["p2"]) for e in effects_of(asleep) if e["op"] in (39, 217)])
+        if spell in ("SPPR102", "SPPR512"):
+            check(f"{label}: a hit does NOT wake the commanded target",
+                  bool(asleep["state"] & 1) and bool(awake["state"] & 1),
+                  state=[hex(asleep["state"]), hex(awake["state"])],
+                  sleep_effects=[(e["op"], e["p2"]) for e in effects_of(asleep) if e["op"] in (39, 217)])
+        else:
+            check(f"{label}: a hit wakes the sleeper",
+                  bool(asleep["state"] & 1) and not (awake["state"] & 1),
+                  state=[hex(asleep["state"]), hex(awake["state"])],
+                  sleep_effects=[(e["op"], e["p2"]) for e in effects_of(asleep) if e["op"] in (39, 217)])
 
 
 def web(c, check, p0):

@@ -235,7 +235,7 @@ end
                     cmp qword ptr ds:[rcx+8], 0
                     je cbmsh_fast_pass
 
-                    #MAKE_SHADOW_SPACE(40)
+                    #MAKE_SHADOW_SPACE(96)
                     mov qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-8)], rcx
                     mov qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-16)], rdx
                 ]]},
@@ -255,29 +255,26 @@ end
                     ["returnType"] = EEex_LuaCallReturnType.Number,
                 }),
                 {[[
-                    jmp cbmsh_check_ret
+                    jmp cbmsh_after_call
 
                     call_error:
+                    mov rax, -1
+
+                    cbmsh_after_call:
                     mov rdx, qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-16)]
                     mov rcx, qword ptr ss:[rsp+#SHADOW_SPACE_BOTTOM(-8)]
-                    #DESTROY_SHADOW_SPACE(KEEP_ENTRY)
-                    jmp #L(return)
+                    #DESTROY_SHADOW_SPACE
 
-                    cbmsh_check_ret:
                     cmp rax, 0
-                    jl call_error
+                    jl #L(return)
                     je cbmsh_pass_now
 
                     ; rax == 1 -> Spell Shield absorbed synchronously: abort CheckAdd cleanly.
-                    #RESUME_SHADOW_ENTRY
-                    #DESTROY_SHADOW_SPACE(KEEP_ENTRY)
                     #MANUAL_HOOK_EXIT(1)
                     jmp #L(Hook-CGameEffect::CheckAdd()-ProbabilityFailed)
 
                     cbmsh_pass_now:
                     xor eax, eax
-                    #RESUME_SHADOW_ENTRY
-                    #DESTROY_SHADOW_SPACE
                     jmp #L(return_skip)
 
                     cbmsh_fast_pass:
