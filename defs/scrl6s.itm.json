@@ -10,7 +10,7 @@
   "raw_10": "009c8c40000504006c0000000b00805e7260202000000000004009000020000000000000e8030000320053705769353130410000475343524c30310000000000",
   "description": -1,
   "description_identified": {
-   "text": "Dispelling Screen\n(Abjuration)\n\nLevel: 5\nRange: 0\nDuration: 5 turns\nCasting Time: 5\nArea of Effect: 15-ft. radius\nSaving Throw: None\n\nThis spell wards the caster and nearby allies with a protective screen against magic removal for 5 turns. For each protected creature, the screen absorbs and negates the next Dispel Magic, Remove Magic, or Breach effect that strikes them, then dissipates. Higher-level magic attacks such as Pierce Shield and Spellstrike strip Dispelling Screen along with other protections without being absorbed by it.",
+   "text": "Dispelling Screen\n(Abjuration)\n\nLevel: 5\nRange: 0\nDuration: 5 turns\nCasting Time: 5\nArea of Effect: 15-ft. radius\nSaving Throw: None\n\nThis spell wards the caster and nearby allies with a protective screen against magic removal for 5 turns. For each protected creature, the screen absorbs and negates the next Dispel Magic, Remove Magic, or Breach effect that strikes them, lingering briefly for 2 seconds before dissipating. Higher-level magic attacks such as Pierce Shield and Spellstrike tear down Dispelling Screen immediately without being absorbed by it.",
    "old": 25913
   },
   "raw_58": "435343524c30310000000000"

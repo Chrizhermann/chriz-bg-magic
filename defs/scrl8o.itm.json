@@ -7,7 +7,7 @@
   "raw_10": "009c8c40000504006c0000000b00805e7260202000000000004009000004000000000000b80b0000320053505749373133410000475343524c30310000000000",
   "description": -1,
   "description_identified": {
-   "text": "Finger of Death\n(Necromancy)\n\nLevel: 7\nRange: Visual range of the caster\nDuration: Permanent\nCasting Time: 5\nArea of Effect: 1 creature\nSaving Throw: Neg.\n\nThe Finger of Death spell snuffs out the victim's life force. The caster points <PRO_HISHER> finger at the victim after the incantation is complete, effectively ripping the life out of its body unless a Save vs. Death is made. A creature that successfully saves still receives 2d8+1 points of damage.",
+   "text": "Finger of Death\n(Necromancy)\n\nLevel: 7\nRange: Visual range of the caster\nDuration: Permanent\nCasting Time: 5\nArea of Effect: 1 creature\nSaving Throw: Neg.\n\nThe Finger of Death spell snuffs out the victim's life force. The caster points <PRO_HISHER> finger at the victim after the incantation is complete, effectively ripping the life out of its body unless a Save vs. Death at -2 is made. A creature that successfully saves still receives 2d8+1 points of damage.",
    "old": 7672
   },
   "raw_58": "435343524c30310000000000"

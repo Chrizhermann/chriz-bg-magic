@@ -46,6 +46,11 @@ BEGIN
   OUTER_SET $cbm_ini_min(~live_record_icons~) = 0
   OUTER_SET $cbm_ini_max(~live_record_icons~) = 1
   OUTER_SET $cbm_ini_default(~live_record_icons~) = 1
+  OUTER_SET cbm_ini_cone_aoe_templates = 1
+  OUTER_SPRINT $cbm_ini_type(~cone_aoe_templates~) ~bool~
+  OUTER_SET $cbm_ini_min(~cone_aoe_templates~) = 0
+  OUTER_SET $cbm_ini_max(~cone_aoe_templates~) = 1
+  OUTER_SET $cbm_ini_default(~cone_aoe_templates~) = 1
   OUTER_SET cbm_ini_new_faerie_fire = 1
   OUTER_SPRINT $cbm_ini_type(~new_faerie_fire~) ~bool~
   OUTER_SET $cbm_ini_min(~new_faerie_fire~) = 0

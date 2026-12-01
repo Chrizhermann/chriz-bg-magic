@@ -1,10 +1,10 @@
 {
   "mod": {
     "name": "Chriz BG Magic",
-    "version": "0.2.1",
+    "version": "0.2.3",
     "targetGames": "BG2:EE & EET 2.7.3.0 (EEex v1.3.1 recommended)",
     "repoUrl": "https://github.com/Chrizhermann/chriz-bg-magic",
-    "releaseUrl": "https://github.com/Chrizhermann/chriz-bg-magic/releases/tag/v0.2.1"
+    "releaseUrl": "https://github.com/Chrizhermann/chriz-bg-magic/releases/tag/v0.2.3"
   },
   "bonusTypes": [
     {
@@ -346,6 +346,7 @@
     "spwi413a",
     "spwi513b",
     "spwi513c",
+    "spwi519b",
     "spwi523d",
     "spwi590",
     "spwi591",
@@ -406,7 +407,7 @@
       "tags": [
         "save-mechanics"
       ],
-      "summary": "Creatures knocked unconscious by Color Spray now wake up when they take damage.",
+      "summary": "Aligned to its 15-ft. 90-degree cone area and targeting overlay (fixing the oversized base-game spread), and creatures knocked unconscious wake up when they take damage.",
       "changeType": "nerf"
     },
     {
@@ -551,7 +552,7 @@
       "tags": [
         "dispel-protection"
       ],
-      "summary": "Duration shortened from 24 hours to 8 hours, with active status shown on your Character Record.",
+      "summary": "Duration shortened from 24 hours to 1 turn, with active status shown on your Character Record (matching Pixie Dust, potions, and invisibility rings).",
       "changeType": "minor-nerf"
     },
     {
@@ -643,20 +644,6 @@
       "changeType": "nerf"
     },
     {
-      "slug": "wizard-clairvoyance",
-      "resref": "SPWI301",
-      "tradition": "wizard",
-      "level": 3,
-      "levelLabel": "Level 3",
-      "source": "defs:spwi301",
-      "origin": "modified",
-      "tags": [
-        "dispel-protection"
-      ],
-      "summary": "Now works indoors as well as outdoors, and grants dispellable immunity to backstabs for 3 rounds + 1 round per 2 caster levels (up to 10 rounds at level 19).",
-      "changeType": "rework"
-    },
-    {
       "slug": "wizard-remove-magic",
       "resref": "SPWI302",
       "tradition": "wizard",
@@ -711,7 +698,7 @@
         "casting-time",
         "dispel-protection"
       ],
-      "summary": "Renamed to Invisibility Sphere, casting time lowered from 9 to 1, duration set to 1 turn, and affects allies only.",
+      "summary": "Renamed to Invisibility Sphere, casting time set to 2, duration set to 3 rounds, and affects allies only.",
       "changeType": "rework"
     },
     {
@@ -990,7 +977,7 @@
       "tags": [
         "save-mechanics"
       ],
-      "summary": "Uses Save vs. Breath for half damage and ignores Mirror Image.",
+      "summary": "Uses Save vs. Breath for half damage, ignores Mirror Image, and aligns its cone targeting overlay (with EEex) and spread.",
       "changeType": "rework"
     },
     {
@@ -1018,7 +1005,7 @@
       "tags": [
         "dispel-protection"
       ],
-      "summary": "Replaces Spell Immunity: wards allies in a 15-ft. radius for 5 turns against the next Breach or Dispel/Remove Magic, and enemy mages scripted to cast Spell Immunity use this instead.",
+      "summary": "Replaces Spell Immunity: wards allies in a 15-ft. radius for 5 turns against Breach or Dispel/Remove Magic, lingering for 2 seconds before dissipating when triggered (while Pierce Shield and Spellstrike tear it down immediately).",
       "changeType": "rework"
     },
     {
@@ -1046,7 +1033,7 @@
       "tags": [
         "dispel-protection"
       ],
-      "summary": "Blocked once by Dispelling Screen (collapsing the screen); otherwise strips combat and specific protections as usual.",
+      "summary": "Blocked by Dispelling Screen (starting the screen's 2-second dissipation) and no longer intercepted by Spell Shield; otherwise strips combat and specific protections as usual.",
       "changeType": "fix"
     },
     {
@@ -1441,7 +1428,7 @@
       "tags": [
         "save-mechanics"
       ],
-      "summary": "Slay effect uses Save vs. Death at 0 instead of Save vs. Spell at -2.",
+      "summary": "Slay effect uses Save vs. Death with a -2 penalty instead of Save vs. Spell at -2, while keeping 2d8 + 1/level damage on a successful save.",
       "changeType": "nerf"
     },
     {
@@ -1759,7 +1746,7 @@
       "tags": [
         "save-mechanics"
       ],
-      "summary": "Puts the target to sleep for 1 round within 30 ft., wakes on damage, and imposes a scaling save penalty (-1 per 2 levels after 1st, up to -4 at level 9).",
+      "summary": "Puts the target to sleep for 1 round within 30 ft., cannot be awakened by taking damage, and imposes a scaling save penalty (-1 per 2 levels after 1st, up to -4 at level 9).",
       "changeType": "rework"
     },
     {
@@ -2574,7 +2561,7 @@
       "tags": [
         "save-mechanics"
       ],
-      "summary": "Targets put to sleep now wake up when they take damage.",
+      "summary": "Fixed 2-round duration (regardless of caster level) in a 15-ft. enemy-only radius with casting time 1, and commanded targets cannot be awakened by damage.",
       "access": "Cleric",
       "changeType": "nerf"
     },
@@ -2962,7 +2949,7 @@
       "tags": [
         "save-mechanics"
       ],
-      "summary": "Slay effect uses Save vs. Death at 0 instead of Save vs. Spell at -2.",
+      "summary": "Slay effect uses Save vs. Death with a -2 penalty instead of Save vs. Spell at -2, while keeping 2d8 + 1/level damage on a successful save.",
       "access": "Cleric",
       "changeType": "nerf"
     },
@@ -3174,6 +3161,97 @@
       "access": "Cleric HLA",
       "typedNote": "Grants +4 AC as a Deflection bonus (does not stack with Entropy Shield's AC bonus).",
       "changeType": "minor-nerf"
+    },
+    {
+      "slug": "wizard-spell-thrust",
+      "resref": "SPWI321",
+      "tradition": "wizard",
+      "level": 3,
+      "levelLabel": "Level 3",
+      "source": "defs:spwi321",
+      "origin": "modified",
+      "tags": [
+        "dispel-protection"
+      ],
+      "summary": "Normalized magic attack against 5th-level and lower protections so Spell Shield blocks strictly one spell-protection attack per shield.",
+      "access": "Mage / Sorcerer / Bard",
+      "changeType": "fix"
+    },
+    {
+      "slug": "wizard-secret-word",
+      "resref": "SPWI419",
+      "tradition": "wizard",
+      "level": 4,
+      "levelLabel": "Level 4",
+      "source": "defs:spwi419",
+      "origin": "modified",
+      "tags": [
+        "dispel-protection"
+      ],
+      "summary": "Normalized magic attack against 8th-level and lower protections so Spell Shield blocks strictly one spell-protection attack per shield.",
+      "access": "Mage / Sorcerer / Bard",
+      "changeType": "fix"
+    },
+    {
+      "slug": "wizard-spell-shield",
+      "resref": "SPWI519",
+      "tradition": "wizard",
+      "level": 5,
+      "levelLabel": "Level 5",
+      "source": "defs:spwi519",
+      "origin": "modified",
+      "tags": [
+        "dispel-protection",
+        "eeex"
+      ],
+      "summary": "Refreshes on recast, absorbs strictly one spell-protection attack even against Sequencers or Improved Alacrity (with EEex), and no longer intercepts Breach.",
+      "access": "Mage / Sorcerer / Bard",
+      "changeType": "rework"
+    },
+    {
+      "slug": "wizard-ruby-ray-of-reversal",
+      "resref": "SPWI704",
+      "tradition": "wizard",
+      "level": 7,
+      "levelLabel": "Level 7",
+      "source": "defs:spwi704",
+      "origin": "modified",
+      "tags": [
+        "dispel-protection"
+      ],
+      "summary": "Normalized magic attack against one spell protection of any level so Spell Shield absorbs it properly one attack at a time.",
+      "access": "Mage / Sorcerer",
+      "changeType": "fix"
+    },
+    {
+      "slug": "wizard-khelbens-warding-whip",
+      "resref": "SPWI705",
+      "tradition": "wizard",
+      "level": 7,
+      "levelLabel": "Level 7",
+      "source": "defs:spwi705",
+      "origin": "modified",
+      "tags": [
+        "dispel-protection"
+      ],
+      "summary": "Normalized magic attack across its initial and recurring rounds so Spell Shield blocks strictly one cast without swallowing follow-up attacks.",
+      "access": "Mage / Sorcerer",
+      "changeType": "fix"
+    },
+    {
+      "slug": "divine-pixie-dust",
+      "resref": "SPPR516",
+      "tradition": "divine",
+      "level": 5,
+      "levelLabel": "Level 5",
+      "source": "defs:sppr516",
+      "origin": "modified",
+      "tags": [
+        "druid"
+      ],
+      "summary": "Duration shortened from 24 hours to 1 turn and refreshes on recast, matching the unified Invisibility duration.",
+      "access": "Druid / Shaman / Ranger",
+      "changeType": "nerf"
     }
   ]
 }

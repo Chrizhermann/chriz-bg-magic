@@ -142,6 +142,19 @@
           "summary": "Show live active status icons in the Character Record panel while paused or playing.",
           "ownedFiles": [],
           "spellSlugs": []
+        },
+        {
+          "key": "cone_aoe_templates",
+          "label": "Accurate Cone Targeting Templates",
+          "type": "bool",
+          "default": 1,
+          "requiresEeex": true,
+          "summary": "Align cone area-of-effect targeting templates continuously with the spell cursor and actual isometric hit geometry.",
+          "ownedFiles": [],
+          "spellSlugs": [
+            "wizard-color-spray",
+            "wizard-cone-of-cold"
+          ]
         }
       ]
     },
@@ -425,6 +438,7 @@
           "ownedFiles": [
             "spwi116.spl",
             "spwi105.spl",
+            "scrl70.itm",
             "spwi220.spl",
             "scrl6e.itm",
             "spwi411b.spl"

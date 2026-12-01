@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.3] - 2026-12-01
+
+- **Cone AoE Templates & Projectile Standardization (A1, `cbmagic_cone_aoe`):**
+  - Added EEex engine hook (`M_CBMCON.lua` + `CBMCON.db`, controlled by INI toggle `cone_aoe_templates`) patching `CInfinity::RenderAOE` and `DrawEllipseArc` for continuous cursor aiming, true `3:4` isometric aspect ratio, smooth `2°` arc steps, and accurate cone sweep display.
+  - Standardized *Color Spray* (`SPWI105`, `SCRL70`, `cspray.pro`) to `15-ft.` range / `250` radius / `90°` cone, and *Cone of Cold* (`conecold.pro`) to `18-ft.` / `300` radius / `90°` cone.
+- ***Dispelling Screen* 2s Linger (A2):**
+  - *Breach* and 45 *Dispel/Remove Magic* spells and items now remove `SPWI510`'s *Dispelling Screen* via `CBHDSRM` after a `2-second` linger (preventing simultaneous same-tick *Dispel/Breach* bypasses within one casting cluster); recasting *Dispelling Screen* cancels the pending delayed removal, while *Pierce Shield* (`SPWI805`) and *Spellstrike* (`SPWI903`) strip it immediately (`0s`).
+- ***Spell Shield* & *Breach* Separation + Sequencer Engine Fix (A3, `cbmagic_spell_shield`):**
+  - Separated *Breach* (`SPWI513`, `SPWISH26`, `SPWISH38`) cleanly from *Spell Shield* (`sectype = 0`) and aligned *Spell Shield* (`SPWI519`/`SPWI519B`) plus anti-magic attacks (*Secret Word*, *Pierce Magic*, *Ruby Ray of Reversal*, *Khelben's Warding Whip*, *Pierce Shield*, *Spellstrike*) under *We Overwrite*.
+  - Added EEex hook (`M_CBMSH.lua` + `CBMSH.db`) so *Spell Shield* synchronously absorbs exactly one `MAGICATTACK` cast (`cbmCastId`), letting the second spell in a *Spell Sequencer* or same-tick pair land cleanly.
+- ***Command* & *Greater Command* (A4):**
+  - Standardized `opcode 39` (`p2 = 1`) so commanded sleepers do not wake on damage; *Command* (`SPPR102`) runs `1 round` (`6s`), and *Greater Command* (`SPPR512`) uses a fixed 1-ability profile (`CT 1`, range `35`, `2 rounds` / `12s` at all levels).
+- ***Invisibility* Family Standardization (A5):**
+  - Standardized *Invisibility* (`SPWI206`), *Pixie Dust* (`SPPR516`), *Potion of Invisibility* (`POTN10`), *Ring of Invisibility* (`RING05`), *Ring of Gaxx* ability 0 (`RING39`), and *Ring of Improved Invisibility* (`RING42`) to `1 turn` (`60s`); standardized *Invisibility Sphere* (`SPWI307`) to `CT 2` and `3 rounds` (`18s`); left *Staff of the Magi* (`STAF11`) and `RING28` untouched.
+- ***Finger of Death* (A6):**
+  - Both *Finger of Death* (`SPWI713` and `SPPR708`) apply `-2` Save vs. Death on the slay effect while keeping `2d8 + 1/level` save damage at `0`.
+
 ## [0.2.2] - 2026-11-30
 
 - **Fire/Frost Shield, Salamander & Elemental Insect-Swarm Immunity (`cbmagic_fireshield_insects`):**

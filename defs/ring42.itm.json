@@ -1,0 +1,44 @@
+{
+ "format": "itm",
+ "header": {
+  "signature": "ITM V1  ",
+  "name": 6348,
+  "name_identified": 64975,
+  "raw_10": "000000a08c4000056c0000000a00000000002020000000000000000000000002000000007017000001004952494e4730350041004752494e4730310000000000",
+  "description": 17054,
+  "description_identified": {
+   "text": "Ring of Improved Invisibility: The Specter's Ring\nA ruthless assassin of Tethyr known only as the Specter used this ring to great effect many years ago. Striking completely unseen, his victims' demises were often attributed to angry ghosts and spirits.\n\nSTATISTICS:\n\nCharge abilities:\n– Improved Invisibility once per day\n  Duration: 1 turn\n  Area of Effect: The user\n\nWeight: 0",
+   "old": 66412
+  },
+  "raw_58": "4352494e4730350000000000"
+ },
+ "casting": [],
+ "abilities": [
+  {
+   "raw_00": "030103004952494e47303500050001000000000000000605000300000100",
+   "raw_22": "0100030000080000",
+   "projectile": 1,
+   "raw_2c": "220021002100000000000000",
+   "effects": [
+    {
+     "opcode": 20,
+     "target": 1,
+     "power": 0,
+     "p1": 0,
+     "p2": 1,
+     "timing": 0,
+     "dispel": 1,
+     "duration": 60,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    }
+   ]
+  }
+ ]
+}

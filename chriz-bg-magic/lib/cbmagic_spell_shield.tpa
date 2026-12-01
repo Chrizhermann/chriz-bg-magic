@@ -1,0 +1,14 @@
+// Spell Shield synchronous single-spell absorption fix (lua/M_CBMSH.lua, eeex/CBMSH.db).
+// Needs EEex; without it, Spell Shield and the spell-protection breakers still install cleanly
+// from defs/.
+DEFINE_ACTION_FUNCTION cbmagic_spell_shield
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
+    COPY ~chriz-bg-magic/lua/M_CBMSH.lua~ ~override/M_CBMSH.lua~
+    ACTION_IF DIRECTORY_EXISTS ~EEex_scripts/extra_pattern_dbs~ BEGIN
+      COPY ~chriz-bg-magic/eeex/CBMSH.db~ ~EEex_scripts/extra_pattern_dbs/CBMSH.db~
+    END
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: without EEex the Spell Shield multi-hit engine fix is inactive.~
+  END
+END

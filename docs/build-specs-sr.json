@@ -16,7 +16,7 @@
   "arcane.level3.clairvoyance": {
    "resrefs": ["SPWI301"],
    "parts": [
-    {"spec": "Usable indoors and outdoors; grants the caster dispellable immunity to backstab for 3 rounds at level 5 plus 1 round per 2 caster levels up to 10 rounds at level 19 instead of revealing the outdoor map.", "status": "lab-checked"}
+    {"spec": "Spell Revisions' change is dropped; stays vanilla.", "status": "done"}
    ]
   },
   "arcane.level3.invisibility_sphere": {
