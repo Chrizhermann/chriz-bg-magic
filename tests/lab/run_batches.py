@@ -24,7 +24,7 @@ EXTRA = HERE / "probe_batches.lua"
 WRATH = ""
 AIR, LANCE = "", ""
 GAME = Path(".")
-GROUPS = ("haste", "curse", "control", "strength", "mr", "image", "sword", "newspells", "breathless", "insects", "nature", "fiends", "sequencer", "record", "live", "bonus", "attacks", "smoke", "decided", "iwdbatch", "celestials", "celweapons", "restoration", "simulacrum", "floor", "polymorph", "shapechange", "touch", "unseen", "block_a")
+GROUPS = ("haste", "curse", "control", "strength", "mr", "image", "sword", "newspells", "breathless", "insects", "nature", "fiends", "sequencer", "record", "live", "bonus", "attacks", "smoke", "decided", "iwdbatch", "celestials", "celweapons", "restoration", "simulacrum", "floor", "polymorph", "shapechange", "touch", "unseen", "block_a", "sound")
 
 
 def lua_list(values):
@@ -2452,6 +2452,78 @@ def block_a(c, check):
           and all(e["save"] == 0 and e["bonus"] == 0 for e in dmg_fod),
           wiz_slay=wiz_slay, pri_slay=pri_slay, dmg_fod=dmg_fod)
     c.p("ba-ai-on", "party_ai(true)")
+
+
+def sound(c, check):
+    # S1: CBMSND hook active in Baldur.exe
+    # S2: Rest/time-jump 10-buff expiry burst coalesces to strictly 1 sound via native x64 hook
+    # S3: Live Grease (SPWI101) transition-only slip sound & multi-target deduplication
+    # S4: Live Web (SPWI215) transition-only snare sound & multi-target deduplication
+    c.p("snd-ai-off", "party_ai(false)")
+    orig_p1 = c.p("snd-p1-orig", "portrait(1)")
+    p0 = c.p("snd-p0", "portrait(0)")
+
+    shook = c.p("snd-hook", "sound_hook_info()")
+    check("S1: CBMSND simultaneous op174 hook active in Baldur.exe",
+          shook.get("status") == "active" and shook.get("call_byte") == 0xE9,
+          hook=shook)
+
+    # S2: 10 delayed expiry op174s across rest/time jump -> all 10 reach hook, strictly 1 allowed
+    c.p("snd-clr-rest", "clear_snd_calls()")
+    c.p("snd-rest", "trigger_rest_expiry_burst(0)")
+    time.sleep(1.5)
+    rest_calls = c.p("snd-rest-read", "take_snd_calls()") or []
+    exp_res = {"EFF_E01", "EFF_E02", "EFF_E03", "EFF_E04", "EFF_E05", "EFF_E06", "EFF_E07", "EFF_M29", "EFF_M10", "EFF_M11A"}
+    exp_calls = [x for x in rest_calls if x["res"] in exp_res]
+    allowed_rest = [x for x in exp_calls if x["allowed"] == 1]
+    check("S2: Rest/time-jump 10-buff expiry burst collapses to 1 sound in Baldur.exe",
+          len(exp_calls) == 10 and len(allowed_rest) == 1,
+          total=len(exp_calls), allowed=allowed_rest, sample=exp_calls[:5])
+
+    # S3: Grease (SPWI101) on 2 pinned Tasloi at [1588.462]
+    c.p("snd-gr-jmp", 'order_party(1, "JumpToPoint([1470.456])")')
+    c.p("snd-gr-sp1", 'order_party(1, \'CreateCreature("TASLOI01",[1580.456],0)\')')
+    c.p("snd-gr-sp2", 'order_party(1, \'CreateCreature("TASLOI01",[1596.468],0)\')')
+    time.sleep(2.0)
+    gr_cnt = c.p("snd-gr-prep", 'prep_targets("Tasloi", 20, 300)')
+    c.p("snd-gr-clr", "clear_snd_calls()")
+    c.p("snd-gr-cast", 'cast_point(1, "SPWI101", 1588, 462)')
+    time.sleep(3.0)
+    gr_p1 = [x for x in (c.p("snd-gr-r1", "take_snd_calls()") or []) if x["res"] == "CBMGRSLP"]
+    gr_t1 = c.p("snd-gr-t1", 'targets_with_op("Tasloi", 158)') or []
+    time.sleep(6.0)
+    gr_p2 = [x for x in (c.p("snd-gr-r2", "take_snd_calls()") or []) if x["res"] == "CBMGRSLP"]
+    gr_t2 = c.p("snd-gr-t2", 'targets_with_op("Tasloi", 158)') or []
+    check("S3: Grease plays 1 deduplicated slip sound on Round 1 and 0 on Round 2 while victims stay greased",
+          gr_cnt == 2 and len(gr_p1) >= 2 and sum(1 for x in gr_p1 if x["allowed"] == 1) == 1
+          and all(t["has_op"] for t in gr_t1) and all(t["has_op"] for t in gr_t2) and len(gr_p2) == 0,
+          count=gr_cnt, r1=gr_p1, r2=gr_p2, op158_r1=gr_t1, op158_r2=gr_t2)
+    c.p("snd-gr-tidy", "remove_all_others()")
+    ox, oy = orig_p1["x"], orig_p1["y"]
+    c.p("snd-gr-back", f'order_party(1, "JumpToPoint([{ox}.{oy}])")')
+    time.sleep(1.5)
+
+    # S4: Web (SPWI215) on 2 pinned Tasloi at (p0.x - 255, p0.y)
+    c.p("snd-wb-sp1", 'spawn("TASLOI01", -255, -12)')
+    c.p("snd-wb-sp2", 'spawn("TASLOI01", -255, 12)')
+    time.sleep(2.0)
+    wb_cnt = c.p("snd-wb-prep", 'prep_targets("Tasloi", 20, 300)')
+    c.p("snd-wb-clr", "clear_snd_calls()")
+    wx = p0["x"] - 255
+    wy = p0["y"]
+    c.p("snd-wb-cast", f'cast_point(1, "SPWI215", {wx}, {wy})')
+    time.sleep(3.0)
+    wb_p1 = [x for x in (c.p("snd-wb-r1", "take_snd_calls()") or []) if x["res"] == "CBMWEBST"]
+    wb_t1 = c.p("snd-wb-t1", 'targets_with_op("Tasloi", 157)') or []
+    time.sleep(4.5)
+    wb_p2 = [x for x in (c.p("snd-wb-r2", "take_snd_calls()") or []) if x["res"] == "CBMWEBST"]
+    wb_t2 = c.p("snd-wb-t2", 'targets_with_op("Tasloi", 157)') or []
+    check("S4: Web plays 1 deduplicated snare sound on Round 1 and 0 on Round 2 while victims stay webbed",
+          wb_cnt == 2 and len(wb_p1) >= 2 and sum(1 for x in wb_p1 if x["allowed"] == 1) == 1
+          and all(t["has_op"] for t in wb_t1) and all(t["has_op"] for t in wb_t2) and len(wb_p2) == 0,
+          count=wb_cnt, r1=wb_p1, r2=wb_p2, op157_r1=wb_t1, op157_r2=wb_t2)
+    c.p("snd-wb-tidy", "remove_all_others()")
+    c.p("snd-ai-on", "party_ai(true)")
 
 
 def bonus_values(snapshot):
