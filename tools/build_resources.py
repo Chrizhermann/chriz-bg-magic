@@ -24,6 +24,10 @@ NEEDS_EEEX = ("spwi608.spl", "scrl7l.itm", "sppr417.spl", "spwi804.spl")
 # version in defs/without-eeex/ is written instead (a file only there is written only without EEex).
 ALT = DEFS / "without-eeex"
 EEEX_CHECK = "FILE_EXISTS_IN_GAME ~M___EEex.lua~"
+DISPEL_GROUP_FILES = {
+    "spwi302.spl", "spwi326.spl", "sppr303.spl", "spin112.spl",
+    "spcl231.spl", "ohbwi302.spl", "arow07.itm", "cbmlbrb.spl",
+}
 INI_SCHEMA_PATH = DEFS.parent / "docs" / "ini-schema.json"
 
 
@@ -214,8 +218,18 @@ def build(target=MOD):
 
     for name, block in main:
         if name in alternatives:
-            block = (f"  ACTION_IF {EEEX_CHECK} BEGIN\n{block}\n  END ELSE BEGIN\n"
-                     f"    PRINT ~chriz-bg-magic: {name} is written without its new rule, which needs EEex.~\n"
+            cond = (
+                f"({EEEX_CHECK} AND cbm_ini_group_dispel_system != 0)"
+                if name in DISPEL_GROUP_FILES
+                else EEEX_CHECK
+            )
+            suffix = (
+                " (without EEex or with group_dispel_system = 0)"
+                if name in DISPEL_GROUP_FILES
+                else ", which needs EEex"
+            )
+            block = (f"  ACTION_IF {cond} BEGIN\n{block}\n  END ELSE BEGIN\n"
+                     f"    PRINT ~chriz-bg-magic: {name} is written without its new rule{suffix}.~\n"
                      f"{alternatives.pop(name)}\n  END")
         elif name in NEEDS_EEEX:
             block = (f"  ACTION_IF {EEEX_CHECK} BEGIN\n{block}\n  END ELSE BEGIN\n"

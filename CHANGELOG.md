@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.4] - 2026-12-02
+
+- **Protection & Counter System (`cbmagic_dispel`, `M_CBMDIS.lua`, INI `group_dispel_system`):**
+  - Unified *Dispel Magic* (`SPWI326`, `SPPR303`), *Remove Magic* (`SPWI302`, `OHBWI302`), Inquisitor *Dispel Magic* (`SPCL231`, fixed `1.5x` caster level and enemy-only projectile `177`), and Yeslick *Dispel Magic* (`SPIN112`, enemy-only projectile `177`) to roll independently once per functional buff/debuff group at `clamp(50 + 5 * (dispelLevel - groupLevel), 10, 90)%` (potion/item baseline level `6`, with EEex).
+  - *Arrows of Dispelling* (`AROW07`) priced at `400 gp` and updated via `CBMAROW` to peel one non-debuff active group from the outside in (`Tier 1 -> Tier 2 -> Tier 3`), sparing debuffs and Spell Protections.
+  - Added *Lesser Breach* (`SPWI323` / `CBMLBRCH`, scroll `CBMSLBR`, INI `new_lesser_breach`): Level 3 Abjuration wizard spell (`CT 3`, power `3`) removing the highest-level active combat protection group up to 6th level outside-in while leaving 7th+ Mantles and Liches (`L1–4` immune) protected; Level-5 *Breach* (`SPWI513`) now reaches Liches even without SCS (`cbmagic_breach_liches`).
+  - Extended *Dispelling Screen* (`SPWI510`, `CBHDSRM`) dissipation linger from `2s` to `3s` against *Breach*, *Lesser Breach*, *Dispel/Remove Magic*, and *Arrows of Dispelling* (while *Pierce Shield* and *Spellstrike* strip it immediately).
+  - Verified live in BG2:EE `2.7.3.0` + `EEex v1.3.1` across all 21 Magic-Lab checks (`docs/evidence/2026-12-02-protection-counter-lab.md`).
+
 ## [0.2.3] - 2026-12-01
 
 - **Cone AoE Templates & Projectile Standardization (A1, `cbmagic_cone_aoe`):**

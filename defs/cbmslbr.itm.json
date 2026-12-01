@@ -1,0 +1,75 @@
+{
+ "format": "itm",
+ "header": {
+  "signature": "ITM V1  ",
+  "name": 7222,
+  "name_identified": {
+   "text": "Lesser Breach"
+  },
+  "raw_10": "009c8c40000504006c0000000b00805e72602020000000000040090000200000000000002c010000320053505749353133410000475343524c30310000000000",
+  "description": -1,
+  "description_identified": {
+   "text": "Lesser Breach\n(Abjuration)\n\nLevel: 3\nRange: 40 ft.\nDuration: Instant\nCasting Time: 3\nArea of Effect: 1 creature\nSaving Throw: None\n\nWhen this spell is cast upon a target creature, it removes the highest-level active combat protection group of 6th level or lower (such as Protection From Magical Weapons, Stoneskin, Iron Skins, Spirit Armor, Ghost Armor, Armor, or Protection From Normal Missiles). Higher-level mantle protections of 7th level or above (Mantle, Improved Mantle, and Absolute Immunity), specific elemental protections, and spell protections are unaffected. The target's Magic Resistance does not affect this spell, and it cannot be blocked by Spell Shield. A Dispelling Screen absorbs the spell: the screen dissipates, and the target keeps its other protections."
+  },
+  "raw_58": "435343524c30310000000000"
+ },
+ "casting": [],
+ "abilities": [
+  {
+   "raw_00": "030003005350574935313341010028000000000000000600000000000100",
+   "raw_22": "0100010000000000",
+   "projectile": 1,
+   "raw_2c": "220021002100000000000000",
+   "effects": [
+    {
+     "opcode": 146,
+     "target": 2,
+     "power": 0,
+     "p1": 6,
+     "p2": 0,
+     "timing": 1,
+     "dispel": 2,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": {
+      "spell": "WIZARD_CBMAGIC_LESSER_BREACH"
+     },
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    }
+   ]
+  },
+  {
+   "raw_00": "030003005350574935313341050001000000000000000600000000000100",
+   "raw_22": "0100010000000000",
+   "projectile": 1,
+   "raw_2c": "220021002100000000000000",
+   "effects": [
+    {
+     "opcode": 147,
+     "target": 1,
+     "power": 0,
+     "p1": 1,
+     "p2": 0,
+     "timing": 1,
+     "dispel": 2,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": {
+      "spell": "WIZARD_CBMAGIC_LESSER_BREACH"
+     },
+     "dice": 0,
+     "sides": 0,
+     "save": 0,
+     "bonus": 0,
+     "special": 0
+    }
+   ]
+  }
+ ]
+}

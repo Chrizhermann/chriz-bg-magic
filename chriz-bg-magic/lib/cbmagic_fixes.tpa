@@ -368,3 +368,110 @@ BEGIN
     END
   END
 END
+
+// Ensures Level-5 Breach reaches Liches even when SCS is not installed, while keeping
+// Lich immunity to spell levels 1-4 (including Level-3 Lesser Breach) intact.
+DEFINE_ACTION_FUNCTION cbmagic_breach_liches
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~lich.itm~ BEGIN
+    OUTER_SET has_lvl5_imm = 0
+    COPY_EXISTING ~lich.itm~ ~override~
+      PATCH_IF (BUFFER_LENGTH >= 0x72) BEGIN
+        READ_ASCII 0 sig (8)
+        READ_LONG 0x64 ab_off
+        READ_SHORT 0x68 ab_cnt
+        READ_LONG 0x6a fx_off
+        READ_SHORT 0x6e eq_first
+        READ_SHORT 0x70 eq_cnt
+        PATCH_IF (~%sig%~ STRING_EQUAL ~ITM V1  ~)
+             AND (fx_off >= 0x72)
+             AND (fx_off + (eq_first + eq_cnt) * 0x30 <= BUFFER_LENGTH) BEGIN
+          FOR (i = 0; i < eq_cnt; ++i) BEGIN
+            SET fx = fx_off + (eq_first + i) * 0x30
+            READ_SHORT fx op
+            READ_LONG (fx + 0x04) p1
+            PATCH_IF (op = 102) AND (p1 = 5) BEGIN
+              SET has_lvl5_imm = 1
+            END
+          END
+        END
+      END
+    BUT_ONLY
+
+    ACTION_IF has_lvl5_imm BEGIN
+      ACTION_CLEAR_ARRAY cbm_lvl5_spells
+      COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~
+        PATCH_IF (BUFFER_LENGTH >= 0x72) BEGIN
+          READ_ASCII 0 sig (8)
+          READ_SHORT 0x1c s_type
+          READ_LONG 0x34 s_lvl
+          PATCH_IF (~%sig%~ STRING_EQUAL ~SPL V1  ~)
+               AND ((s_type = 1) OR (s_type = 2))
+               AND (s_lvl = 5)
+               AND !(~%SOURCE_RES%~ STRING_EQUAL_CASE ~SPWI513~)
+               AND !(~%SOURCE_RES%~ STRING_EQUAL_CASE ~SPWI513B~)
+               AND !(~%SOURCE_RES%~ STRING_EQUAL_CASE ~SPWI513C~)
+               AND !(~%SOURCE_RES%~ STRING_EQUAL_CASE ~SPWISH26~)
+               AND !(~%SOURCE_RES%~ STRING_EQUAL_CASE ~SPWISH38~) BEGIN
+            SPRINT $cbm_lvl5_spells(~%SOURCE_RES%~) ~1~
+          END
+        END
+      BUT_ONLY
+
+      ACTION_CLEAR_ARRAY cbm_lich_seen_206
+      COPY_EXISTING ~lich.itm~ ~override~
+        READ_LONG 0x64 ab_off
+        READ_SHORT 0x68 ab_cnt
+        READ_LONG 0x6a fx_off
+        READ_SHORT 0x6e eq_first
+        READ_SHORT 0x70 eq_cnt
+        FOR (i = eq_cnt - 1; i >= 0; --i) BEGIN
+          READ_LONG 0x64 ab_off
+          READ_LONG 0x6a fx_off
+          READ_SHORT 0x6e eq_first
+          READ_SHORT 0x70 cur_cnt
+          SET idx = eq_first + i
+          SET fx = fx_off + idx * 0x30
+          READ_SHORT fx op
+          READ_LONG (fx + 0x04) p1
+          READ_ASCII (fx + 0x14) fx_res (8) NULL
+          TO_UPPER fx_res
+          SET kill = 0
+          PATCH_IF (op = 102) AND (p1 = 5) BEGIN
+            SET kill = 1
+          END ELSE PATCH_IF (op = 206) AND (
+            (~%fx_res%~ STRING_EQUAL ~SPWI513~) OR (~%fx_res%~ STRING_EQUAL ~SPWI513B~) OR
+            (~%fx_res%~ STRING_EQUAL ~SPWI513C~) OR (~%fx_res%~ STRING_EQUAL ~SPWISH26~) OR
+            (~%fx_res%~ STRING_EQUAL ~SPWISH38~)
+          ) BEGIN
+            SET kill = 1
+          END
+          PATCH_IF kill BEGIN
+            DELETE_BYTES fx 0x30
+            PATCH_IF (ab_off > fx) BEGIN
+              SET ab_off -= 0x30
+              WRITE_LONG 0x64 ab_off
+            END
+            WRITE_SHORT 0x70 (cur_cnt - 1)
+            FOR (a = 0; a < ab_cnt; ++a) BEGIN
+              READ_SHORT (ab_off + a * 0x38 + 0x20) first
+              PATCH_IF (first > idx) BEGIN
+                WRITE_SHORT (ab_off + a * 0x38 + 0x20) (first - 1)
+              END
+            END
+          END ELSE PATCH_IF (op = 206) AND !(~%fx_res%~ STRING_EQUAL ~~) BEGIN
+            SPRINT $cbm_lich_seen_206(~%fx_res%~) ~1~
+          END
+        END
+        PATCH_PHP_EACH cbm_lvl5_spells AS res => _ BEGIN
+          SPRINT up_res ~%res%~
+          TO_UPPER up_res
+          PATCH_IF !(VARIABLE_IS_SET $cbm_lich_seen_206(~%up_res%~)) BEGIN
+            LPF cbmagic_itm_insert_eq INT_VAR opcode = 206 target = 1 power = 0 parameter1 = (0 - 1) parameter2 = 0 timing = 2 resist_dispel = 0 duration = 0 probability1 = 100 probability2 = 0 STR_VAR resource = EVAL ~%up_res%~ END
+            SPRINT $cbm_lich_seen_206(~%up_res%~) ~1~
+          END
+        END
+      BUT_ONLY
+    END
+  END
+END
