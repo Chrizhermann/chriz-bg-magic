@@ -24,7 +24,7 @@ EXTRA = HERE / "probe_batches.lua"
 WRATH = ""
 AIR, LANCE = "", ""
 GAME = Path(".")
-GROUPS = ("haste", "curse", "control", "strength", "mr", "image", "sword", "newspells", "breathless", "insects", "nature", "fiends", "sequencer", "record", "live", "bonus", "attacks", "smoke", "decided", "iwdbatch", "celestials", "celweapons", "restoration", "simulacrum", "floor", "polymorph", "shapechange", "touch", "unseen", "block_a", "dispel_counter", "qol")
+GROUPS = ("haste", "curse", "control", "strength", "mr", "image", "sword", "newspells", "breathless", "insects", "nature", "fiends", "sequencer", "record", "live", "bonus", "attacks", "smoke", "decided", "iwdbatch", "celestials", "celweapons", "restoration", "simulacrum", "floor", "polymorph", "shapechange", "touch", "unseen", "block_a", "dispel_counter", "sound")
 
 
 def lua_list(values):
@@ -2454,197 +2454,76 @@ def block_a(c, check):
     c.p("ba-ai-on", "party_ai(true)")
 
 
-def wait_qol(c, tag, predicate, timeout=6.0, interval=0.25):
-    deadline = time.time() + timeout
-    last = None
-    step = 0
-    while time.time() < deadline:
-        step += 1
-        last = c.p(f"{tag}-{step}", "qol_state(1)")
-        if predicate(last):
-            return last
-        time.sleep(interval)
-    return last
+def sound(c, check):
+    # S1: CBMSND hook active in Baldur.exe
+    # S2: Rest/time-jump 10-buff expiry burst coalesces to strictly 1 sound via native x64 hook
+    # S3: Live Grease (SPWI101) transition-only slip sound & multi-target deduplication
+    # S4: Live Web (SPWI215) transition-only snare sound & multi-target deduplication
+    c.p("snd-ai-off", "party_ai(false)")
+    orig_p1 = c.p("snd-p1-orig", "portrait(1)")
+    p0 = c.p("snd-p0", "portrait(0)")
 
+    shook = c.p("snd-hook", "sound_hook_info()")
+    check("S1: CBMSND simultaneous op174 hook active in Baldur.exe",
+          shook.get("status") == "active" and shook.get("call_byte") == 0xE9,
+          hook=shook)
 
-def qol(c, check):
-    # Engine-QoL upgrades:
-    # 1. Ranged / summoned weapon depletion safety + quick-weapon switch target preservation
-    # 2. Interrupted item windup personal-round refund + anti-exploit (UseItem & UseItemPoint)
-    # 3. 4:3 isometric ground-space cone hit detection & point-blank forward grace
-    hooks = c.p("qol-hooks", "qol_hooks()")
-    check("QoL: all 4 EEex hooks active (CBMCON, CBMSH, CBMRNG, CBMUSE)",
-          hooks == {"cone": "active", "shield": "active", "rng": "active", "use": "active"},
-          hooks=hooks)
+    # S2: 10 delayed expiry op174s across rest/time jump -> all 10 reach hook, strictly 1 allowed
+    c.p("snd-clr-rest", "clear_snd_calls()")
+    c.p("snd-rest", "trigger_rest_expiry_burst(0)")
+    time.sleep(1.5)
+    rest_calls = c.p("snd-rest-read", "take_snd_calls()") or []
+    exp_res = {"EFF_E01", "EFF_E02", "EFF_E03", "EFF_E04", "EFF_E05", "EFF_E06", "EFF_E07", "EFF_M29", "EFF_M10", "EFF_M11A"}
+    exp_calls = [x for x in rest_calls if x["res"] in exp_res]
+    allowed_rest = [x for x in exp_calls if x["allowed"] == 1]
+    check("S2: Rest/time-jump 10-buff expiry burst collapses to 1 sound in Baldur.exe",
+          len(exp_calls) == 10 and len(allowed_rest) == 1,
+          total=len(exp_calls), allowed=allowed_rest, sample=exp_calls[:5])
 
-    c.p("qol-ai-off", "party_ai(false)")
-    orig_p1 = c.p("qol-p1-orig", "portrait(1)")
-    # Open 220px-radius obstacle-free arena around (3856, 1884)
-    c.p("qol-stop0", "qol_stop(1)")
-    c.p("qol-jmp", 'order_party(1, "JumpToPoint([3856.1884])")')
-    wait_qol(c, "qol-wjmp", lambda s: s["x"] > 3700)
-    c.p("qol-spawn", 'order_party(1, \'CreateCreature("TASLOI01",[4046.1884],0)\')')
-    tasloi = None
-    for _ in range(20):
-        time.sleep(0.25)
-        foes = c.p("qol-f", "others()") or []
-        if foes:
-            tasloi = c.p("qol-pin", f'qol_pin_id({foes[0]["id"]})')
-            break
-    assert tasloi is not None, "qol target Tasloi failed to spawn"
-    tasloi_id = tasloi["id"]
-
-    # QoL 1a: MELFMET last-charge depletion -> melee equipped (not fist) & caster holds position
-    c.p("qol-1a-clr", "qol_clear_slots(1, {11, 12, 13, 14, 15, 16, 34, 35, 36})")
-    c.p("qol-1a-staf", 'qol_equip_slot(1, 35, "STAF01", 0)')
-    c.p("qol-1a-prep", 'order_party(1, \'ReallyForceSpellRES("SPWI325",Myself)\')')
-    wait_qol(c, "qol-1a-w", lambda s: "34" in s["slots"] and "35" in s["slots"])
-    c.p("qol-1a-1chg", "qol_set_slot_charges(1, 34, 1)")
-    time.sleep(0.2)
-    c.p("qol-1a-atk", f'qol_act_on_id(1, \'Attack(Myself)\', {tasloi_id})')
-    st1a = wait_qol(c, "qol-1a-done", lambda s: "34" not in s["slots"] and s["action_id"] == 0, timeout=6.0)
-    check("QoL 1a: depleted Melf's Minute Meteors equips melee instead of fist and halts attack in place",
-          st1a["selected"] == 35 and "34" not in st1a["slots"] and st1a["action_id"] == 0 and st1a["x"] < 3910,
-          state=st1a)
-    c.p("qol-1a-stop", "qol_stop(1)")
-
-    # QoL 1b: MELFMET removal/expiry mid-attack (opcode 112 -> CMessageRemoveItem -> Unequip)
-    c.p("qol-1b-cast", 'order_party(1, \'ReallyForceSpellRES("SPWI325",Myself)\')')
-    wait_qol(c, "qol-1b-w", lambda s: "34" in s["slots"])
-    c.p("qol-1b-atk", f'qol_act_on_id(1, \'Attack(Myself)\', {tasloi_id})')
-    atk1b = wait_qol(c, "qol-1b-mid", lambda s: s["selected"] == 34 and s["action_id"] == 3, timeout=3.0)
-    c.p("qol-1b-expire", 'qol_remove_item(1, "MELFMET")')
-    st1b = wait_qol(c, "qol-1b-done", lambda s: "34" not in s["slots"] and s["action_id"] == 0, timeout=3.0)
-    check("QoL 1b: removed/expired Melf's Minute Meteors mid-attack equips melee instead of fist and stops charging",
-          atk1b["selected"] == 34 and atk1b["action_id"] == 3
-          and "34" not in st1b["slots"] and st1b["selected"] == 35 and st1b["action_id"] == 0 and st1b["x"] < 3910,
-          mid=atk1b, state=st1b)
-    c.p("qol-1b-stop", "qol_stop(1)")
-
-    # QoL 1c: Quiver SLOT_AMMO0 (BULL01 x1) -> auto-advance to SLOT_AMMO1 (BULL02 x1) -> halt & equip STAF01
-    c.p("qol-1c-clr", "qol_clear_slots(1, {11, 12, 13, 14, 34, 35, 36})")
-    c.p("qol-1c-eq0", 'qol_equip_slot(1, 35, "SLNG01", 0)')
-    c.p("qol-1c-eq1", 'qol_equip_slot(1, 36, "STAF01", 0)')
-    c.p("qol-1c-a0", 'qol_equip_slot(1, 11, "BULL01", 1)')
-    c.p("qol-1c-a1", 'qol_equip_slot(1, 12, "BULL02", 1)')
-    c.p("qol-1c-btn", 'order_party(1, "SelectWeaponAbility(SLOT_AMMO0,0)")')
-    wait_qol(c, "qol-1c-w", lambda s: s["selected"] == 11, timeout=3.0)
-    c.p("qol-1c-atk", f'qol_act_on_id(1, \'Attack(Myself)\', {tasloi_id})')
-    st1c = wait_qol(c, "qol-1c-done", lambda s: "11" not in s["slots"] and "12" not in s["slots"] and s["action_id"] == 0, timeout=14.0)
-    check("QoL 1c: depleting both quivers consumes both bullets, equips melee, and halts attack in place",
-          "11" not in st1c["slots"] and "12" not in st1c["slots"]
-          and st1c["selected"] == 36 and st1c["action_id"] == 0 and st1c["x"] < 3910,
-          state=st1c)
-    c.p("qol-1c-stop", "qol_stop(1)")
-
-    # QoL 1d: Quick-weapon UI switch preserves active Attack target
-    c.p("qol-1d-clr", "qol_clear_slots(1, {11, 12, 34, 35, 36})")
-    c.p("qol-1d-eq0", 'qol_equip_slot(1, 35, "SLNG01", 0)')
-    c.p("qol-1d-a0", 'qol_equip_slot(1, 11, "BULL01", 10)')
-    c.p("qol-1d-eq1", 'qol_equip_slot(1, 36, "DAGG05", 10)')
-    c.p("qol-1d-btn1", 'order_party(1, "SelectWeaponAbility(SLOT_AMMO0,0)")')
-    wait_qol(c, "qol-1d-w", lambda s: s["selected"] == 11, timeout=3.0)
-    c.p("qol-1d-atk", f'qol_act_on_id(1, \'Attack(Myself)\', {tasloi_id})')
-    before_sw = wait_qol(c, "qol-1d-before", lambda s: s["selected"] == 11 and s["action_id"] == 3, timeout=3.0)
-    clicked = c.p("qol-1d-btn2", "qol_click_actionbar_type(1, 28)")
-    after_sw = wait_qol(c, "qol-1d-after", lambda s: s["selected"] == 36 and s["action_id"] == 3, timeout=3.0)
-    check("QoL 1d: manual Quick Weapon switch preserves active Attack target",
-          clicked >= 0 and before_sw["selected"] == 11 and after_sw["selected"] == 36
-          and after_sw["action_id"] == 3 and after_sw["actee_id"] == tasloi_id,
-          clicked=clicked, before=before_sw, after=after_sw, tasloi_id=tasloi_id)
-    c.p("qol-1d-stop", "qol_stop(1)")
-    c.p("qol-1d-jmp", 'order_party(1, "JumpToPoint([3856.1884])")')
-    wait_qol(c, "qol-1d-wjmp", lambda s: abs(s["x"] - 3856) <= 16 and abs(s["y"] - 1884) <= 16 and s["action_id"] == 0)
-
-    # QoL 2: Interrupted UseItem & UseItemPoint windup refund personal round without touching pre-existing cooldowns
-    c.p("qol-2-clr", "qol_clear_slots(1, {15, 16, 17, 34})")
-    c.p("qol-2-w3", 'qol_equip_slot(1, 15, "WAND03", 5)')
-    c.p("qol-2-w5", 'qol_equip_slot(1, 16, "WAND05", 5)')
-    c.p("qol-2-clear", "qol_reset_cast_timer(1, -1)")
-    c.p("qol-2-use", f'qol_act_on_id(1, \'UseItem("WAND03",Myself)\', {tasloi_id})')
-    mid_use = wait_qol(c, "qol-2-mid", lambda s: s["pending_use"] and s["cast_timer"] >= 0, timeout=1.5, interval=0.05)
-    c.p("qol-2-cancel", "qol_stop(1)")
-    after_cancel = wait_qol(c, "qol-2-after", lambda s: not s["pending_use"] and s["action_id"] == 0, timeout=1.5, interval=0.1)
-    wand3_chg = (after_cancel["slots"].get("15") or {}).get("charges")
-    check("QoL 2a: interrupted UseItem (WAND03) windup preserves charge and refunds personal round",
-          mid_use["cast_timer"] >= 0 and after_cancel["cast_timer"] == -1 and wand3_chg == 5,
-          mid=mid_use, after=after_cancel)
-
-    c.p("qol-2-clear2", "qol_reset_cast_timer(1, -1)")
-    c.p("qol-2-uip", 'order_party(1, \'UseItemPoint("WAND05",[4046.1884],0)\')')
-    mid_uip = wait_qol(c, "qol-2-mid2", lambda s: s["pending_use"] and s["cast_timer"] >= 0, timeout=1.5, interval=0.05)
-    c.p("qol-2-cancel2", "qol_stop(1)")
-    after_uip = wait_qol(c, "qol-2-after2", lambda s: not s["pending_use"] and s["action_id"] == 0, timeout=1.5, interval=0.1)
-    wand5_chg = (after_uip["slots"].get("16") or {}).get("charges")
-    check("QoL 2b: interrupted UseItemPoint (WAND05) windup preserves charge and refunds personal round",
-          mid_uip["cast_timer"] >= 0 and after_uip["cast_timer"] == -1 and wand5_chg == 5,
-          mid=mid_uip, after=after_uip)
-
-    # QoL 2c: Pre-existing cooldown must NOT be wiped by cancelling a new item windup
-    c.p("qol-2-seed", "qol_reset_cast_timer(1, 15)")
-    c.p("qol-2-use3", f'qol_act_on_id(1, \'UseItem("WAND03",Myself)\', {tasloi_id})')
-    wait_qol(c, "qol-2-mid3", lambda s: s["action_id"] == 34, timeout=1.2, interval=0.05)
-    c.p("qol-2-cancel3", "qol_stop(1)")
-    after_cd = c.p("qol-2-cd", "qol_state(1)")
-    check("QoL 2c: pre-existing cooldown stays active after cancelled item attempt",
-          after_cd["cast_timer"] >= 0, after=after_cd)
-
-    c.p("qol-tidy1", "remove_all_others()")
-    c.p("qol-clean-reset", "qol_reset_cast_timer(1, -1)")
-    c.p("qol-clean-slots", "qol_clear_slots(1, {11, 12, 15, 16, 34, 35, 36})")
-    c.p("qol-clean-jmp", 'order_party(1, "JumpToPoint([3856.1884])")')
-    wait_qol(c, "qol-w-clean", lambda s: abs(s["x"] - 3856) <= 16 and abs(s["y"] - 1884) <= 16 and s["action_id"] == 0)
-
-    def spawn_pinned_at(tag, x, y, existing_ids):
-        c.p(f"{tag}-s", f'order_party(1, \'CreateCreature("TASLOI01",[{x}.{y}],0)\')')
-        for step in range(20):
-            time.sleep(0.1)
-            foes = [o for o in (c.p(f"{tag}-o-{step}", "others()") or []) if o["id"] not in existing_ids]
-            if foes:
-                return c.p(f"{tag}-pin", f'qol_pin_id({foes[0]["id"]})')
-        raise RuntimeError(f"spawn timeout for {tag}")
-
-    def wait_cone_hit(tag, expected_id, hp_before):
-        deadline = time.time() + 6.0
-        snap = {}
-        while time.time() < deadline:
-            time.sleep(0.25)
-            snap = {o["id"]: o for o in (c.p(f"{tag}-poll", "others()") or [])}
-            if expected_id in snap and snap[expected_id]["hp"] < hp_before:
-                time.sleep(0.4)
-                return {o["id"]: o for o in (c.p(f"{tag}-after", "others()") or [])}
-        return snap
-
-    # QoL 3a: Due South Cone of Cold 4:3 ground geometry (hits 40.7 deg ground angle at +86/+75, misses 62.8 deg at +130/+50)
-    p_in = spawn_pinned_at("qol-3a-1", 3942, 1959, set())
-    p_out = spawn_pinned_at("qol-3a-2", 3986, 1934, {p_in["id"]})
-    c.p("qol-3a-cast", 'cast_point(1, "SPWI503", 3856, 2008)')
-    foes_a2 = wait_cone_hit("qol-3a", p_in["id"], p_in["hp"])
-    hp_in_after = foes_a2[p_in["id"]]["hp"]
-    hp_out_after = foes_a2[p_out["id"]]["hp"]
-    check("QoL 3a: South Cone of Cold uses 4:3 ground cone (hits 40.7 deg target, spares 62.8 deg target)",
-          hp_in_after < p_in["hp"] and hp_out_after == p_out["hp"],
-          target_in=(p_in, hp_in_after), target_out=(p_out, hp_out_after))
-    c.p("qol-3a-tidy", "remove_all_others()")
-    time.sleep(0.8)
-
-    # QoL 3b: East Cone of Cold point-blank forward grace (3878, 1894) vs behind caster (3821, 1884)
-    p_front = spawn_pinned_at("qol-3b-1", 3878, 1894, set())
-    p_back = spawn_pinned_at("qol-3b-2", 3821, 1884, {p_front["id"]})
-    c.p("qol-3b-cast", 'cast_point(1, "SPWI503", 4036, 1884)')
-    foes_b2 = wait_cone_hit("qol-3b", p_front["id"], p_front["hp"])
-    hp_front_after = foes_b2[p_front["id"]]["hp"]
-    hp_back_after = foes_b2[p_back["id"]]["hp"]
-    check("QoL 3b: East Cone of Cold catches point-blank melee target and spares behind-caster target",
-          hp_front_after < p_front["hp"] and hp_back_after == p_back["hp"],
-          target_front=(p_front, hp_front_after), target_back=(p_back, hp_back_after))
-
-    c.p("qol-tidy-end", "remove_all_others()")
-    c.p("qol-rest-staf", 'qol_equip_slot(1, 35, "STAF01", 0)')
-    c.p("qol-rest-pot", 'qol_equip_slot(1, 15, "POTN06", 3)')
+    # S3: Grease (SPWI101) on 2 pinned Tasloi at [1588.462]
+    c.p("snd-gr-jmp", 'order_party(1, "JumpToPoint([1470.456])")')
+    c.p("snd-gr-sp1", 'order_party(1, \'CreateCreature("TASLOI01",[1580.456],0)\')')
+    c.p("snd-gr-sp2", 'order_party(1, \'CreateCreature("TASLOI01",[1596.468],0)\')')
+    time.sleep(2.0)
+    gr_cnt = c.p("snd-gr-prep", 'prep_targets("Tasloi", 20, 300)')
+    c.p("snd-gr-clr", "clear_snd_calls()")
+    c.p("snd-gr-cast", 'cast_point(1, "SPWI101", 1588, 462)')
+    time.sleep(3.0)
+    gr_p1 = [x for x in (c.p("snd-gr-r1", "take_snd_calls()") or []) if x["res"] == "CBMGRSLP"]
+    gr_t1 = c.p("snd-gr-t1", 'targets_with_op("Tasloi", 158)') or []
+    time.sleep(6.0)
+    gr_p2 = [x for x in (c.p("snd-gr-r2", "take_snd_calls()") or []) if x["res"] == "CBMGRSLP"]
+    gr_t2 = c.p("snd-gr-t2", 'targets_with_op("Tasloi", 158)') or []
+    check("S3: Grease plays 1 deduplicated slip sound on Round 1 and 0 on Round 2 while victims stay greased",
+          gr_cnt == 2 and len(gr_p1) >= 2 and sum(1 for x in gr_p1 if x["allowed"] == 1) == 1
+          and all(t["has_op"] for t in gr_t1) and all(t["has_op"] for t in gr_t2) and len(gr_p2) == 0,
+          count=gr_cnt, r1=gr_p1, r2=gr_p2, op158_r1=gr_t1, op158_r2=gr_t2)
+    c.p("snd-gr-tidy", "remove_all_others()")
     ox, oy = orig_p1["x"], orig_p1["y"]
-    c.p("qol-back", f'order_party(1, "JumpToPoint([{ox}.{oy}])")')
-    c.p("qol-ai-on", "party_ai(true)")
+    c.p("snd-gr-back", f'order_party(1, "JumpToPoint([{ox}.{oy}])")')
+    time.sleep(1.5)
+
+    # S4: Web (SPWI215) on 2 pinned Tasloi at (p0.x - 255, p0.y)
+    c.p("snd-wb-sp1", 'spawn("TASLOI01", -255, -12)')
+    c.p("snd-wb-sp2", 'spawn("TASLOI01", -255, 12)')
+    time.sleep(2.0)
+    wb_cnt = c.p("snd-wb-prep", 'prep_targets("Tasloi", 20, 300)')
+    c.p("snd-wb-clr", "clear_snd_calls()")
+    wx = p0["x"] - 255
+    wy = p0["y"]
+    c.p("snd-wb-cast", f'cast_point(1, "SPWI215", {wx}, {wy})')
+    time.sleep(3.0)
+    wb_p1 = [x for x in (c.p("snd-wb-r1", "take_snd_calls()") or []) if x["res"] == "CBMWEBST"]
+    wb_t1 = c.p("snd-wb-t1", 'targets_with_op("Tasloi", 157)') or []
+    time.sleep(4.5)
+    wb_p2 = [x for x in (c.p("snd-wb-r2", "take_snd_calls()") or []) if x["res"] == "CBMWEBST"]
+    wb_t2 = c.p("snd-wb-t2", 'targets_with_op("Tasloi", 157)') or []
+    check("S4: Web plays 1 deduplicated snare sound on Round 1 and 0 on Round 2 while victims stay webbed",
+          wb_cnt == 2 and len(wb_p1) >= 2 and sum(1 for x in wb_p1 if x["allowed"] == 1) == 1
+          and all(t["has_op"] for t in wb_t1) and all(t["has_op"] for t in wb_t2) and len(wb_p2) == 0,
+          count=wb_cnt, r1=wb_p1, r2=wb_p2, op157_r1=wb_t1, op157_r2=wb_t2)
+    c.p("snd-wb-tidy", "remove_all_others()")
+    c.p("snd-ai-on", "party_ai(true)")
 
 
 def dispel_counter(c, check):

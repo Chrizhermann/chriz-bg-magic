@@ -1,0 +1,13 @@
+// Simultaneous op174 and buff-expiry sound deduplication (lua/M_CBMSND.lua, eeex/CBMSND.db).
+// Needs EEex; without it, leveled WAVs and transition-only Grease/Web sounds still install cleanly.
+DEFINE_ACTION_FUNCTION cbmagic_sound
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
+    COPY ~chriz-bg-magic/lua/M_CBMSND.lua~ ~override/M_CBMSND.lua~
+    ACTION_IF DIRECTORY_EXISTS ~EEex_scripts/extra_pattern_dbs~ BEGIN
+      COPY ~chriz-bg-magic/eeex/CBMSND.db~ ~EEex_scripts/extra_pattern_dbs/CBMSND.db~
+    END
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: without EEex simultaneous spell-sound deduplication is inactive.~
+  END
+END

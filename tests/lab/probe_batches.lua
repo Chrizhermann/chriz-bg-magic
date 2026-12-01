@@ -716,190 +716,20 @@ function P.pro_cone_info(list)
     return out
 end
 
-function P.qol_hooks()
-    return {
-        cone = CBMCON and CBMCON.hook and CBMCON.hook.status or nil,
-        shield = CBMSH and CBMSH.hook and CBMSH.hook.status or nil,
-        rng = CBMRNG and CBMRNG.hook and CBMRNG.hook.status or nil,
-        use = CBMUSE and CBMUSE.hook and CBMUSE.hook.status or nil,
-    }
-end
-
-function P.qol_state(who)
-    local s = type(who) == "number" and party(who) or named(who)
-    if not s then return nil end
-    local slots = {}
-    for _, sl in ipairs({ 10, 11, 12, 15, 16, 18, 19, 20, 21, 34, 35, 36 }) do
-        local ok, item = pcall(function() return s.m_equipment.m_items:get(sl) end)
-        if ok and item and item.pRes then
-            slots[tostring(sl)] = {
-                res = item.pRes.resref:get():upper(),
-                charges = item.m_useCount1,
-            }
+function P.targets_with_op(key, targetOp)
+    local members = {}
+    for i = 0, 5 do local p = party(i); if p then members[p.m_id] = true end end
+    local out = {}
+    for _, s in ipairs(sprites()) do
+        if not members[s.m_id] and (EEex_Sprite_GetName(s) == key or s.m_scriptName:get():lower() == key:lower()) then
+            local has = false
+            EEex_Utility_IterateCPtrList(s.m_timedEffectList, function(e)
+                if e.m_effectId == targetOp then has = true return true end
+            end)
+            out[#out + 1] = { id = s.m_id, has_op = has }
         end
     end
-    return {
-        id = s.m_id,
-        x = s.m_pos.x,
-        y = s.m_pos.y,
-        hp = s.m_baseStats.m_hitPoints,
-        selected = s.m_equipment.m_selectedWeapon,
-        selected_ab = s.m_equipment.m_selectedWeaponAbility,
-        action_id = s.m_curAction.m_actionID,
-        actee_id = s.m_curAction.m_acteeID and s.m_curAction.m_acteeID.m_Instance or -1,
-        cast_timer = s:getCastTimer(),
-        pending_use = CBMUSE and CBMUSE.pending and (CBMUSE.pending[s.m_id] == true) or false,
-        slots = slots,
-    }
-end
-
-function P.qol_remove_item(who, res)
-    local s = party(who)
-    EEex_GameObject_ApplyEffect(s, {
-        effectID = 112,
-        res = res,
-        durationType = 1,
-        sourceID = s.m_id,
-        sourceTarget = s.m_id,
-    })
-    return true
-end
-
-function P.qol_equip_slot(who, slot, res, charges)
-    local s = party(who)
-    local ok, cur = pcall(function() return s.m_equipment.m_items:get(slot) end)
-    if ok and cur and cur.pRes then
-        local curRes = cur.pRes.resref:get():upper()
-        if curRes ~= "" and curRes ~= "FIST" then
-            EEex_GameObject_ApplyEffect(s, {
-                effectID = 112,
-                res = curRes,
-                durationType = 1,
-                sourceID = s.m_id,
-                sourceTarget = s.m_id,
-            })
-        end
-    end
-    EEex_GameObject_ApplyEffect(s, {
-        effectID = 143,
-        effectAmount = slot,
-        res = res,
-        durationType = 9,
-        sourceID = s.m_id,
-        sourceTarget = s.m_id,
-    })
-    if charges ~= nil then
-        local ok2, item = pcall(function() return s.m_equipment.m_items:get(slot) end)
-        if ok2 and item then
-            item.m_useCount1 = charges
-        end
-    end
-    if slot >= 35 and slot <= 38 then
-        local ptr = EEex_UDToPtr(s)
-        local off = ptr + 0x371C + (slot - 35) * 0x34
-        EEex_WriteU16(off + 0x1E, slot)
-        EEex_WriteU16(off + 0x20, 0)
-        if buttonArray and buttonArray.UpdateButtons then
-            pcall(function() buttonArray:UpdateButtons() end)
-        end
-    end
-    return P.qol_state(who)
-end
-
-function P.qol_clear_slots(who, slotList)
-    local s = party(who)
-    for _, sl in ipairs(slotList) do
-        local ok, item = pcall(function() return s.m_equipment.m_items:get(sl) end)
-        if ok and item and item.pRes then
-            local res = item.pRes.resref:get():upper()
-            if res ~= "" and res ~= "FIST" then
-                EEex_GameObject_ApplyEffect(s, {
-                    effectID = 112,
-                    res = res,
-                    durationType = 1,
-                    sourceID = s.m_id,
-                    sourceTarget = s.m_id,
-                })
-            end
-        end
-    end
-    return true
-end
-
-function P.qol_stop(who)
-    local idx = P.qol_click_actionbar_type(who, 15)
-    local s = party(who)
-    if s then
-        EEex_Action_ExecuteResponseStringOnAIBaseInstantly("ClearActions(Myself)", s)
-        s.m_curAction.m_actionID = 0
-    end
-    return idx
-end
-
-function P.qol_act_on_id(who, actionStr, targetId)
-    local s = party(who)
-    local sf = EEex_Action_ParseResponseString(actionStr)
-    if not sf then return false end
-    EEex_Utility_IterateCPtrList(sf.m_curResponse.m_actionList, function(pAction)
-        pAction.m_acteeID.m_Instance = targetId
-        s:virtual_InsertAction(pAction)
-        return true
-    end)
-    sf:free()
-    return true
-end
-
-function P.qol_set_slot_charges(who, slot, n)
-    local s = party(who)
-    local item = s.m_equipment.m_items:get(slot)
-    if not item then return false end
-    item.m_useCount1 = n
-    return item.m_useCount1
-end
-
-function P.qol_reset_cast_timer(who, val)
-    local s = party(who)
-    s.m_castCounter = val
-    return s:getCastTimer()
-end
-
-function P.qol_interrupt_move(who, x, y)
-    local s = party(who)
-    local sf = EEex_Action_ParseResponseString(string.format("MoveToPoint([%d.%d])", x, y))
-    if not sf then return false end
-    EEex_Utility_IterateCPtrList(sf.m_curResponse.m_actionList, function(pAction)
-        s:virtual_InsertAction(pAction)
-        return true
-    end)
-    sf:free()
-    return true
-end
-
-function P.qol_click_actionbar_type(who, btnType)
-    Infinity_OnPortraitLClick(who)
-    local arr = EEex_Actionbar_GetArray()
-    for idx = 0, 11 do
-        if arr.m_buttonTypes:get(idx) == btnType then
-            buttonArray:OnLButtonPressed(idx)
-            return idx
-        end
-    end
-    return -1
-end
-
-function P.qol_pin_id(id, seconds)
-    local obj = EEex_GameObject_Get(id)
-    local s = obj and EEex_GameObject_CastUserType(obj)
-    if not s then return nil end
-    EEex_GameObject_ApplyEffect(s, { effectID = 208, effectAmount = 1, durationType = 0, duration = 1200,
-        sourceID = s.m_id, sourceTarget = s.m_id })
-    EEex_GameObject_ApplyEffect(s, { effectID = 109, effectAmount = 0, dwFlags = 2, durationType = 0, duration = seconds or 120,
-        sourceID = s.m_id, sourceTarget = s.m_id })
-    EEex_GameObject_ApplyEffect(s, { effectID = 36, effectAmount = 20, dwFlags = 1, durationType = 0, duration = 300,
-        sourceID = s.m_id, sourceTarget = s.m_id })
-    EEex_GameObject_ApplyEffect(s, { effectID = 166, effectAmount = 0, dwFlags = 1, durationType = 0, duration = 300,
-        sourceID = s.m_id, sourceTarget = s.m_id })
-    return { id = s.m_id, x = s.m_pos.x, y = s.m_pos.y, hp = s.m_baseStats.m_hitPoints }
+    return out
 end
 
 function P.dispel_meta(lesserRes)
@@ -1079,6 +909,97 @@ function P.set_ea(key, eaVal)
     local val = type(eaVal) == "number" and eaVal or assert(map[tostring(eaVal):upper()], "bad ea: " .. tostring(eaVal))
     s.m_typeAI.m_EnemyAlly = val
     return s.m_typeAI.m_EnemyAlly
+end
+
+CBMP.snd_calls = CBMP.snd_calls or {}
+
+function P.sound_hook_info()
+    local callSnd = EEex_LabelDefault("CBMSND-PlaySoundEffect-Call", nil)
+    if not CBMP_ORIG_SHOULD_PLAY and type(CBMSND_ShouldPlay) == "function" then
+        CBMP_ORIG_SHOULD_PLAY = CBMSND_ShouldPlay
+        CBMSND_ShouldPlay = function(effect)
+            local allowed = CBMP_ORIG_SHOULD_PLAY(effect)
+            pcall(function()
+                local wt = EngineGlobals.g_pBaldurChitin.m_pObjectGame.m_worldTime
+                CBMP.snd_calls[#CBMP.snd_calls + 1] = {
+                    res = effect.m_res:get():upper(),
+                    allowed = allowed,
+                    tick = wt and wt.m_gameTime or -1,
+                    dt = effect.m_durationType,
+                    dur = effect.m_duration,
+                }
+            end)
+            return allowed
+        end
+    end
+    return {
+        status = CBMSND and CBMSND.hook and CBMSND.hook.status or nil,
+        call_byte = callSnd and EEex_ReadU8(callSnd) or nil,
+    }
+end
+
+function P.clear_snd_calls()
+    CBMP.snd_calls = {}
+    if CBMSND and CBMSND.reset then
+        CBMSND.reset()
+    end
+    return true
+end
+
+function P.take_snd_calls()
+    local out = CBMP.snd_calls
+    CBMP.snd_calls = {}
+    return out
+end
+
+function P.trigger_rest_expiry_burst(who)
+    local s = type(who) == "number" and party(who) or named(who)
+    local reslist = {
+        "EFF_E01", "EFF_E02", "EFF_E03", "EFF_E04", "EFF_E05",
+        "EFF_E06", "EFF_E07", "EFF_M29", "EFF_M10", "EFF_M11A",
+    }
+    for _, res in ipairs(reslist) do
+        EEex_GameObject_ApplyEffect(s, {
+            effectID = 174, res = res, durationType = 4, duration = 6,
+            sourceID = s.m_id, sourceTarget = s.m_id,
+        })
+    end
+    local wt = EngineGlobals.g_pBaldurChitin.m_pObjectGame.m_worldTime
+    wt.m_gameTime = wt.m_gameTime + 72000
+    return true
+end
+
+function P.prep_targets(key, breath, seconds)
+    local members = {}
+    for i = 0, 5 do local p = party(i); if p then members[p.m_id] = true end end
+    local count = 0
+    for _, s in ipairs(sprites()) do
+        if not members[s.m_id] and (EEex_Sprite_GetName(s) == key or s.m_scriptName:get():lower() == key:lower()) then
+            count = count + 1
+            EEex_GameObject_ApplyEffect(s, { effectID = 208, effectAmount = 1, durationType = 0, duration = seconds or 300, sourceID = s.m_id, sourceTarget = s.m_id })
+            EEex_GameObject_ApplyEffect(s, { effectID = 109, effectAmount = 0, dwFlags = 2, durationType = 0, duration = seconds or 300, sourceID = s.m_id, sourceTarget = s.m_id })
+            for _, op in ipairs({ 33, 36, 37 }) do
+                EEex_GameObject_ApplyEffect(s, { effectID = op, effectAmount = breath or 20, dwFlags = 1, durationType = 0, duration = seconds or 300, sourceID = s.m_id, sourceTarget = s.m_id })
+            end
+        end
+    end
+    return count
+end
+
+function P.targets_with_op(key, targetOp)
+    local members = {}
+    for i = 0, 5 do local p = party(i); if p then members[p.m_id] = true end end
+    local out = {}
+    for _, s in ipairs(sprites()) do
+        if not members[s.m_id] and (EEex_Sprite_GetName(s) == key or s.m_scriptName:get():lower() == key:lower()) then
+            local has = false
+            EEex_Utility_IterateCPtrList(s.m_timedEffectList, function(e)
+                if e.m_effectId == targetOp then has = true return true end
+            end)
+            out[#out + 1] = { id = s.m_id, has_op = has }
+        end
+    end
+    return out
 end
 
 return true

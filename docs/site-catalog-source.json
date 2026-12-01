@@ -273,6 +273,13 @@
       "tags": [
         "eeex"
       ]
+    },
+    {
+      "title": "Leveled Spell Audio & Rest Buff-Expiry Coalescing",
+      "summary": "Continuous ground-hazard loops on Grease, Web, and Entangle are silenced in favor of brief cast and transition-only slip or snare cues, severely overdriven spell and buff-expiry sounds are leveled below clipping, and EEex merges simultaneous combat sound bursts or mass buff expirations during rest and travel into a single chime.",
+      "tags": [
+        "eeex"
+      ]
     }
   ],
   "internalResrefs": [

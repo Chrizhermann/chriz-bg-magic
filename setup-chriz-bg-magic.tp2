@@ -15,6 +15,7 @@ ALWAYS
   INCLUDE ~chriz-bg-magic/lib/cbmagic_useitem.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_spell_shield.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_dispel.tpa~
+  INCLUDE ~chriz-bg-magic/lib/cbmagic_sound.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_iwd.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_live.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_player1.tpa~
@@ -72,6 +73,7 @@ ACTION_IF (cbm_ini_item_round_cancel_refund != 0) BEGIN
   LAF cbmagic_item_aura_refund END
 END
 LAF cbmagic_spell_shield END
+LAF cbmagic_sound END
 LAF cbmagic_bonus END
 LAF cbmagic_dispel_runtime END
 LAF cbmagic_lesser_breach_stores END
