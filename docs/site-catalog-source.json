@@ -1,10 +1,10 @@
 {
   "mod": {
     "name": "Chriz BG Magic",
-    "version": "0.2.3",
+    "version": "0.2.4",
     "targetGames": "BG2:EE & EET 2.7.3.0 (EEex v1.3.1 recommended)",
     "repoUrl": "https://github.com/Chrizhermann/chriz-bg-magic",
-    "releaseUrl": "https://github.com/Chrizhermann/chriz-bg-magic/releases/tag/v0.2.3"
+    "releaseUrl": "https://github.com/Chrizhermann/chriz-bg-magic/releases/tag/v0.2.4"
   },
   "bonusTypes": [
     {
@@ -203,7 +203,7 @@
       ],
       "summary": "Sleeping and unconscious foes wake when hit, area blasts use Save vs. Breath and bypass Mirror Image, clones lose quick-slot abuse, and shapeshifting forms match their real stats.",
       "bullets": [
-        "Taking damage wakes sleeping or unconscious targets hit by Sleep, Color Spray, Power Word: Sleep, Command, Greater Command, Stinking Cloud, or Emotion/Symbol: Hopelessness.",
+        "Taking damage wakes sleeping or unconscious targets hit by Sleep, Color Spray, Power Word: Sleep, Stinking Cloud, or Emotion/Symbol: Hopelessness.",
         "Fireball, Cone of Cold, Sunfire, and Skull Trap (capped at 12d6) roll Save vs. Breath and hit through Mirror Image; Project Image and Simulacrum cannot use quick-slot items, while Simulacrum keeps level-appropriate class abilities and HLAs (with EEex).",
         "Polymorph Self (Hill Giant, Ogre Mage, Spider, Mustard Jelly, Hell Hound, Rat) and Shapechange (Mind Flayer, Iron Golem, Giant Troll, Marilith, Greater Basilisk, Invisible Stalker) replace buggy vanilla stats with each creature's full combat attacks, resistances, and clear spellcasting rules."
       ],
@@ -2059,10 +2059,11 @@
       "source": "defs:sppr303",
       "origin": "modified",
       "tags": [
-        "dispel-protection"
+        "dispel-protection",
+        "eeex"
       ],
-      "summary": "Absorbed once by Dispelling Screen, removes conjured spell weapons, and destroys summoned Nishruu and Hakeashar.",
-      "changeType": "fix"
+      "summary": "Absorbed by Dispelling Screen (3-second linger), rolls once per active buff or debuff group (50% +/- 5% per level, 10%-90%, with EEex), removes conjured spell weapons, and destroys summoned Nishruu and Hakeashar.",
+      "changeType": "rework"
     },
     {
       "slug": "divine-glyph-of-warding",
