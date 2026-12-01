@@ -2,6 +2,13 @@
 
 ## [0.2.5] - 2026-12-02
 
+- **Ranged & Summoned Weapon Depletion Safety + Quick Weapon Target Retention (`cbmagic_ranged_safety`, `M_CBMRNG.lua` + `CBMRNG.db`, INI `ranged_weapon_safety`):**
+  - Prevents ranged attackers from charging into melee when summoned ranged weapons (e.g., *Melf's Minute Meteors*, *Energy Blades*) or quiver stacks run out or expire (`op112` / `op123` / `CheckIfUsedUp`), auto-switching to a backup quiver or usable ranged weapon and otherwise equipping a melee weapon instead of bare fists while halting the active `Attack` order.
+  - Preserves the current attack target when switching weapons via a Quick Weapon button.
+- **Interrupted Item Windup Personal-Round Refund (`cbmagic_item_aura_refund`, `M_CBMUSE.lua` + `CBMUSE.db`, INI `item_round_cancel_refund`):**
+  - Refunds the 6-second personal action aura (`m_castCounter = -1`) when a wand, scroll, potion, or activated item (`UseItem` / `UseItemPoint`) is cancelled or interrupted before projectile delivery, without clearing pre-existing cooldowns.
+- **4:3 Isometric Cone Hit & AoE Template Geometry (`cbmagic_cone_aoe`, `M_CBMCON.lua` + `CBMCON.db`, INI `cone_aoe_templates`):**
+  - Aligns both `CProjectileArea::AreaEffect` cone/reflex hit checks and `CInfinity::RenderAOE` overlays to true `4:3` isometric ground space anchored on the caster with a `24 px` close-range forward grace area (`docs/evidence/2026-12-02-engine-qol-lab.md`).
 - **Spell Audio Leveling, Grease/Web/Entangle Loop Fix & Rest/Travel Coalescing (`cbmagic_sound`, `M_CBMSND.lua`):**
   - Silenced the hardcoded continuous 100%-ambient ground-area loops (`ARE_M01`, `EFF_M31B`, `ARE_M03`, `EFF_M19`, `ARE_P01`) on *Grease*, *Web*, and *Entangle*, and replaced *Grease* (`SPWI101`) and *Web* (`SPWI215`) per-round repeat sounds with normalized one-time deployment cues (`CBMGRFIR`/`CBMGRHIT`, `TRA_47`/`CBMWEBHT`) and transition-only victim slip/snare cues (`CBHGRSL`/`CBMGRSLP`, `CBHWEBS`/`CBMWEBST` via `CBM_GREASED`/`CBM_WEBBED`).
   - Re-leveled 18 severely clipping/overdriven spell and buff-expiry `.wav` files (`Peak <= -6.0 dBFS`, zero sample clipping).
