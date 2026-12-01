@@ -192,6 +192,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -208,6 +228,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -427,6 +467,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -443,6 +503,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -662,6 +742,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -678,6 +778,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -897,6 +1017,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -913,6 +1053,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -1132,6 +1292,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -1148,6 +1328,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -1367,6 +1567,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -1383,6 +1603,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -1602,6 +1842,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -1618,6 +1878,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -1837,6 +2117,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -1853,6 +2153,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -2072,6 +2392,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -2088,6 +2428,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -2307,6 +2667,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -2323,6 +2703,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -2542,6 +2942,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -2558,6 +2978,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -2777,6 +3217,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -2793,6 +3253,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -3012,6 +3492,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -3028,6 +3528,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -3247,6 +3767,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -3263,6 +3803,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -3482,6 +4042,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -3498,6 +4078,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -3717,6 +4317,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -3733,6 +4353,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -3952,6 +4592,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -3968,6 +4628,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -4187,6 +4867,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -4203,6 +4903,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -4422,6 +5142,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -4438,6 +5178,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,
@@ -4657,6 +5417,26 @@
      "special": 0
     },
     {
+     "opcode": 326,
+     "target": 2,
+     "power": 1,
+     "p1": {
+      "state": "CBM_GREASED"
+     },
+     "p2": 111,
+     "timing": 1,
+     "dispel": 1,
+     "duration": 0,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "CBHGRSL",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 0
+    },
+    {
      "opcode": 321,
      "target": 2,
      "power": 1,
@@ -4673,6 +5453,26 @@
      "save": 2,
      "bonus": 2,
      "special": 0
+    },
+    {
+     "opcode": 328,
+     "target": 2,
+     "power": 1,
+     "p1": 1,
+     "p2": {
+      "state": "CBM_GREASED"
+     },
+     "timing": 0,
+     "dispel": 1,
+     "duration": 8,
+     "prob1": 100,
+     "prob2": 0,
+     "resource": "",
+     "dice": 0,
+     "sides": 0,
+     "save": 2,
+     "bonus": 2,
+     "special": 1
     },
     {
      "opcode": 158,

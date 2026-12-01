@@ -39,11 +39,13 @@ BEGIN
   LAF cbmagic_state_value STR_VAR symbol = ~CANNOT_TURN_INVISIBLE~ RET cbm_state_CANNOT_TURN_INVISIBLE = state END
   LAF cbmagic_state_value STR_VAR symbol = ~CBM_BONUS_TYPED~ RET cbm_state_CBM_BONUS_TYPED = state END
   LAF cbmagic_state_value STR_VAR symbol = ~CBM_DISPEL_SCREEN~ RET cbm_state_CBM_DISPEL_SCREEN = state END
+  LAF cbmagic_state_value STR_VAR symbol = ~CBM_GREASED~ RET cbm_state_CBM_GREASED = state END
   LAF cbmagic_state_value STR_VAR symbol = ~CBM_P1_NET~ RET cbm_state_CBM_P1_NET = state END
   LAF cbmagic_state_value STR_VAR symbol = ~CBM_P1_OUT~ RET cbm_state_CBM_P1_OUT = state END
   LAF cbmagic_state_value STR_VAR symbol = ~CBM_P1_PRISON~ RET cbm_state_CBM_P1_PRISON = state END
   LAF cbmagic_state_value STR_VAR symbol = ~CBM_P1_STATUE~ RET cbm_state_CBM_P1_STATUE = state END
   LAF cbmagic_state_value STR_VAR symbol = ~CBM_STR_FLOOR~ RET cbm_state_CBM_STR_FLOOR = state END
+  LAF cbmagic_state_value STR_VAR symbol = ~CBM_WEBBED~ RET cbm_state_CBM_WEBBED = state END
   LAF cbmagic_state_value STR_VAR symbol = ~CHARM_IMMUNITY~ RET cbm_state_CHARM_IMMUNITY = state END
   LAF cbmagic_state_value STR_VAR symbol = ~CONFUSION_IMMUNITY~ RET cbm_state_CONFUSION_IMMUNITY = state END
   LAF cbmagic_state_value STR_VAR symbol = ~DEATH_IMMUNITY~ RET cbm_state_DEATH_IMMUNITY = state END
@@ -609,6 +611,7 @@ BEGIN
   COPY ~chriz-bg-magic/res/cbhcstn.spl~ ~override/cbhcstn.spl~
   COPY ~chriz-bg-magic/res/cbhdsrm.spl~ ~override/cbhdsrm.spl~
   COPY ~chriz-bg-magic/res/cbhfsin.spl~ ~override/cbhfsin.spl~
+  COPY ~chriz-bg-magic/res/cbhgrsl.spl~ ~override/cbhgrsl.spl~
   COPY ~chriz-bg-magic/res/cbhhumr.spl~ ~override/cbhhumr.spl~
   COPY ~chriz-bg-magic/res/cbhhumw.eff~ ~override/cbhhumw.eff~
   COPY ~chriz-bg-magic/res/cbhhumw.spl~ ~override/cbhhumw.spl~
@@ -625,6 +628,7 @@ BEGIN
     WRITE_LONG 0xce cbm_state_DEATH_IMMUNITY
   COPY ~chriz-bg-magic/res/cbht40.itm~ ~override/cbht40.itm~
   COPY ~chriz-bg-magic/res/cbht70.itm~ ~override/cbht70.itm~
+  COPY ~chriz-bg-magic/res/cbhwebs.spl~ ~override/cbhwebs.spl~
   COPY ~chriz-bg-magic/res/cbhwsty1.spl~ ~override/cbhwsty1.spl~
   COPY ~chriz-bg-magic/res/cbm412a.eff~ ~override/cbm412a.eff~
   COPY ~chriz-bg-magic/res/cbm412b.eff~ ~override/cbm412b.eff~
@@ -2854,25 +2858,65 @@ BEGIN
     WRITE_LONG 0x50 12154
     PATCH_IF cbm_english BEGIN SAY 0x50 @70053 END
     WRITE_SHORT 0x98 cbm_proj_cbmgr01
+    WRITE_LONG 0x516 cbm_state_CBM_GREASED
+    WRITE_LONG 0x57a cbm_state_CBM_GREASED
     WRITE_SHORT 0xc0 cbm_proj_cbmgr02
+    WRITE_LONG 0x7b6 cbm_state_CBM_GREASED
+    WRITE_LONG 0x81a cbm_state_CBM_GREASED
     WRITE_SHORT 0xe8 cbm_proj_cbmgr03
+    WRITE_LONG 0xa56 cbm_state_CBM_GREASED
+    WRITE_LONG 0xaba cbm_state_CBM_GREASED
     WRITE_SHORT 0x110 cbm_proj_cbmgr04
+    WRITE_LONG 0xcf6 cbm_state_CBM_GREASED
+    WRITE_LONG 0xd5a cbm_state_CBM_GREASED
     WRITE_SHORT 0x138 cbm_proj_cbmgr05
+    WRITE_LONG 0xf96 cbm_state_CBM_GREASED
+    WRITE_LONG 0xffa cbm_state_CBM_GREASED
     WRITE_SHORT 0x160 cbm_proj_cbmgr06
+    WRITE_LONG 0x1236 cbm_state_CBM_GREASED
+    WRITE_LONG 0x129a cbm_state_CBM_GREASED
     WRITE_SHORT 0x188 cbm_proj_cbmgr07
+    WRITE_LONG 0x14d6 cbm_state_CBM_GREASED
+    WRITE_LONG 0x153a cbm_state_CBM_GREASED
     WRITE_SHORT 0x1b0 cbm_proj_cbmgr08
+    WRITE_LONG 0x1776 cbm_state_CBM_GREASED
+    WRITE_LONG 0x17da cbm_state_CBM_GREASED
     WRITE_SHORT 0x1d8 cbm_proj_cbmgr09
+    WRITE_LONG 0x1a16 cbm_state_CBM_GREASED
+    WRITE_LONG 0x1a7a cbm_state_CBM_GREASED
     WRITE_SHORT 0x200 cbm_proj_cbmgr10
+    WRITE_LONG 0x1cb6 cbm_state_CBM_GREASED
+    WRITE_LONG 0x1d1a cbm_state_CBM_GREASED
     WRITE_SHORT 0x228 cbm_proj_cbmgr11
+    WRITE_LONG 0x1f56 cbm_state_CBM_GREASED
+    WRITE_LONG 0x1fba cbm_state_CBM_GREASED
     WRITE_SHORT 0x250 cbm_proj_cbmgr12
+    WRITE_LONG 0x21f6 cbm_state_CBM_GREASED
+    WRITE_LONG 0x225a cbm_state_CBM_GREASED
     WRITE_SHORT 0x278 cbm_proj_cbmgr13
+    WRITE_LONG 0x2496 cbm_state_CBM_GREASED
+    WRITE_LONG 0x24fa cbm_state_CBM_GREASED
     WRITE_SHORT 0x2a0 cbm_proj_cbmgr14
+    WRITE_LONG 0x2736 cbm_state_CBM_GREASED
+    WRITE_LONG 0x279a cbm_state_CBM_GREASED
     WRITE_SHORT 0x2c8 cbm_proj_cbmgr15
+    WRITE_LONG 0x29d6 cbm_state_CBM_GREASED
+    WRITE_LONG 0x2a3a cbm_state_CBM_GREASED
     WRITE_SHORT 0x2f0 cbm_proj_cbmgr16
+    WRITE_LONG 0x2c76 cbm_state_CBM_GREASED
+    WRITE_LONG 0x2cda cbm_state_CBM_GREASED
     WRITE_SHORT 0x318 cbm_proj_cbmgr17
+    WRITE_LONG 0x2f16 cbm_state_CBM_GREASED
+    WRITE_LONG 0x2f7a cbm_state_CBM_GREASED
     WRITE_SHORT 0x340 cbm_proj_cbmgr18
+    WRITE_LONG 0x31b6 cbm_state_CBM_GREASED
+    WRITE_LONG 0x321a cbm_state_CBM_GREASED
     WRITE_SHORT 0x368 cbm_proj_cbmgr19
+    WRITE_LONG 0x3456 cbm_state_CBM_GREASED
+    WRITE_LONG 0x34ba cbm_state_CBM_GREASED
     WRITE_SHORT 0x390 cbm_proj_cbmgr20
+    WRITE_LONG 0x36f6 cbm_state_CBM_GREASED
+    WRITE_LONG 0x375a cbm_state_CBM_GREASED
   ACTION_IF (cbm_ini_rework_wake_on_damage != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi105.spl~ ~override/spwi105.spl~
       WRITE_LONG 0x50 12191
@@ -3161,6 +3205,8 @@ BEGIN
     PATCH_IF cbm_english BEGIN SAY 0x50 @70088 END
     WRITE_LONG 0x27e cbm_state_MINOR_GLOBE
     WRITE_LONG 0x2ae cbm_state_WEB_IMMUNITY
+    WRITE_LONG 0x30e cbm_state_CBM_WEBBED
+    WRITE_LONG 0x342 cbm_state_CBM_WEBBED
   ACTION_IF (cbm_ini_rework_wake_on_damage != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi220.spl~ ~override/spwi220.spl~
       WRITE_LONG 0x50 7481

@@ -258,6 +258,7 @@ do not wake on damage.
   stays for now, although Web may be too strong in the base game. An idea on the same list,
   far off: webs that can catch fire.
 - Radius and school come later.
+- Deployment and snare sounds: Web plays its arrival sound once when cast without a continuous ground loop, and plays a brief snare sound only when a creature newly becomes caught in the web rather than repeating each round.
 
 ## Schools (`cbmagic_vanilla_find_familiar_universal`, `cbmagic_vanilla_wish_universal`, `cbmagic_vanilla_minor_sequencer_universal`, `cbmagic_vanilla_contingency_universal`, `cbmagic_vanilla_spell_sequencer_universal`, `cbmagic_vanilla_spell_trigger_universal`, `cbmagic_vanilla_chain_contingency_universal`, `cbmagic_vanilla_cloudkill_school`, `cbmagic_vanilla_death_fog_school`, `cbmagic_vanilla_web_school`, `cbmagic_vanilla_incendiary_cloud_school`)
 
@@ -297,6 +298,7 @@ slowing poison via opcode 329.
 - It lasts as its description says, 3 rounds + 1 round a level: one area per caster level
   (`cbmgr01.pro` to `cbmgr20.pro` via `ADD_PROJECTILE`, the game's `GREASE.PRO` with 4 to 23
   triggers). The base game's Grease lasts 10 rounds at every level.
+- Deployment and slip sounds: Grease plays its cast and landing splash once on arrival without a continuous ground loop, and plays a brief slip sound only when a creature newly slips rather than repeating each round.
 
 ## Stinking Cloud (`cbmagic_vanilla_stinking_cloud`)
 
@@ -867,3 +869,9 @@ that is left out for now, to be judged in play (a block could cut the way to a c
   A newcomer on the party's side asks through a global; one that has arrived answers, in sight or
   not; the newcomer then shows the game's summon limit message and leaves. Without an answer in
   three seconds it stays. Enemy summons neither ask nor answer.
+
+## Spell sound levels and simultaneous expiry (`cbmagic_sound`)
+
+- Severely overdriven and digitally clipping spell, projectile, casting, and buff-expiry sounds (including Stone to Flesh, Flesh to Stone, Chromatic Orb, Earthquake, Storm of Vengeance, Lightning Bolt, Call Lightning, Skull Trap, Vocalize, Hold Person, Doom, Silence, Fire Seeds, Remove Fear, and the shared priest casting chant and expiry chimes) are leveled cleanly to match normal spell volume without clipping.
+- The hardcoded continuous ground-area sound loops for Grease, Web, and Entangle are silenced while keeping their visual effects intact, and Grease/Web play their deployment sounds once on arrival and their slip/snare cues only when a creature newly fails into the effect.
+- With EEex installed, simultaneous identical spell sounds and simultaneous buff-expiry chimes (such as after resting, traveling between areas, or when multiple timed protections end on the same tick) are coalesced into a single clean playback instead of stacking and clipping. Without EEex, the leveled audio files and transition-only Grease/Web sounds still install cleanly.
