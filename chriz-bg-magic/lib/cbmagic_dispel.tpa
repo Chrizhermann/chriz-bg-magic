@@ -7,8 +7,26 @@ BEGIN
   OUTER_SET _group_dispel = (VARIABLE_IS_SET cbm_ini_group_dispel_system) ? cbm_ini_group_dispel_system : 1
   ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ AND (_group_dispel != 0) BEGIN
     OUTER_SET CBM_DISPEL_SCREEN_STATE = IDS_OF_SYMBOL (~splstate~ ~CBM_DISPEL_SCREEN~)
-    OUTER_SET CBM_SECTYPE_HASTE = IDS_OF_SYMBOL (~msectype~ ~cbm_Haste~)
-    OUTER_SET CBM_SECTYPE_SLOW = IDS_OF_SYMBOL (~msectype~ ~cbm_Slow~)
+    OUTER_SET CBM_SECTYPE_HASTE = (0 - 1)
+    OUTER_SET CBM_SECTYPE_SLOW = (0 - 1)
+    ACTION_IF FILE_EXISTS_IN_GAME ~MSECTYPE.2DA~ BEGIN
+      COPY_EXISTING ~MSECTYPE.2DA~ ~override~
+        READ_2DA_ENTRIES_NOW cbm_ms_rows 2
+        SET cbm_ms_base = (0 - 1)
+        FOR (r = 0; r < cbm_ms_rows; ++r) BEGIN
+          READ_2DA_ENTRY_FORMER cbm_ms_rows r 0 ms_name
+          PATCH_IF (~%ms_name%~ STRING_EQUAL_CASE ~None~) AND (cbm_ms_base < 0) BEGIN
+            SET cbm_ms_base = r
+          END ELSE PATCH_IF (cbm_ms_base >= 0) BEGIN
+            PATCH_IF (~%ms_name%~ STRING_EQUAL_CASE ~cbm_Haste~) BEGIN
+              SET CBM_SECTYPE_HASTE = (r - cbm_ms_base)
+            END ELSE PATCH_IF (~%ms_name%~ STRING_EQUAL_CASE ~cbm_Slow~) BEGIN
+              SET CBM_SECTYPE_SLOW = (r - cbm_ms_base)
+            END
+          END
+        END
+      BUT_ONLY
+    END
 
     ACTION_DEFINE_ASSOCIATIVE_ARRAY cbm_dispel_symbols BEGIN
       EMOTION_COURAGE   => WIZARD_EMOTION_COURAGE

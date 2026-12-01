@@ -253,5 +253,87 @@ return function(dispel_src)
         check(st2.breaches == 3, "breachFeedback emitted on each successful strip")
     end
 
+    -- 6. Entrypoints CBMDISP / CBMAROW / CBMLBRC register when EEex globals exist and guard m_done / ptr re-entry
+    check(CBMDISP == nil and CBMAROW == nil and CBMLBRC == nil,
+        "op402 globals stay unregistered when EEex is absent")
+    do
+        local called = 0
+        local origUt, origAp, origSt, origEg, origPtr =
+            EEex_Utility_IterateCPtrList, EEex_GameObject_ApplyEffect, EEex_Sprite_GetSpellState, EngineGlobals, EEex_UDToPtr
+        EEex_Utility_IterateCPtrList = function() end
+        EEex_GameObject_ApplyEffect = function() end
+        EEex_Sprite_GetSpellState = function() return false end
+        EngineGlobals = { g_pBaldurChitin = { m_pObjectGame = { m_worldTime = { m_gameTime = 500 } } } }
+        EEex_UDToPtr = function(t) return t._ptr end
+
+        assert((loadstring or load)(patched, "M_CBMDIS.lua"))()
+        check(type(CBMDISP) == "function" and type(CBMAROW) == "function" and type(CBMLBRC) == "function",
+            "op402 globals register when EEex globals exist")
+
+        local D2 = CBMDispel
+        local origRunDispel, origRunArrow, origRunLesser = D2.runDispel, D2.runArrow, D2.runLesserBreach
+        D2.runDispel = function() called = called + 1 return 0 end
+        D2.runArrow = function() called = called + 1 return nil end
+        D2.runLesserBreach = function() called = called + 1 return nil end
+
+        local e1 = { m_done = 0, _ptr = 1001 }
+        local e2 = { m_done = 0, _ptr = 1002 }
+        local e3 = { m_done = 0, _ptr = 1003 }
+        CBMDISP(e1, {})
+        CBMDISP(e1, {}) -- blocked by m_done ~= 0
+        CBMDISP({ m_done = 0, _ptr = 1001 }, {}) -- blocked by same-tick ptr guard
+        CBMAROW(e2, {})
+        CBMAROW(e2, {})
+        CBMLBRC(e3, {})
+        CBMLBRC(e3, {})
+
+        D2.runDispel, D2.runArrow, D2.runLesserBreach = origRunDispel, origRunArrow, origRunLesser
+        EEex_Utility_IterateCPtrList, EEex_GameObject_ApplyEffect, EEex_Sprite_GetSpellState, EngineGlobals, EEex_UDToPtr =
+            origUt, origAp, origSt, origEg, origPtr
+        CBMDISP, CBMAROW, CBMLBRC = nil, nil, nil
+        check(called == 3 and e1.m_done == 1 and e2.m_done == 1 and e3.m_done == 1,
+            "op402 entrypoints guard against multi-fire via m_done and ptr, calls=" .. tostring(called))
+    end
+
+    -- 7. Mixed-dispellability SPWI305A across distinct userdata wrappers (EEex_UDToPtr identity)
+    do
+        local origPtr = EEex_UDToPtr
+        EEex_UDToPtr = function(t) return t._ptr end
+        local backing = {
+            {
+                _ptr = 2001, m_sourceRes = "SPWI305A", m_effectId = 16, m_casterLevel = 9,
+                m_spellLevel = 3, m_secondaryType = 15, m_flags = 1, m_durationType = 4096,
+                m_duration = 50000, m_done = 0, m_sourceId = 77, m_res = "",
+            },
+            {
+                _ptr = 2002, m_sourceRes = "SPWI305A", m_effectId = 93, m_casterLevel = 9,
+                m_spellLevel = 3, m_secondaryType = 15, m_flags = 0, m_durationType = 4096,
+                m_duration = 50000, m_done = 0, m_sourceId = 77, m_res = "",
+            },
+        }
+        local wrapOps = {
+            hasSpellState = function() return false end,
+            getTimedEffects = function()
+                local wrapped = {}
+                for _, row in ipairs(backing) do
+                    wrapped[#wrapped + 1] = setmetatable({}, {
+                        __index = row,
+                        __newindex = function(_, k, v) row[k] = v end,
+                    })
+                end
+                return wrapped
+            end,
+            getWorldTime = function() return 12345 end,
+            removeResource = function() error("must not removeResource when undispellable exists") end,
+            markNewEffect = function() end,
+            displayString = function() end,
+            breachFeedback = function() end,
+        }
+        local hit = D.runArrow({ m_sourceId = 88 }, {}, wrapOps, ctx)
+        EEex_UDToPtr = origPtr
+        check(hit == "HASTE" and backing[1].m_duration == 12345 and backing[2].m_duration == 50000,
+            "mixed-dispellability SPWI305A expires op=16 across separate wrapper objects via EEex_UDToPtr")
+    end
+
     return checks
 end

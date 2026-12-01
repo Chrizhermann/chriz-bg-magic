@@ -24,7 +24,7 @@ EXTRA = HERE / "probe_batches.lua"
 WRATH = ""
 AIR, LANCE = "", ""
 GAME = Path(".")
-GROUPS = ("haste", "curse", "control", "strength", "mr", "image", "sword", "newspells", "breathless", "insects", "nature", "fiends", "sequencer", "record", "live", "bonus", "attacks", "smoke", "decided", "iwdbatch", "celestials", "celweapons", "restoration", "simulacrum", "floor", "polymorph", "shapechange", "touch", "unseen", "block_a")
+GROUPS = ("haste", "curse", "control", "strength", "mr", "image", "sword", "newspells", "breathless", "insects", "nature", "fiends", "sequencer", "record", "live", "bonus", "attacks", "smoke", "decided", "iwdbatch", "celestials", "celweapons", "restoration", "simulacrum", "floor", "polymorph", "shapechange", "touch", "unseen", "block_a", "dispel_counter")
 
 
 def lua_list(values):
@@ -2268,33 +2268,33 @@ def block_a(c, check):
     c.p("ba-a1-back", f'order_party(1, "JumpToPoint([{ox}.{oy}])")')
     time.sleep(1.5)
 
-    # A2: Dispelling Screen 2s linger against double Breach, recast cancel, and instant Pierce Shield
+    # A2: Dispelling Screen 3s linger against double Breach, recast cancel, and instant Pierce Shield
     c.p("ba-a2-stone", 'on_member(1, "SPWI408")')
     c.p("ba-a2-ds1", 'on_member(1, "SPWI510")')
     time.sleep(2.5)
     c.p("ba-a2-dbl", 'double_op146_same_tick(0, 1, "SPWI513")')
-    time.sleep(0.8)
+    time.sleep(1.5)
     mid = c.p("ba-a2-mid", "bonus_snapshot(1)")
     mid_ds = [e for e in mid["effects"] if e["src"] == "SPWI510" and e["op"] in (101, 206)]
     mid_ss = [e for e in mid["effects"] if e["src"] == "SPWI408" and e["op"] == 218]
-    time.sleep(2.7)
+    time.sleep(2.8)
     after = c.p("ba-a2-after", "bonus_snapshot(1)")
     after_ds = [e for e in after["effects"] if e["src"] == "SPWI510" and e["op"] in (101, 206)]
     after_ss = [e for e in after["effects"] if e["src"] == "SPWI408" and e["op"] == 218]
-    check("A2: Dispelling Screen lingers ~2s blocking double Breach then expires while Stoneskin survives",
+    check("A2: Dispelling Screen lingers ~3s blocking double Breach then expires while Stoneskin survives",
           bool(mid_ds) and bool(mid_ss) and not after_ds and bool(after_ss),
           mid_ds=len(mid_ds), mid_ss=len(mid_ss), after_ds=len(after_ds), after_ss=len(after_ss))
 
-    # A2: Recasting Dispelling Screen cancels pending 2s CBHDSRM removal
+    # A2: Recasting Dispelling Screen cancels pending 3s CBHDSRM removal
     c.p("ba-a2-ds2", 'on_member(1, "SPWI510")')
     time.sleep(1.5)
     c.p("ba-a2-breach1", 'apply_spell(0, "SPWI513", "Player2")')
-    time.sleep(0.7)
+    time.sleep(0.8)
     c.p("ba-a2-ds-recast", 'on_member(1, "SPWI510")')
-    time.sleep(3.0)
+    time.sleep(3.5)
     recast = c.p("ba-a2-recast-read", "bonus_snapshot(1)")
     recast_ds = [e for e in recast["effects"] if e["src"] == "SPWI510" and e["op"] in (101, 206)]
-    check("A2: Recasting Dispelling Screen cancels pending 2s removal", bool(recast_ds), count=len(recast_ds))
+    check("A2: Recasting Dispelling Screen cancels pending 3s removal", bool(recast_ds), count=len(recast_ds))
 
     # A2: Pierce Shield strips Dispelling Screen immediately (0s linger)
     c.p("ba-a2-ps", 'cast(0, "SPWI805", "Player2")')
@@ -2454,6 +2454,248 @@ def block_a(c, check):
     c.p("ba-ai-on", "party_ai(true)")
 
 
+def dispel_counter(c, check):
+    # Live verification of Protection & Counter System:
+    # 1) M_CBMDIS runtime + SPCL231 1.5x/177 + AROW07 400gp + LESSER_BREACH metadata
+    # 2) Dispelling Screen 3s linger vs Lesser Breach
+    # 3) Unified Functional-Group Dispel (FAVOR Bless+Chant+Prayer atomicity, Spell Shield untouched)
+    # 4) Inquisitor SPCL231 & Yeslick SPIN112 enemy-only projectile 177
+    # 5) Lesser Breach outside-in L1-6 vs L8 Improved Mantle + Lich L1-4 block vs L5 Breach
+    # 6) Real fired Arrows of Dispelling (1 arrow per shot) Tier 1 -> Tier 2 -> Tier 3 outside-in
+    c.p("dc-ai-off", "party_ai(false)")
+    meta = c.p("dc-meta", f'dispel_meta("{LESSER_BREACH}")')
+    check("DC1: CBMDispel LuaJIT module & metadata live in BG2:EE",
+          meta.get("has_module") and meta.get("has_entry_disp") and meta.get("has_entry_arow")
+          and meta.get("has_entry_lbrc")
+          and (meta.get("chance_10_10"), meta.get("chance_20_6"), meta.get("chance_1_10"), meta.get("chance_10_0")) == (50, 90, 10, 70)
+          and meta.get("spcl231_count") == 30
+          and meta.get("spcl231_l1") == {"min_level": 1, "proj": 177, "p1": 1}
+          and meta.get("spcl231_l20") == {"min_level": 20, "proj": 177, "p1": 30}
+          and meta.get("spcl231_l30") == {"min_level": 30, "proj": 177, "p1": 45}
+          and meta.get("arow_price") == 400 and meta.get("arow_op402")
+          and meta.get("lesser_breach") == {"level": 3, "sectype": 0, "ct": 3},
+          meta=meta)
+
+    orig_p1 = c.p("dc-p1-orig", "portrait(0)")
+    orig_p2 = c.p("dc-p2-orig", "portrait(1)")
+    c.p("dc-lvl20", "set_level(0, 20)")
+    c.p("dc-lvl1", "set_level(2, 1)")
+
+    # 2) Dispelling Screen (3s linger) absorbs Lesser Breach; Stoneskin & Bless survive
+    c.p("dc-ds-p1", 'on_member(1, "SPWI408")')
+    c.p("dc-ds-p2", 'on_member(1, "SPPR101")')
+    c.p("dc-ds-p3", 'on_member(1, "SPWI510")')
+    time.sleep(2.0)
+    c.p("dc-ds-lb", f'cast(0, "{LESSER_BREACH}", "Player2")')
+    time.sleep(1.5)
+    ds_mid = c.p("dc-ds-mid", "bonus_snapshot(1)")
+    def is_active_fx(snap, e):
+        if e.get("done", 0) != 0:
+            return False
+        return (e["dt"] == 4096 and e["dur"] > snap["time"]) or e["dt"] in (1, 2, 9)
+
+    ds_mid_scr = [e for e in ds_mid["effects"] if is_active_fx(ds_mid, e) and e["src"] == "SPWI510" and e["op"] in (101, 206)]
+    ds_mid_ss = [e for e in ds_mid["effects"] if is_active_fx(ds_mid, e) and e["src"] == "SPWI408" and e["op"] == 218]
+    time.sleep(2.8)
+    ds_end = c.p("dc-ds-end", "bonus_snapshot(1)")
+    ds_end_scr = [e for e in ds_end["effects"] if is_active_fx(ds_end, e) and e["src"] == "SPWI510" and e["op"] in (101, 206)]
+    ds_end_ss = [e for e in ds_end["effects"] if is_active_fx(ds_end, e) and e["src"] == "SPWI408" and e["op"] == 218]
+    ds_end_bl = [e for e in ds_end["effects"] if is_active_fx(ds_end, e) and e["src"] == "SPPR101"]
+    check("DC2: Dispelling Screen absorbs Lesser Breach with 3s linger; Stoneskin & Bless survive",
+          bool(ds_mid_scr) and bool(ds_mid_ss) and not ds_end_scr and bool(ds_end_ss) and bool(ds_end_bl),
+          mid_scr=len(ds_mid_scr), mid_ss=len(ds_mid_ss), end_scr=len(ds_end_scr),
+          end_ss=len(ds_end_ss), end_bl=len(ds_end_bl))
+    c.p("dc-ds-clr", 'clear(1, {"SPWI408", "SPPR101", "SPWI510", "CBHDSRM"})')
+
+    # 3) Group Dispel (SPWI326): FAVOR (Bless+Chant) stripped atomically while Spell Shield stays
+    c.p("dc-gd-sh", 'on_member(1, "SPWI519")')
+    c.p("dc-gd-bless", 'apply_spell(2, "SPPR101", "Player2")')
+    c.p("dc-gd-chant", 'apply_spell(2, "SPPR203D", "Player2")')
+    time.sleep(2.0)
+
+    def favor_counts(snap):
+        return (
+            any(is_active_fx(snap, e) and e["src"] == "SPPR101" for e in snap["effects"]),
+            any(is_active_fx(snap, e) and e["src"] in ("SPPR203", "SPPR203D") for e in snap["effects"]),
+        )
+
+    pre_gd = c.p("dc-gd-pre", "bonus_snapshot(1)")
+    atomic_ok = favor_counts(pre_gd) == (True, True)
+    favor_gone = False
+    for attempt in range(3):
+        c.p(f"dc-gd-cast{attempt}", 'apply_spell(0, "SPWI326", "Player2")')
+        time.sleep(1.5)
+        after_gd = c.p(f"dc-gd-post{attempt}", "bonus_snapshot(1)")
+        fc = favor_counts(after_gd)
+        sh_alive = any(is_active_fx(after_gd, e) and e["op"] == 226 for e in after_gd["effects"])
+        if fc not in ((True, True), (False, False)) or not sh_alive:
+            atomic_ok = False
+            break
+        if fc == (False, False):
+            favor_gone = True
+            break
+    check("DC3: Dispel Magic strips FAVOR (Bless+Chant) as one atomic group and spares Spell Shield",
+          atomic_ok and favor_gone, pre=favor_counts(pre_gd), favor_gone=favor_gone)
+    c.p("dc-gd-clr", 'clear(1, {"SPWI519", "SPPR101", "SPPR203D"})')
+
+    # 4) Inquisitor SPCL231 & Yeslick SPIN112 enemy-only projectile 177 on walkable floor
+    c.p("dc-eq-jmp0", 'order_party(0, "JumpToPoint([1470.456])")')
+    c.p("dc-eq-jmp1", 'order_party(1, "JumpToPoint([1500.456])")')
+    c.p("dc-eq-sp", 'order_party(0, \'CreateCreature("SPIDHU01",[1540.456],0)\')')
+    time.sleep(2.0)
+    c.p("dc-eq-pin", 'pin("spidhu01")')
+    c.p("dc-eq-p2ss", 'on_member(1, "SPWI408")')
+    c.p("dc-eq-ess", 'self_apply("spidhu01", "SPWI408")')
+    time.sleep(1.5)
+    c.p("dc-eq-clrlog", "take_log()")
+    c.p("dc-eq-watch", 'watch("spidhu01", 20)')
+    c.p("dc-eq-inq", 'cast(0, "SPCL231", \'"spidhu01"\')')
+    time.sleep(2.5)
+    inq_log = [e["op"] for e in (c.p("dc-eq-inq-log", "take_log()") or []) if e["op"] == 402]
+    p2_after_inq = c.p("dc-eq-p2r", "bonus_snapshot(1)")
+    p2_ss_kept = any(is_active_fx(p2_after_inq, e) and e["src"] == "SPWI408" and e["op"] == 218 for e in p2_after_inq["effects"])
+
+    c.p("dc-eq-yes", 'cast(0, "SPIN112", \'"spidhu01"\')')
+    time.sleep(2.5)
+    yes_log = [e["op"] for e in (c.p("dc-eq-yes-log", "take_log()") or []) if e["op"] == 402]
+    p2_after_yes = c.p("dc-eq-p2r2", "bonus_snapshot(1)")
+    p2_ss_kept2 = any(is_active_fx(p2_after_yes, e) and e["src"] == "SPWI408" and e["op"] == 218 for e in p2_after_yes["effects"])
+    check("DC4: Inquisitor SPCL231 & Yeslick SPIN112 trigger CBMDISP on enemy while sparing ally (proj 177)",
+          bool(inq_log) and bool(yes_log) and p2_ss_kept and p2_ss_kept2,
+          inq_log=inq_log, yes_log=yes_log, p2_ss_kept=p2_ss_kept, p2_ss_kept2=p2_ss_kept2)
+    c.p("dc-eq-p2clr", 'clear(1, {"SPWI408"})')
+    c.p("dc-eq-tidy", "remove_all_others()")
+    time.sleep(1.0)
+
+    # 5) Lesser Breach strips <=L6 outside-in (Stoneskin -> Spirit Armor) beneath L8 Improved Mantle, spares L8/Spell Shield/Fireshield
+    for sp in ("SPWI808", "SPWI408", "SPWI414", "SPWI519", "SPWI418"):
+        c.p(f"dc-lb-buff-{sp}", f'on_member(1, "{sp}")')
+    time.sleep(2.0)
+
+    def lb_has(snap, src, op=None):
+        return any(is_active_fx(snap, e) and e["src"] == src and (op is None or e["op"] == op) for e in snap["effects"])
+
+    s0 = c.p("dc-lb-r0", "bonus_snapshot(1)")
+    lb0_ok = (lb_has(s0, "SPWI808", 120) and lb_has(s0, "SPWI408", 218) and lb_has(s0, "SPWI414", 0)
+              and lb_has(s0, "SPWI519", 226) and lb_has(s0, "SPWI418", 177))
+
+    c.p("dc-lb-1", f'cast(0, "{LESSER_BREACH}", "Player2")')
+    time.sleep(2.5)
+    s1 = c.p("dc-lb-r1", "bonus_snapshot(1)")
+    lb1_ok = (not lb_has(s1, "SPWI408", 218) and lb_has(s1, "SPWI414", 0)
+              and lb_has(s1, "SPWI808", 120) and lb_has(s1, "SPWI519", 226) and lb_has(s1, "SPWI418", 177))
+
+    c.p("dc-lb-2", f'cast(0, "{LESSER_BREACH}", "Player2")')
+    time.sleep(2.5)
+    s2 = c.p("dc-lb-r2", "bonus_snapshot(1)")
+    lb2_ok = (not lb_has(s2, "SPWI414", 0) and lb_has(s2, "SPWI808", 120)
+              and lb_has(s2, "SPWI519", 226) and lb_has(s2, "SPWI418", 177))
+
+    c.p("dc-lb-3", f'cast(0, "{LESSER_BREACH}", "Player2")')
+    time.sleep(2.5)
+    s3 = c.p("dc-lb-r3", "bonus_snapshot(1)")
+    lb3_ok = lb_has(s3, "SPWI808", 120) and lb_has(s3, "SPWI519", 226) and lb_has(s3, "SPWI418", 177)
+    check("DC5: Lesser Breach strips Stoneskin L4 then Spirit Armor L4 beneath L8 Improved Mantle, spares Mantle/Spell Shield/Fireshield",
+          lb0_ok and lb1_ok and lb2_ok and lb3_ok,
+          lb0_ok=lb0_ok, lb1_ok=lb1_ok, lb2_ok=lb2_ok, lb3_ok=lb3_ok)
+    c.p("dc-lb-clr", 'clear(1, {"SPWI808", "SPWI408", "SPWI414", "SPWI519", "SPWI418"})')
+    time.sleep(0.5)
+
+    # 6) Lich: Lesser Breach (power 3) blocked by L1-4 immunity; Breach (power 5) passes
+    c.p("dc-li-sp", 'order_party(0, \'CreateCreature("LICH01",[1560.456],0)\')')
+    for _ in range(25):
+        if c.p("dc-li-scr", 'clear_all_scripts("lich01")'):
+            break
+        time.sleep(0.15)
+    c.p("dc-li-untrap", 'bonus_clear("lich01", {"SPWI902", "SPWI909", "SPWI611", "SPWI408"})')
+    c.p("dc-li-b1", 'self_apply("lich01", "SPWI611")')
+    c.p("dc-li-b2", 'self_apply("lich01", "SPWI408")')
+    time.sleep(2.0)
+    c.p("dc-li-pin", 'pin("lich01")')
+    time.sleep(0.5)
+    li0 = c.p("dc-li-r0", 'bonus_snapshot("lich01")')
+    li0_ok = lb_has(li0, "SPWI611", 120) and lb_has(li0, "SPWI408", 218) and not lb_has(li0, "SPWI902") and not lb_has(li0, "SPWI909")
+    c.p("dc-li-lb", f'cast(0, "{LESSER_BREACH}", \'"lich01"\')')
+    time.sleep(2.5)
+    li1 = c.p("dc-li-r1", 'bonus_snapshot("lich01")')
+    c.p("dc-li-br", 'cast(0, "SPWI513", \'"lich01"\')')
+    time.sleep(2.5)
+    li2 = c.p("dc-li-r2", 'bonus_snapshot("lich01")')
+    check("DC6: Lich blocks Lesser Breach (L1-4 immune) while Level-5 Breach strips PFMW & Stoneskin",
+          li0_ok and lb_has(li1, "SPWI611", 120) and lb_has(li1, "SPWI408", 218)
+          and not lb_has(li2, "SPWI611", 120) and not lb_has(li2, "SPWI408", 218),
+          li0_ok=li0_ok,
+          after_lb=(lb_has(li1, "SPWI611", 120), lb_has(li1, "SPWI408", 218)),
+          after_breach=(lb_has(li2, "SPWI611", 120), lb_has(li2, "SPWI408", 218)))
+    c.p("dc-li-tidy", "remove_all_others()")
+    time.sleep(1.0)
+
+    # 7) Real fired Arrows of Dispelling (fresh mgketg02 Trueclass fighter archer per shot) strip outside-in Tier 1 -> 2 -> 3
+    c.p("dc-ar-jmp0", 'order_party(0, "JumpToPoint([1470.456])")')
+    time.sleep(0.8)
+    c.p("dc-ar-sp", 'order_party(0, \'CreateCreature("ACOLYTE2",[1560.456],0)\')')
+    time.sleep(1.2)
+    ar_who = "Dawnbringer Alvanna"
+    c.p("dc-ar-scr", f'clear_all_scripts("{ar_who}")')
+    c.p("dc-ar-hp", f'fx("{ar_who}", 18, 500, 0, 600)')
+    for sp in ("SPWI408", "SPWI418", "SPWI305", "SPPR113", "SPWI519"):
+        c.p(f"dc-ar-b-{sp}", f'self_apply("{ar_who}", "{sp}")')
+    c.p("dc-ar-saves", f'set_saves("{ar_who}", {{death = 20, breath = 20, spell = 20}}, 300)')
+    time.sleep(2.0)
+    a0 = c.p("dc-ar-r0", f'bonus_snapshot("{ar_who}")')
+    ar0_ok = (lb_has(a0, "SPWI408", 218) and lb_has(a0, "SPWI418", 177)
+              and lb_has(a0, "SPWI305A", 16) and lb_has(a0, "SPPR113") and lb_has(a0, "SPWI519", 226))
+    c.p("dc-ar-enemy", f'make_enemy("{ar_who}")')
+    c.p("dc-ar-pin", f'pin("{ar_who}")')
+    time.sleep(1.0)
+
+    def fire_one_arrow(step_tag):
+        c.p(f"{step_tag}-arc", 'order_party(0, \'CreateCreature("MGKETG02",[1485.456],0)\')')
+        for _ in range(25):
+            if c.p(f"{step_tag}-prep", 'prep_mgketg_archer(15, 0)'):
+                break
+            time.sleep(0.15)
+        time.sleep(2.5)
+        c.p(f"{step_tag}-give", 'give_arrow("mgketg02", "AROW07")')
+        time.sleep(1.0)
+        c.p(f"{step_tag}-eq", 'equip_arrow("mgketg02", "AROW07")')
+        time.sleep(1.0)
+        c.p(f"{step_tag}-fire", 'fire_arrow_at_nearest("mgketg02")')
+        for poll_i in range(24):
+            time.sleep(0.25)
+            if poll_i % 8 == 0:
+                c.p(f"{step_tag}-unpause-{poll_i}", "unpause()")
+            fst = c.p(f"{step_tag}-fst-{poll_i}", 'form_state("mgketg02")')
+            items = (fst or {}).get("items") or []
+            if "AROW07" not in items:
+                time.sleep(0.8)
+                break
+        c.p(f"{step_tag}-rm", 'remove_creature("mgketg02")')
+        time.sleep(0.4)
+        return c.p(f"{step_tag}-read", f'bonus_snapshot("{ar_who}")')
+
+    a1 = fire_one_arrow("dc-ar-s1")
+    ar1_ok = (not lb_has(a1, "SPWI408", 218) and lb_has(a1, "SPWI418", 177)
+              and lb_has(a1, "SPWI305A", 16) and lb_has(a1, "SPPR113") and lb_has(a1, "SPWI519", 226))
+    a2 = fire_one_arrow("dc-ar-s2")
+    ar2_ok = (not lb_has(a2, "SPWI418", 177) and lb_has(a2, "SPWI305A", 16)
+              and lb_has(a2, "SPPR113") and lb_has(a2, "SPWI519", 226))
+    a3 = fire_one_arrow("dc-ar-s3")
+    ar3_ok = (not lb_has(a3, "SPWI305A", 16) and lb_has(a3, "SPPR113") and lb_has(a3, "SPWI519", 226))
+    a4 = fire_one_arrow("dc-ar-s4")
+    ar4_ok = lb_has(a4, "SPPR113") and lb_has(a4, "SPWI519", 226)
+    check("DC7: Fired Arrows of Dispelling strip 1 non-debuff group outside-in (Tier 1->2->3), sparing Doom & Spell Shield",
+          ar0_ok and ar1_ok and ar2_ok and ar3_ok and ar4_ok,
+          ar0_ok=ar0_ok, ar1_ok=ar1_ok, ar2_ok=ar2_ok, ar3_ok=ar3_ok, ar4_ok=ar4_ok)
+    c.p("dc-ar-tidy", "remove_all_others()")
+    time.sleep(0.5)
+
+    c.p("dc-back0", f'order_party(0, "JumpToPoint([{orig_p1["x"]}.{orig_p1["y"]}])")')
+    c.p("dc-back1", f'order_party(1, "JumpToPoint([{orig_p2["x"]}.{orig_p2["y"]}])")')
+    c.p("dc-ai-on", "party_ai(true)")
+
+
+
 def bonus_values(snapshot):
     return {key: snapshot[key] for key in ("thac0", "dmg", "ac", "luck", "saves")}
 
@@ -2472,9 +2714,12 @@ SKIP_SMOKE = {"SPWI420", "SPWI617", "SPWI710", "SPWI809", "SPWI908", "SPWI123", 
 SMOKE = []
 
 
+LESSER_BREACH = ""
+
+
 def main():
     args = sys.argv[1:]
-    global MASS_REGENERATE, BONUS, WRATH, GAME
+    global MASS_REGENERATE, BONUS, WRATH, GAME, LESSER_BREACH
     if "--mass-regenerate" in args:
         i = args.index("--mass-regenerate")
         MASS_REGENERATE = args[i + 1]
@@ -2509,6 +2754,8 @@ def main():
         LANCE = added_spell(game, "CLERIC_CBMAGIC_ICELANCE")
     if "attacks" in selected and "--game" in args:
         WRATH = wrath_payload(Path(args[args.index("--game") + 1]))
+    if "dispel_counter" in selected and "--game" in args:
+        LESSER_BREACH = added_spell(Path(args[args.index("--game") + 1]), "WIZARD_CBMAGIC_LESSER_BREACH")
     if {"record", "live", "unseen"} & set(selected) and "--game" in args:
         record_rows(Path(args[args.index("--game") + 1]))
     sys.argv = [sys.argv[0], *args]

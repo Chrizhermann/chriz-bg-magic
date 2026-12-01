@@ -406,6 +406,16 @@ local function collectGroups(sprite, ops, ctx, mode)
     return order
 end
 
+local function effectIdentity(ef)
+    if EEex_UDToPtr then
+        local ok, ptr = pcall(EEex_UDToPtr, ef)
+        if ok and ptr and ptr ~= 0 then
+            return ptr
+        end
+    end
+    return ef
+end
+
 local function stripGroup(sprite, group, ops, sourceId)
     local allEffects = ops.getTimedEffects(sprite)
     local now = ops.getWorldTime()
@@ -426,7 +436,7 @@ local function stripGroup(sprite, group, ops, sourceId)
     local endedSources = {}
     local targetEffectSet = {}
     for _, ef in ipairs(group.effects) do
-        targetEffectSet[ef] = true
+        targetEffectSet[effectIdentity(ef)] = true
     end
 
     for src in pairs(group.sources) do
@@ -442,7 +452,7 @@ local function stripGroup(sprite, group, ops, sourceId)
     for _, ef in ipairs(allEffects) do
         local src = upperStr(ef.m_sourceRes)
         local key = src .. "|" .. tostring(ef.m_sourceId or 0)
-        if targetEffectSet[ef] and (src == "" or endedSources[src]) then
+        if targetEffectSet[effectIdentity(ef)] and (src == "" or endedSources[src]) then
             if isPending(ef) then
                 ef.m_done = 1
             else
@@ -654,7 +664,7 @@ local runtimeOps = {
     removeResource = function(sprite, resref, sourceId)
         EEex_GameObject_ApplyEffect(sprite, {
             effectID = 321,
-            dwFlags = 2,
+            dwFlags = 0,
             durationType = 1,
             m_flags = 2,
             res = resref,
@@ -710,20 +720,45 @@ local function runtimeContext()
     })
 end
 
+local lastInvokeTick = nil
+local seenInvokePtrs = {}
+
+local function claimOp402(effect)
+    if effect.m_done and effect.m_done ~= 0 then
+        return false
+    end
+    effect.m_done = 1
+    if EEex_UDToPtr then
+        local okPtr, ptr = pcall(EEex_UDToPtr, effect)
+        if okPtr and ptr and ptr ~= 0 then
+            local now = runtimeOps.getWorldTime()
+            if lastInvokeTick ~= now then
+                lastInvokeTick = now
+                seenInvokePtrs = {}
+            end
+            if seenInvokePtrs[ptr] then
+                return false
+            end
+            seenInvokePtrs[ptr] = true
+        end
+    end
+    return true
+end
+
 function CBMDISP(effect, targetSprite)
-    effect.m_done = true
+    if not claimOp402(effect) then return end
     local ok, err = pcall(D.runDispel, effect, targetSprite, runtimeOps, runtimeContext())
     if not ok then print("CBMDISP: " .. tostring(err)) end
 end
 
 function CBMAROW(effect, targetSprite)
-    effect.m_done = true
+    if not claimOp402(effect) then return end
     local ok, err = pcall(D.runArrow, effect, targetSprite, runtimeOps, runtimeContext())
     if not ok then print("CBMAROW: " .. tostring(err)) end
 end
 
 function CBMLBRC(effect, targetSprite)
-    effect.m_done = true
+    if not claimOp402(effect) then return end
     local ok, err = pcall(D.runLesserBreach, effect, targetSprite, runtimeOps, runtimeContext())
     if not ok then print("CBMLBRC: " .. tostring(err)) end
 end

@@ -143,6 +143,12 @@ def dispel_system_weidu_variants(work, weidu):
     check(lua_path.is_file(), "M_CBMDIS.lua not installed with EEex")
     lua_txt = lua_path.read_text(encoding="utf-8")
     check("%CBM_" not in lua_txt, "Unresolved %CBM_*% placeholder left in M_CBMDIS.lua")
+    msectype_rows = [ln.split()[0] for ln in ie.Game(g_eeex.root).get("MSECTYPE", "2DA").decode("latin-1").splitlines()[3:] if ln.strip()]
+    exp_haste = msectype_rows.index("cbm_Haste")
+    exp_slow = msectype_rows.index("cbm_Slow")
+    check(f"local SECTYPE_HASTE = {exp_haste}" in lua_txt and f"local SECTYPE_SLOW = {exp_slow}" in lua_txt,
+          f"M_CBMDIS.lua sectype mismatch (expected {exp_haste}/{exp_slow}):\n{lua_txt[:400]}")
+    check("MSECTYPE.IDS" not in out, f"WeiDU tried to look up nonexistent MSECTYPE.IDS:\n{out}")
 
     for res in ("SPWI302", "SPWI326", "SPPR303", "OHBWI302", "SPIN112", "SPCL231"):
         fx_list = g_eeex.spl(res)["abilities"][0]["effects"]
