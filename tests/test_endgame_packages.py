@@ -1,5 +1,5 @@
 """Offline WeiDU and Lua tests for Packages B4, B5, and B6:
-- B4: Improved Haste (+1.5 APR, stripped +2 THAC0/AC/Breath) + M_CBMBON decoded APR priority
+- B4: Improved Haste Option B (+2 APR primary target + +1 APR 15-ft. ally aura, Free Action immunity strip)
 - B5a: Level-9 Spell Immunity (cbmsim9, cbmsim9.2da -> CBMSI90..97, CBMSIS9 in stores)
 - B5b: Scroll-unlocked Innates/HLAs (M_CBMSCR.lua, HIDESPL, BGEE.LUA, LU*.2DA, WISH25.DLG, SPWISH16)
 - B6: Celestials Phase 1 (shared CBMCELASK, 2 turns, cbmdevht.wav, rings, weapons, spellbooks)
@@ -93,18 +93,78 @@ def _make_lu_table():
 def endgame_b4_improved_haste_and_b5a_spell_immunity(work, weidu):
     defs = {p.stem.lower(): json.loads(p.read_text(encoding="utf-8")) for p in (fg.REPO / "defs").glob("*.json")}
     ih = defs["spwi613.spl"]
-    for idx, ab in enumerate(ih["abilities"]):
-        ops = {e["opcode"] for e in ab["effects"]}
-        check(ops.isdisjoint({0, 36, 54}), f"SPWI613 ab[{idx}] kept THAC0/AC/Breath buff")
+    au = defs["cbhi613a.spl"]
+    check(len(au["abilities"]) == 9 and [a["min_level"] for a in au["abilities"]] == [1, 13, 14, 15, 16, 17, 18, 19, 20],
+          "CBHI613A level breaks mismatch")
+    for idx, (ab, aab) in enumerate(zip(ih["abilities"], au["abilities"])):
+        check(ab["target"] == 1 and ab["projectile"] == 1, f"SPWI613 ab[{idx}] should be single-target (target=1, proj=1)")
+        check(aab["target"] == 1 and aab["projectile"] == 158, f"CBHI613A ab[{idx}] should use 15-ft. ally aura (proj=158)")
+        ops = {e["opcode"] for e in ab["effects"]} | {e["opcode"] for e in aab["effects"]}
+        check(ops.isdisjoint({0, 36, 54}), f"Improved Haste ab[{idx}] kept THAC0/AC/Breath buff")
         op1 = [e for e in ab["effects"] if e["opcode"] == 1]
-        check(len(op1) == 1 and op1[0]["p1"] == 7 and op1[0]["special"] == 7 and op1[0]["resource"] == "CBTAPR",
-              f"SPWI613 ab[{idx}] should grant +1.5 APR (key 7): {op1}")
+        aop1 = [e for e in aab["effects"] if e["opcode"] == 1]
+        check(len(op1) == 1 and op1[0]["p1"] == 2 and op1[0]["special"] == 2 and op1[0]["resource"] == "CBTAPR",
+              f"SPWI613 ab[{idx}] should grant +2 APR: {op1}")
+        check(len(aop1) == 1 and aop1[0]["p1"] == 1 and aop1[0]["special"] == 1 and aop1[0]["resource"] == "CBTAPR",
+              f"CBHI613A ab[{idx}] should grant +1 APR: {aop1}")
+        check(any(e["opcode"] == 321 and e["resource"] == "CBHI613A" for e in ab["effects"]),
+              f"SPWI613 ab[{idx}] missing op321 CBHI613A upgrade")
+        check(any(e["opcode"] == 206 and e["p1"] == -1 and e["resource"] == "CBHI613A" for e in ab["effects"]),
+              f"SPWI613 ab[{idx}] missing op206 CBHI613A primary guard")
+        check(any(e["opcode"] == 146 and e["resource"] == "CBHI613A" for e in ab["effects"]),
+              f"SPWI613 ab[{idx}] missing op146 CBHI613A")
 
-    biff = fx.game(**{"HIDESPL_2DA": _make_hidespl()})
+    # Free Action items: droppable RING09 & SPER12 have op206 SPWI613 stripped while keeping SPWI305;
+    # non-droppable boss ring HOLDRING keeps op206 SPWI613.
+    def _equipped_itm(effects, flags=0x6C, item_type=10):
+        head = bytearray(0x72)
+        head[0:8] = b"ITM V1  "
+        struct.pack_into("<ii", head, 0x08, -1, -1)
+        struct.pack_into("<IH", head, 0x18, flags, item_type)
+        struct.pack_into("<ii", head, 0x50, -1, -1)
+        struct.pack_into("<IHIHH", head, 0x64, 0x72, 0, 0x72, 0, len(effects))
+        return bytes(head) + b"".join(ie.pack_fx(**fx) for fx in effects)
+
+    eq_fx = [
+        _fx(206, target=1, timing=2, resource="SPWI305"),
+        _fx(206, target=1, timing=2, resource="SPWI613"),
+    ]
+    ring09 = _equipped_itm(eq_fx, flags=0x6C)
+    holdring = _equipped_itm(eq_fx, flags=0x68)
+
+    biff = fx.game(**{
+        "HIDESPL_2DA": _make_hidespl(),
+        "RING09_ITM": ring09,
+        "SPER12_ITM": ring09,
+        "HOLDRING_ITM": holdring,
+    })
     stores = {"RIBALD3.STO": _empty_sto(), "25SPELL.STO": _empty_sto()}
     g = fg.FakeGame(work / "si9", weidu, tlk=fx.tlk(), biff=biff, override={**EEEX_LUA, **stores})
     out = g.install()
     check(fg.installed_ok(out) and not fg.with_warnings(out), out)
+
+    # Check SCRL7Q Ability 0 uses target 1 + op146, and CBHI613A landed cleanly
+    sc7q = g.file("override/scrl7q.itm")
+    ab_off = struct.unpack_from("<I", sc7q, 0x64)[0]
+    fx_off = struct.unpack_from("<I", sc7q, 0x6A)[0]
+    check(sc7q[ab_off + 0x0C] == 1, f"SCRL7Q ab0 target should be 1, got {sc7q[ab_off + 0x0C]}")
+    sc7q_fx = ie.unpack_fx(sc7q, fx_off + struct.unpack_from("<H", sc7q, ab_off + 0x20)[0] * 48)
+    check(sc7q_fx["opcode"] == 146 and sc7q_fx["target"] == 2 and sc7q_fx["resource"].upper() == "SPWI613",
+          f"SCRL7Q ab0 fx mismatch: {sc7q_fx}")
+    check(g.file("override/cbhi613a.spl") is not None, "cbhi613a.spl missing in override")
+
+    # Verify droppable Free Action items had SPWI613 op206 stripped while preserving SPWI305 + HOLDRING
+    def _eq_res(itm_name):
+        raw = g.file(f"override/{itm_name}")
+        fo = struct.unpack_from("<I", raw, 0x6A)[0]
+        first, cnt = struct.unpack_from("<HH", raw, 0x6E)
+        return [ie.unpack_fx(raw, fo + (first + i) * 48)["resource"].upper() for i in range(cnt)]
+
+    for drop_itm in ("ring09.itm", "sper12.itm"):
+        eq = _eq_res(drop_itm)
+        check("SPWI613" not in eq and "SPWI305" in eq, f"{drop_itm} should keep SPWI305 and strip SPWI613: {eq}")
+    check(g.file("override/holdring.itm") is None or "SPWI613" in _eq_res("holdring.itm"),
+          "Non-droppable HOLDRING should remain untouched")
 
     # WIZARD_CBMAGIC_SPELL_IMMUNITY added at Level 9
     spell_ids = ie.Game(g.root).get("SPELL", "IDS").decode("latin-1")
@@ -178,8 +238,9 @@ def endgame_b5b_scroll_unlocks_wish_and_lua_runtime(work, weidu):
         check(ie.parse_spl(g.file(f"override/{wh}.spl"))["type"] == 1, f"{wh}.spl is not Wizard type 1")
     check(any(e["resource"] == "CBMI420" for e in g.spl("CBMI420D")["abilities"][0]["effects"]), "CBMI420D self-ref mismatch")
 
-    # Scrolls: Ability 0 -> CBMS<key>, Ability 1 still teaches SPWI<key>, text updated
-    for scrl, key, spl in (("SCRL6P", "420", "SPWI420"), ("SCRL8L", "710", "SPWI710"), ("SCRL9Q", "908", "SPWI908"), ("SCRL9R", "909", "SPWI909"), ("SCRLB4", "919", "SPWI919")):
+    # Scrolls: Ability 0 -> CBMS<key>, Ability 1 still teaches SPWI<key>, prominent Unlock: header on all 7 scrolls
+    for scrl, key, spl in (("SCRL6P", "420", "SPWI420"), ("SCRL7U", "617", "SPWI617"), ("SCRL8L", "710", "SPWI710"),
+                           ("SCRL9D", "809", "SPWI809"), ("SCRL9Q", "908", "SPWI908"), ("SCRL9R", "909", "SPWI909"), ("SCRLB4", "919", "SPWI919")):
         raw = g.file(f"override/{scrl}.itm")
         ab_off, = struct.unpack_from("<I", raw, 0x64)
         fx_off, = struct.unpack_from("<I", raw, 0x6A)
@@ -187,6 +248,8 @@ def endgame_b5b_scroll_unlocks_wish_and_lua_runtime(work, weidu):
         ab1 = [ie.unpack_fx(raw, fx_off + struct.unpack_from("<H", raw, ab_off + 0x38 + 0x20)[0] * 48)]
         check(ab0[0]["opcode"] == 146 and ab0[0]["resource"] == f"CBMS{key}", f"{scrl} ab0 != CBMS{key}: {ab0[0]}")
         check(ab1[0]["opcode"] == 147 and ab1[0]["resource"] == spl, f"{scrl} ab1 != op147 {spl}: {ab1[0]}")
+        desc = g.tlk(struct.unpack_from("<i", raw, 0x54)[0])
+        check("Unlock: 1/rest Special Ability" in desc.split("\n\n")[1], f"{scrl} missing top Unlock: line in stat block")
 
     # LU*.2DA passive HLAs inserted cleanly
     for lu in ("LUMA0.2DA", "LUSO0.2DA"):
@@ -214,7 +277,7 @@ def endgame_b5b_scroll_unlocks_wish_and_lua_runtime(work, weidu):
     suite = (Path(__file__).parent / "arcane_unlocks_runtime.lua").read_text(encoding="utf-8")
     for impl in ("lupa.lua53", "lupa.luajit21"):
         cnt = importlib.import_module(impl).LuaRuntime().execute(suite)(lua_src)
-        check(cnt >= 16, f"{impl}: expected >= 16 checks, ran {cnt}")
+        check(cnt >= 25, f"{impl}: expected >= 25 checks, ran {cnt}")
 
     # Idempotent reinstall & byte-exact uninstall
     installed = g.tree()

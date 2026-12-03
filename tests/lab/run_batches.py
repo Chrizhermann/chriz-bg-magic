@@ -2716,15 +2716,21 @@ SPELL_IMMUNITY_L9 = ""
 
 
 def endgame_b4_b5_b6(c, check):
-    # B4: Improved Haste grants +1.5 APR (key 7) and zero op0/op36/op54 bonus lines.
-    c.p("eg-clr", 'clear(0, {"SPWI613"})')
+    # B4: Improved Haste Option B — primary target +2 APR, 15-ft. ally aura +1 APR, zero op0/op36/op54.
+    c.p("eg-clr", 'clear(0, {"SPWI613", "CBHI613A"})')
+    c.p("eg-clr-1", 'clear(1, {"SPWI613", "CBHI613A"})')
     c.p("eg-ih", 'on_member(0, "SPWI613")')
     time.sleep(1.5)
     ih_ops = c.p("eg-ihops", "ops(0, {1, 0, 36, 54})") or []
-    check("B4: Improved Haste applies op1 key 7 with zero THAC0/AC/Breath buffs",
-          any(e["op"] == 1 and e["p1"] == 7 for e in ih_ops) and all(e["op"] == 1 for e in ih_ops),
+    check("B4: Improved Haste primary grants +2 APR with zero THAC0/AC/Breath buffs",
+          any(e["op"] == 1 and e["p1"] == 2 for e in ih_ops) and all(e["op"] == 1 for e in ih_ops),
           ops=ih_ops)
-    c.p("eg-clr2", 'clear(0, {"SPWI613"})')
+    aura_ops = c.p("eg-ih-aura", "ops(1, {1, 0, 36, 54})") or []
+    check("B4: Improved Haste 15-ft. aura grants +1 APR to nearby ally",
+          any(e["op"] == 1 and e["p1"] == 1 for e in aura_ops) and all(e["op"] == 1 for e in aura_ops),
+          ops=aura_ops)
+    c.p("eg-clr2", 'clear(0, {"SPWI613", "CBHI613A"})')
+    c.p("eg-clr2-1", 'clear(1, {"SPWI613", "CBHI613A"})')
 
     # B5a: Level-9 Spell Immunity blocks Evocation via CBMSI95.
     if SPELL_IMMUNITY_L9:
@@ -2766,8 +2772,8 @@ def endgame_b4_b5_b6(c, check):
     """)
     time.sleep(1.5)
     pl_apr = c.p("eg-pl-stat", 'being("Planetar")')
-    check("B6: Planetar reaches 9/2 APR (4.5) under Improved Haste",
-          pl_apr and pl_apr["apr"] in (4.5, 9), planetar=pl_apr)
+    check("B6: Planetar reaches 5 APR under primary Improved Haste",
+          pl_apr and pl_apr["apr"] in (5, 5.0), planetar=pl_apr)
 
 
 def main():

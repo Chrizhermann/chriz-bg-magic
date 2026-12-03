@@ -559,3 +559,26 @@ BEGIN
     PRINT ~chriz-bg-magic: Find Familiar is not in this game; skipped.~
   END
 END
+
+// --- Improved Haste vs. Free Action ----------------------------------------------------------
+// Droppable player Free Action items (Ring of Free Action, Ixil's Spike +6, etc.) carry
+// vanilla opcode 206 / 318 guards blocking SPWI613. Strip SPWI613 immunities from droppable
+// items so Improved Haste works alongside all Free Action sources while leaving 3rd-level
+// Haste and non-droppable boss immunity rings untouched.
+DEFINE_ACTION_FUNCTION cbmagic_improved_haste_free_action
+BEGIN
+  ACTION_IF (cbm_ini_rework_improved_haste != 0) BEGIN
+    COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+      PATCH_IF (BUFFER_LENGTH >= 0x72) BEGIN
+        READ_ASCII 0 sig (8)
+        PATCH_IF (~%sig%~ STRING_EQUAL ~ITM V1  ~) BEGIN
+          READ_BYTE 0x18 flags
+          PATCH_IF ((flags BAND 4) != 0) AND (INDEX_BUFFER (CASE_INSENSITIVE ~SPWI613~) >= 0) BEGIN
+            LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 206 STR_VAR match_resource = ~SPWI613~ END
+            LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 318 STR_VAR match_resource = ~SPWI613~ END
+          END
+        END
+      END
+    BUT_ONLY
+  END
+END

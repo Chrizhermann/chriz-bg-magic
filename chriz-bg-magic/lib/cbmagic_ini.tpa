@@ -443,27 +443,6 @@ END
       PATCH_IF (cbm_ini_improved_haste_ct != 6) BEGIN
         LPF cbmagic_ini_set_ct INT_VAR ct = cbm_ini_improved_haste_ct END
       END
-      PATCH_IF (cbm_ini_improved_haste_base_rounds != 3) BEGIN
-        READ_LONG 0x64 ab_off
-        READ_SHORT 0x68 ab_count
-        READ_LONG 0x6a fx_off
-        FOR (g = 0; g < ab_count; ++g) BEGIN
-          READ_SHORT (ab_off + g * 0x28 + 0x10) min_lvl
-          READ_SHORT (ab_off + g * 0x28 + 0x1e) fn
-          READ_SHORT (ab_off + g * 0x28 + 0x20) ff
-          SET eff_lvl = (min_lvl <= 1) ? 12 : min_lvl
-          SET old_dur = (3 + eff_lvl) * 6
-          SET new_dur = (cbm_ini_improved_haste_base_rounds + eff_lvl) * 6
-          FOR (i = 0; i < fn; ++i) BEGIN
-            SET at = fx_off + (ff + i) * 0x30
-            READ_BYTE (at + 0x0c) timing
-            READ_LONG (at + 0x0e) dur
-            PATCH_IF ((timing = 0) OR (timing = 4) OR (timing = 10)) AND (dur = old_dur) BEGIN
-              WRITE_LONG (at + 0x0e) new_dur
-            END
-          END
-        END
-      END
       PATCH_IF cbm_english BEGIN
         PATCH_IF (cbm_ini_improved_haste_ct != 6) BEGIN
           LPF cbmagic_ini_replace_desc
@@ -487,6 +466,33 @@ END
         END
       END
     BUT_ONLY
+    ACTION_IF (cbm_ini_improved_haste_base_rounds != 3) BEGIN
+      ACTION_FOR_EACH ih_res IN ~spwi613~ ~cbhi613a~ BEGIN
+        ACTION_IF FILE_EXISTS_IN_GAME ~%ih_res%.spl~ BEGIN
+          COPY_EXISTING ~%ih_res%.spl~ ~override~
+            READ_LONG 0x64 ab_off
+            READ_SHORT 0x68 ab_count
+            READ_LONG 0x6a fx_off
+            FOR (g = 0; g < ab_count; ++g) BEGIN
+              READ_SHORT (ab_off + g * 0x28 + 0x10) min_lvl
+              READ_SHORT (ab_off + g * 0x28 + 0x1e) fn
+              READ_SHORT (ab_off + g * 0x28 + 0x20) ff
+              SET eff_lvl = (min_lvl <= 1) ? 12 : min_lvl
+              SET old_dur = (3 + eff_lvl) * 6
+              SET new_dur = (cbm_ini_improved_haste_base_rounds + eff_lvl) * 6
+              FOR (i = 0; i < fn; ++i) BEGIN
+                SET at = fx_off + (ff + i) * 0x30
+                READ_BYTE (at + 0x0c) timing
+                READ_LONG (at + 0x0e) dur
+                PATCH_IF ((timing = 0) OR (timing = 4) OR (timing = 10)) AND (dur = old_dur) BEGIN
+                  WRITE_LONG (at + 0x0e) new_dur
+                END
+              END
+            END
+          BUT_ONLY
+        END
+      END
+    END
     ACTION_IF cbm_english BEGIN
       LAF cbmagic_text_to_scrolls STR_VAR spell = ~spwi613~ END
     END

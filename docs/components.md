@@ -61,11 +61,12 @@ resistances, spell failure, Greater Malison and Slow are outside this system. Te
 HP still accumulates between Courage and Righteous Wrath.
 
 Righteous Wrath of the Faithful, Haste and Improved Haste no longer end or block one another.
-While more than one runs, only the strongest extra-attack bonus counts (+1.5 from Improved Haste,
-+1 from Righteous Wrath, +0.5 from Haste). Improved Haste grants +1.5 extra attacks per round and
-+6 movement rate over a 15-ft. party radius without additional THAC0, AC, or save vs. breath
-bonuses. When the counted one ends, the other works again. This needs EEex; without it the extra
-attacks add up.
+While more than one runs, only the strongest extra-attack bonus counts (+2 from Improved Haste on its
+primary target, +1 from Improved Haste's 15-ft. ally aura or Righteous Wrath, +0.5 from Haste).
+Improved Haste grants +2 extra attacks per round and +6 movement rate to its primary target, and
+infuses nearby allies within 15 ft. with +1 extra attack per round and +6 movement rate without
+additional THAC0, AC, or save vs. breath bonuses, and is not blocked by Free Action. When the
+counted one ends, the other works again. This needs EEex; without it the extra attacks add up.
 
 Every typed spell refreshes its own effects on recast. Bless, Chant and Luck retain their
 existing amounts and durations when their built-in nonstacking effects are decomposed;
@@ -739,7 +740,7 @@ Every decided SCS-style spell change is implemented in our own library (`cbmagic
 - **Nahal's Reckless Dweomer (`cbmagic_more_nahals_reckless_dweomer`):**
   - Stays a very strong spell as in the base game, except it loses Aura Cleansing: ability target is changed from `7` (caster-instant, bypassing `CGameSprite::Spell`'s round aura check) to `5` (caster, normal spell action) across all abilities so casting Nahal's Reckless Dweomer obeys the normal 1-spell-per-round aura timer, and any explicit `opcode 188` (Cleanse Aura) effect is removed while preserving all other effects and ability breakpoints.
 - **Improved Haste (`cbmagic_more_improved_haste`) and Haste / Slow mutual cancellation (`cbmagic_more_haste_cancels_slow`):**
-  - **Improved Haste (`SPWI613`, scroll `SCRL7Q.ITM`)**: becomes the party buff of Spell Revisions, built cleanly without `opcode 16` so there is no second speed clock. Keeps all 9 ability headers (`min_level` 1, 13..20), uses Area target (`4`), range 30 ft., casting time 6, party-friendly 15-ft radius projectile `158` (`INAREAPA`), and lasts 3 rounds + 1 round/level (90-138 seconds across caster levels 12-20), dispellable (`sectype = 13` `NON-COMBAT`, `resist_dispel = 3`). Grants +6 movement rate (`opcode 176`), +1 attack per round (`opcode 1`), +2 THAC0 (`opcode 54`), +2 Armor Class (`opcode 0`), and +2 Saving Throws vs. Breath (`opcode 36`), with portrait icon `110` (`Improved Haste`), status string `14023` (`Hasted`), Alteration visual, RGB fade, and sounds `EFF_M28` / `EFF_M29`. Ends any running Slow (`opcode 221` for `cbm_Slow` + `opcode 240` for icon 41) or normal Haste (`opcode 221` for `cbm_Haste` + `opcode 240` for icon 38), makes recipients immune to Slow for its duration (`opcode 101` against `opcode 40`, `opcode 169` for icon 41, `opcode 267` for Slow strings, `opcode 206` against Slow spells, and `HASTE_IMMUNITY` in `SPLSTATE.IDS` blocking extracted Slow subspells), and prevents cumulative stacking with Haste and itself (`opcode 206` + `HASTE_IMMUNITY`).
+  - **Improved Haste (`SPWI613` + `CBHI613A`, scroll `SCRL7Q.ITM`)**: targets one living creature (`target = 1`, range 30 ft., casting time 6, scroll `SCRL7Q.ITM` aligned to target = 1 / `opcode 146`) and triggers ally aura `CBHI613A` (`projectile = 158` `INAREAPA`, 15-ft. radius around the target), built cleanly without `opcode 16` so there is no second speed clock. Both keep all 9 ability headers (`min_level` 1, 13..20) and last 3 rounds + 1 round/level (90–138 seconds across caster levels 12–20), dispellable (`sectype = 13` `NON-COMBAT`, `resist_dispel = 3`, with `CBHI613A` aliased to `SPWI613` for Group Dispel). The primary target gains +6 movement rate (`opcode 176`), +2 attacks per round (`opcode 1`, `CBTAPR`), and temporary `opcode 206` protection against `CBHI613A` so neither self-aura nor overlapping neighbor casts downgrade +2 APR to +1 APR; nearby allies within 15 ft. receive `CBHI613A` (+6 movement rate and +1 attack per round). Both carry portrait icon `110` (`Improved Haste`), status string `14023` (`Hasted`), Alteration visual, RGB fade, and sounds `EFF_M28` / `EFF_M29`, end any running Slow or normal Haste, grant Slow immunity, and work unimpeded alongside Free Action (equipped `SPWI613` immunities are stripped from droppable Free Action items such as `RING09.ITM` and `SPER12.ITM` while 3rd-level Haste and non-droppable boss immunity rings remain untouched).
   - **Haste and Slow cancel each other (`cbmagic_more_haste_cancels_slow`)**: follows SCS `haste_cancels_slow.tpa` across all spells and items with timed `opcode 16` (Haste) or `opcode 40` (Slow) in their abilities. Haste payloads (including `opcode 93` fatigue and companion icons/strings/sounds) are extracted into `cbm_Haste`-sectype subspells and Slow payloads (including AC/THAC0 penalties and companion icons/strings/sounds) into `cbm_Slow`-sectype subspells. Haste on a slowed target displays `"Slow cancelled by Haste"` (`CBMNEG40.SPL`), blocks the Haste (and its fatigue) from starting, and removes `cbm_Slow`; Slow on a hasted target displays `"Haste cancelled by Slow"` (`CBMNEG16.SPL`), blocks the Slow from starting, and removes `cbm_Haste`. Normal Haste stays vanilla in every other way (bonus, duration, fatigue).
 
 ## Descriptions
@@ -861,7 +862,7 @@ that is left out for now, to be judged in play (a block could cut the way to a c
   DEX the Armor Class bonus, STR 20 (+8 damage, -3 THAC0) and the +3 weapon the THAC0, and the
   fighter levels one more attack. The numbers in the descriptions are the ones in play: Devas
   fight at 144 HP, AC -7, THAC0 2, 2 APR, 75% MR, and 25% physical resistance; Planetars fight at
-  152 HP, AC -7, THAC0 0, 3 APR (4 with Haste, 4.5 with Improved Haste), 75% MR, and 20%
+  152 HP, AC -7, THAC0 0, 3 APR (4 with Haste or Improved Haste aura, 5 as Improved Haste primary target), 75% MR, and 20%
   physical resistance.
 - Both Devas act as durable divine healers/rescue specialists (Heal, Greater Restoration, Raise
   Dead, Mass Cure, Lesser Restoration, Chaotic Commands, Death Ward, Free Action) swinging a
@@ -890,12 +891,19 @@ that is left out for now, to be judged in play (a block could cut the way to a c
   lasting 1 round/level (minimum 18 rounds), removable by Pierce Shield and Spellstrike.
 - **Scroll-Unlocked Innates (Minor Sequencer, Contingency, Spell Sequencer, Spell Trigger, Chain
   Contingency):** Hidden from regular spellbook memorization and Sorcerer picks (`HIDESPL.2DA`).
-  Mages unlock a permanent 1/rest innate copy upon learning the scroll, and Sorcerers awaken it
-  upon casting a scroll from a quick slot once they possess arcane spell slots of that level;
-  extra scrolls remain usable directly from quick slots, and Simulacrum clones lose them.
+  All 7 scrolls carry a prominent `Unlock:` header line at the top of their description, emit a
+  one-time combat-log notice when learned or unlocked (`M_CBMSCR.lua`), and disable redundant
+  `Write Magic` clicks via `EEex_Menu_AddAfterMainFileLoadedListener` once a character has unlocked
+  that scroll (while keeping quickslot scroll casting open). Mages unlock a permanent 1/rest
+  innate copy upon learning the scroll, and Sorcerers awaken it upon casting a scroll from a quick
+  slot once they possess arcane spell slots of that level; extra scrolls remain usable directly
+  from quick slots, and Simulacrum clones lose them.
 - **Scroll + HLA Unlocks (Time Stop & Wish):** Hidden from regular memorization and Sorcerer picks.
-  Both arcane High-Level Abilities (`AP_CBMTHLA`, `AP_CBMWHLA` in tables containing `SPWI921`)
-  and learning or awakening the corresponding scroll (in either order) unlock 1/rest innate versions.
+  Both arcane High-Level Abilities (`AP_CBMTHLA`, `AP_CBMWHLA` in tables containing `SPWI921`) are
+  visible in the level-up HLA picker but greyed out (`chargenHLAPlusMinusFrame`) with a clear
+  `"Requires Scroll First (Locked)"` notice (`chargenHLADescription`) until that character has
+  learned or awakened the corresponding scroll; once awakened and selected, both unlock 1/rest
+  innate versions.
 - **Wish Rules:** Casting Wish offers 7 options by default (`wish_choices`, scales with Wisdom),
   and Wish's Magical Rest (`SPWISH16`) restores other spells and abilities without recharging
   a spent Wish innate until a genuine rest.

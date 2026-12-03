@@ -376,9 +376,10 @@
           "type": "bool",
           "default": 1,
           "requiresEeex": false,
-          "summary": "Rework Improved Haste from single-target doubled attacks into a 15-ft. party buff lasting 3 rounds + 1 round/level.",
+          "summary": "Rework Improved Haste into a primary target (+2 APR) + 15-ft. ally aura (+1 APR) buff lasting 3 rounds + 1 round/level, unaffected by Free Action.",
           "ownedFiles": [
             "spwi613.spl",
+            "cbhi613a.spl",
             "scrl7q.itm"
           ],
           "spellSlugs": [

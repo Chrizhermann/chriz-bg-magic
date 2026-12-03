@@ -220,6 +220,7 @@ Duration: Permanent
 Casting Time: 9
 Area of Effect: Special
 Saving Throw: None
+Unlock: 1/rest Special Ability (learn scroll, or cast once from a quick slot as a Sorcerer)
 
 This spell allows a wizard to store two spells of 2nd level or lower and activate them both at the same time from <PRO_HISHER> Special Ability button. Once triggered, its spells are released immediately without a casting time and the stored activation disappears until a new sequencer is formed. A wizard can maintain only one Minor Sequencer at a time.
 
@@ -234,6 +235,7 @@ Duration: Permanent until triggered
 Casting Time: 9
 Area of Effect: Special
 Saving Throw: None
+Unlock: 1/rest Special Ability (learn scroll, or cast once from a quick slot as a Sorcerer)
 
 Upon casting this spell, the wizard chooses one spell targeting only <PRO_HIMHER>self (up to 1 spell level per 3 caster levels, maximum 6th level at 18th level) and pairs it with a triggering condition such as dropping below 50% Hit Points or sighting an enemy. When that condition occurs, the chosen spell takes effect immediately without requiring an action.
 
@@ -248,6 +250,7 @@ Duration: Permanent
 Casting Time: 9
 Area of Effect: Special
 Saving Throw: None
+Unlock: 1/rest Special Ability (learn scroll, or cast once from a quick slot as a Sorcerer)
 
 This spell allows a wizard to store three spells of 4th level or lower and activate them all at once from <PRO_HISHER> Special Ability button. Once triggered, its spells are released immediately without a casting time and the stored activation disappears until a new sequencer is formed. A wizard can maintain only one Spell Sequencer at a time.
 
@@ -262,6 +265,7 @@ Duration: Permanent
 Casting Time: 9
 Area of Effect: The caster
 Saving Throw: None
+Unlock: 1/rest Special Ability (learn scroll, or cast once from a quick slot as a Sorcerer)
 
 This spell stores up to three spells of 6th level or lower into a trigger activated via the Special Ability button, releasing all three simultaneously. Once the trigger is used, its icon disappears until formed again. A wizard can maintain only one Spell Trigger at a time.
 
@@ -276,6 +280,7 @@ Duration: Permanent until triggered
 Casting Time: 9
 Area of Effect: The caster
 Saving Throw: None
+Unlock: 1/rest Special Ability (learn scroll, or cast once from a quick slot as a Sorcerer)
 
 Chain Contingency stores up to three spells of 8th level or lower and releases all three simultaneously when the chosen trigger condition occurs (such as being hit or helpless).
 
@@ -290,6 +295,7 @@ Duration: Special
 Casting Time: 9
 Area of Effect: Special
 Saving Throw: None
+Unlock: 1/rest Special Ability (requires learning/casting this scroll + High-Level Ability)
 
 Time Stop freezes the flow of time for everyone except the caster for 3 rounds of apparent time, allowing <PRO_HIMHER> to act freely while all other creatures remain frozen between clock ticks. Spells cast during Time Stop resolve as normal time resumes.
 
@@ -304,6 +310,7 @@ Duration: Special
 Casting Time: 5
 Area of Effect: Special
 Saving Throw: None
+Unlock: 1/rest Special Ability (requires learning/casting this scroll + High-Level Ability)
 
 Wish bends reality to grant one of seven possible wishes offered by an efreeti; higher Wisdom improves the selection offered. Calling upon a wish of magical rest restores the party's other spells and abilities, but never recharges Wish itself—only a full rest restores your daily use.
 
@@ -312,11 +319,27 @@ Wish cannot be memorized into normal spell slots or chosen at Sorcerer level-up.
 @60210 = ~Time Stop~
 @60211 = ~Time Stop (High-Level Ability)
 
-Selecting this ability fulfills the High-Level Ability half of the Time Stop unlock. Combined with having learned a Time Stop scroll (or cast one from a quick slot), it grants Time Stop as a 1/rest Special Ability.~
+Status: Scroll Awakened — Ready to unlock.
+
+Selecting this High-Level Ability completes the Time Stop unlock and permanently grants Time Stop as a 1/rest Special Ability.~
 @60212 = ~Wish~
 @60213 = ~Wish (High-Level Ability)
 
-Selecting this ability fulfills the High-Level Ability half of the Wish unlock. Combined with having learned a Wish scroll (or cast one from a quick slot), it grants Wish as a 1/rest Special Ability.~
+Status: Scroll Awakened — Ready to unlock.
+
+Selecting this High-Level Ability completes the Wish unlock and permanently grants Wish as a 1/rest Special Ability (offering 7 wishes per cast; recharged only by a full rest, never by Wish's own rest).~
+@60214 = ~Time Stop (High-Level Ability)
+
+Requires Scroll First (Locked):
+You must first learn a Time Stop scroll (or cast one once from a quick slot as a Sorcerer) before you can select this High-Level Ability.
+
+Once awakened via scroll and selected here, Time Stop is permanently granted as a 1/rest Special Ability.~
+@60215 = ~Wish (High-Level Ability)
+
+Requires Scroll First (Locked):
+You must first learn a Wish scroll (or cast one once from a quick slot as a Sorcerer) before you can select this High-Level Ability.
+
+Once awakened via scroll and selected here, Wish is permanently granted as a 1/rest Special Ability (recharged only by a full rest).~
 @60108 = ~Animal Rage
 (Enchantment)
 

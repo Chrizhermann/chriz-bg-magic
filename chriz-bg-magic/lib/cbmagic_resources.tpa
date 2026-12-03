@@ -658,6 +658,45 @@ BEGIN
   COPY ~chriz-bg-magic/res/cbhhumw.spl~ ~override/cbhhumw.spl~
   COPY ~chriz-bg-magic/res/cbhi400.spl~ ~override/cbhi400.spl~
   COPY ~chriz-bg-magic/res/cbhi500.spl~ ~override/cbhi500.spl~
+  ACTION_IF (cbm_ini_rework_improved_haste != 0) BEGIN
+    COPY ~chriz-bg-magic/res/cbhi613a.spl~ ~override/cbhi613a.spl~
+      WRITE_LONG 0x212 cbm_Slow
+      WRITE_LONG 0x272 cbm_Haste
+      WRITE_LONG 0x332 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x452 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x872 cbm_Slow
+      WRITE_LONG 0x8d2 cbm_Haste
+      WRITE_LONG 0x992 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0xab2 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0xed2 cbm_Slow
+      WRITE_LONG 0xf32 cbm_Haste
+      WRITE_LONG 0xff2 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x1112 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x1532 cbm_Slow
+      WRITE_LONG 0x1592 cbm_Haste
+      WRITE_LONG 0x1652 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x1772 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x1b92 cbm_Slow
+      WRITE_LONG 0x1bf2 cbm_Haste
+      WRITE_LONG 0x1cb2 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x1dd2 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x21f2 cbm_Slow
+      WRITE_LONG 0x2252 cbm_Haste
+      WRITE_LONG 0x2312 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x2432 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x2852 cbm_Slow
+      WRITE_LONG 0x28b2 cbm_Haste
+      WRITE_LONG 0x2972 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x2a92 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x2eb2 cbm_Slow
+      WRITE_LONG 0x2f12 cbm_Haste
+      WRITE_LONG 0x2fd2 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x30f2 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x3512 cbm_Slow
+      WRITE_LONG 0x3572 cbm_Haste
+      WRITE_LONG 0x3632 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x3752 cbm_state_HASTE_IMMUNITY
+  END
   COPY ~chriz-bg-magic/res/cbhi700.spl~ ~override/cbhi700.spl~
   COPY ~chriz-bg-magic/res/cbhinvex.spl~ ~override/cbhinvex.spl~
   COPY ~chriz-bg-magic/res/cbhl415h.spl~ ~override/cbhl415h.spl~
@@ -3938,42 +3977,42 @@ BEGIN
       PATCH_IF cbm_english BEGIN SAY 0x8 @70080 END
       WRITE_LONG 0x50 25938
       PATCH_IF cbm_english BEGIN SAY 0x50 @70081 END
-      WRITE_LONG 0x212 cbm_Slow
-      WRITE_LONG 0x272 cbm_Haste
-      WRITE_LONG 0x332 cbm_state_CBM_BONUS_TYPED
-      WRITE_LONG 0x452 cbm_state_HASTE_IMMUNITY
-      WRITE_LONG 0x8a2 cbm_Slow
-      WRITE_LONG 0x902 cbm_Haste
-      WRITE_LONG 0x9c2 cbm_state_CBM_BONUS_TYPED
-      WRITE_LONG 0xae2 cbm_state_HASTE_IMMUNITY
-      WRITE_LONG 0xf32 cbm_Slow
-      WRITE_LONG 0xf92 cbm_Haste
-      WRITE_LONG 0x1052 cbm_state_CBM_BONUS_TYPED
-      WRITE_LONG 0x1172 cbm_state_HASTE_IMMUNITY
-      WRITE_LONG 0x15c2 cbm_Slow
-      WRITE_LONG 0x1622 cbm_Haste
-      WRITE_LONG 0x16e2 cbm_state_CBM_BONUS_TYPED
-      WRITE_LONG 0x1802 cbm_state_HASTE_IMMUNITY
-      WRITE_LONG 0x1c52 cbm_Slow
-      WRITE_LONG 0x1cb2 cbm_Haste
-      WRITE_LONG 0x1d72 cbm_state_CBM_BONUS_TYPED
-      WRITE_LONG 0x1e92 cbm_state_HASTE_IMMUNITY
-      WRITE_LONG 0x22e2 cbm_Slow
-      WRITE_LONG 0x2342 cbm_Haste
-      WRITE_LONG 0x2402 cbm_state_CBM_BONUS_TYPED
-      WRITE_LONG 0x2522 cbm_state_HASTE_IMMUNITY
-      WRITE_LONG 0x2972 cbm_Slow
-      WRITE_LONG 0x29d2 cbm_Haste
-      WRITE_LONG 0x2a92 cbm_state_CBM_BONUS_TYPED
-      WRITE_LONG 0x2bb2 cbm_state_HASTE_IMMUNITY
-      WRITE_LONG 0x3002 cbm_Slow
-      WRITE_LONG 0x3062 cbm_Haste
-      WRITE_LONG 0x3122 cbm_state_CBM_BONUS_TYPED
-      WRITE_LONG 0x3242 cbm_state_HASTE_IMMUNITY
-      WRITE_LONG 0x3692 cbm_Slow
-      WRITE_LONG 0x36f2 cbm_Haste
-      WRITE_LONG 0x37b2 cbm_state_CBM_BONUS_TYPED
-      WRITE_LONG 0x38d2 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x242 cbm_Slow
+      WRITE_LONG 0x2a2 cbm_Haste
+      WRITE_LONG 0x362 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x482 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x932 cbm_Slow
+      WRITE_LONG 0x992 cbm_Haste
+      WRITE_LONG 0xa52 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0xb72 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x1022 cbm_Slow
+      WRITE_LONG 0x1082 cbm_Haste
+      WRITE_LONG 0x1142 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x1262 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x1712 cbm_Slow
+      WRITE_LONG 0x1772 cbm_Haste
+      WRITE_LONG 0x1832 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x1952 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x1e02 cbm_Slow
+      WRITE_LONG 0x1e62 cbm_Haste
+      WRITE_LONG 0x1f22 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x2042 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x24f2 cbm_Slow
+      WRITE_LONG 0x2552 cbm_Haste
+      WRITE_LONG 0x2612 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x2732 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x2be2 cbm_Slow
+      WRITE_LONG 0x2c42 cbm_Haste
+      WRITE_LONG 0x2d02 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x2e22 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x32d2 cbm_Slow
+      WRITE_LONG 0x3332 cbm_Haste
+      WRITE_LONG 0x33f2 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x3512 cbm_state_HASTE_IMMUNITY
+      WRITE_LONG 0x39c2 cbm_Slow
+      WRITE_LONG 0x3a22 cbm_Haste
+      WRITE_LONG 0x3ae2 cbm_state_CBM_BONUS_TYPED
+      WRITE_LONG 0x3c02 cbm_state_HASTE_IMMUNITY
   END
   COPY ~chriz-bg-magic/res/spwi614.spl~ ~override/spwi614.spl~
     WRITE_LONG 0x50 7622

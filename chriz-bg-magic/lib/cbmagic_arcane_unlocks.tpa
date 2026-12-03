@@ -276,6 +276,12 @@ BEGIN
   END
 
   OUTER_SPRINT CBM_SCROLL_TO_KEY_LUA ~~
+  OUTER_SET CBM_TS_NAME_REF = (0 - 1)
+  OUTER_SET CBM_TS_DESC_READY = (0 - 1)
+  OUTER_SET CBM_TS_DESC_LOCKED = (0 - 1)
+  OUTER_SET CBM_WS_NAME_REF = (0 - 1)
+  OUTER_SET CBM_WS_DESC_READY = (0 - 1)
+  OUTER_SET CBM_WS_DESC_LOCKED = (0 - 1)
   ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     ACTION_IF (_scroll_inn != 0) BEGIN
       // 2. Hide SPWI420, 617, 710, 809, 908, 909, 919 from chargen / Sorcerer level-up.
@@ -339,16 +345,18 @@ BEGIN
       END
 
       // 6. Create passive HLA marker spells and insert AP_CBMTHLA / AP_CBMWHLA into LU*.2DA tables.
-      OUTER_SET ts_name = RESOLVE_STR_REF (@60210)
-      OUTER_SET ts_desc = RESOLVE_STR_REF (@60211)
-      OUTER_SET ws_name = RESOLVE_STR_REF (@60212)
-      OUTER_SET ws_desc = RESOLVE_STR_REF (@60213)
+      OUTER_SET CBM_TS_NAME_REF = RESOLVE_STR_REF (@60210)
+      OUTER_SET CBM_TS_DESC_READY = RESOLVE_STR_REF (@60211)
+      OUTER_SET CBM_TS_DESC_LOCKED = RESOLVE_STR_REF (@60214)
+      OUTER_SET CBM_WS_NAME_REF = RESOLVE_STR_REF (@60212)
+      OUTER_SET CBM_WS_DESC_READY = RESOLVE_STR_REF (@60213)
+      OUTER_SET CBM_WS_DESC_LOCKED = RESOLVE_STR_REF (@60215)
       LAF cbmagic_write_simple_spl
-        INT_VAR spl_type = 4 target = 5 ct = 0 name_ref = ts_name desc_ref = ts_desc
+        INT_VAR spl_type = 4 target = 5 ct = 0 name_ref = CBM_TS_NAME_REF desc_ref = CBM_TS_DESC_READY
                 op1 = 402 op1_tgt = 1 op1_p1 = 909 op1_p2 = 0 op1_tim = 1
         STR_VAR resref = ~CBMTHLA~ icon = ~SPWI909B~ op1_res = ~CBMHLAT~ END
       LAF cbmagic_write_simple_spl
-        INT_VAR spl_type = 4 target = 5 ct = 0 name_ref = ws_name desc_ref = ws_desc
+        INT_VAR spl_type = 4 target = 5 ct = 0 name_ref = CBM_WS_NAME_REF desc_ref = CBM_WS_DESC_READY
                 op1 = 402 op1_tgt = 1 op1_p1 = 919 op1_p2 = 0 op1_tim = 1
         STR_VAR resref = ~CBMWHLA~ icon = ~SPWI919B~ op1_res = ~CBMHLAW~ END
       LAF cbmagic_patch_lu_tables END

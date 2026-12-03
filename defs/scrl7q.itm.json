@@ -10,7 +10,7 @@
   "raw_10": "009c8c40000504006c0000000b00805e7260202000000000004009000000004000000000d0070000320053705769363133410000475343524c30310000000000",
   "description": -1,
   "description_identified": {
-   "text": "Improved Haste\n(Alteration)\n\nLevel: 6\nRange: 30 ft.\nDuration: 3 rounds + 1 round/level\nCasting Time: 6\nArea of Effect: 15-ft. radius\nSaving Throw: None\n\nWhen this spell is cast, all allied creatures within a 15-ft. radius are infused with magical speed for 3 rounds plus 1 round per level. Affected creatures move at twice their normal rate (+6 movement rate) and gain 3/2 (1.5) extra attacks per round. Unlike the 3rd-level Haste spell, Improved Haste does not fatigue the recipients when its duration expires.\n\nImproved Haste dispels any Slow effects on the recipients and renders them immune to Slow for its duration. Its effects are dispellable and are not cumulative with Haste or other similar magical speed effects.",
+   "text": "Improved Haste\n(Alteration)\n\nLevel: 6\nRange: 30 ft.\nDuration: 3 rounds + 1 round/level\nCasting Time: 6\nArea of Effect: Target creature + allies within 15 ft.\nSaving Throw: None\n\nWhen this spell is cast, the target creature and nearby allies are infused with magical speed for 3 rounds plus 1 round per level. The primary target moves at twice its normal rate (+6 movement rate) and gains 2 extra attacks per round, while other allied creatures within a 15-ft. radius move at twice their normal rate (+6 movement rate) and gain 1 extra attack per round. Unlike the 3rd-level Haste spell, Improved Haste does not fatigue the recipients when its duration expires.\n\nImproved Haste dispels any Slow effects on the recipients, renders them immune to Slow for its duration, and is not blocked by Free Action. Its effects can be removed by Dispel/Remove Magic, and are not cumulative with Haste or other similar magical speed effects.",
    "old": 25938
   },
   "raw_58": "435343524c30310000000000"
@@ -18,14 +18,14 @@
  "casting": [],
  "abilities": [
   {
-   "raw_00": "03000300537057693631334104001e000000000000000600000000000100",
+   "raw_00": "03000300537057693631334101001e000000000000000600000000000100",
    "raw_22": "0100010000000000",
    "projectile": 1,
    "raw_2c": "220021002100000000000000",
    "effects": [
     {
-     "opcode": 148,
-     "target": 1,
+     "opcode": 146,
+     "target": 2,
      "power": 0,
      "p1": 10,
      "p2": 0,

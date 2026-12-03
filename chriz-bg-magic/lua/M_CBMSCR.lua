@@ -3,21 +3,30 @@
 
 local SCROLL_INNATES_ENABLED = (%cbm_ini_scroll_arcane_innates% ~= 0)
 local WISH_CHOICES = %cbm_ini_wish_choices%
+local CBM_TS_NAME_REF = %CBM_TS_NAME_REF%
+local CBM_TS_DESC_READY = %CBM_TS_DESC_READY%
+local CBM_TS_DESC_LOCKED = %CBM_TS_DESC_LOCKED%
+local CBM_WS_NAME_REF = %CBM_WS_NAME_REF%
+local CBM_WS_DESC_READY = %CBM_WS_DESC_READY%
+local CBM_WS_DESC_LOCKED = %CBM_WS_DESC_LOCKED%
 
 CBMScrollUnlocks = CBMScrollUnlocks or {}
 local U = CBMScrollUnlocks
 
 U.SCROLL_INNATES_ENABLED = SCROLL_INNATES_ENABLED
 U.WISH_CHOICES = WISH_CHOICES
+U._feedbackLog = U._feedbackLog or {}
 
 U.SPELLS = {
-    { key = "420", spell = "SPWI420", innate = "CBMI420",  reqLevel = 4, hla = false },
-    { key = "617", spell = "SPWI617", innate = "CBMI617",  reqLevel = 6, hla = false },
-    { key = "710", spell = "SPWI710", innate = "CBMI710",  reqLevel = 7, hla = false },
-    { key = "809", spell = "SPWI809", innate = "CBMI809",  reqLevel = 8, hla = false },
-    { key = "908", spell = "SPWI908", innate = "CBMI908",  reqLevel = 9, hla = false },
-    { key = "909", spell = "SPWI909", innate = "CBMHTSTP", reqLevel = 9, hla = true  },
-    { key = "919", spell = "SPWI919", innate = "CBMHWISH", reqLevel = 9, hla = true  },
+    { key = "420", spell = "SPWI420", innate = "CBMI420",  reqLevel = 4, hla = false, label = "Minor Sequencer",   ordinal = "4th" },
+    { key = "617", spell = "SPWI617", innate = "CBMI617",  reqLevel = 6, hla = false, label = "Contingency",       ordinal = "6th" },
+    { key = "710", spell = "SPWI710", innate = "CBMI710",  reqLevel = 7, hla = false, label = "Spell Sequencer",   ordinal = "7th" },
+    { key = "809", spell = "SPWI809", innate = "CBMI809",  reqLevel = 8, hla = false, label = "Spell Trigger",     ordinal = "8th" },
+    { key = "908", spell = "SPWI908", innate = "CBMI908",  reqLevel = 9, hla = false, label = "Chain Contingency", ordinal = "9th" },
+    { key = "909", spell = "SPWI909", innate = "CBMHTSTP", reqLevel = 9, hla = true,  label = "Time Stop",         ordinal = "9th",
+      hlaNameRef = CBM_TS_NAME_REF, hlaReadyDesc = CBM_TS_DESC_READY, hlaLockedDesc = CBM_TS_DESC_LOCKED },
+    { key = "919", spell = "SPWI919", innate = "CBMHWISH", reqLevel = 9, hla = true,  label = "Wish",              ordinal = "9th",
+      hlaNameRef = CBM_WS_NAME_REF, hlaReadyDesc = CBM_WS_DESC_READY, hlaLockedDesc = CBM_WS_DESC_LOCKED },
 }
 
 U.BY_KEY = {}
@@ -233,6 +242,26 @@ function U.readyInnateCount(sprite, resref)
     return total
 end
 
+local function spriteDisplayName(sprite)
+    if not sprite then return nil end
+    if sprite.getName then
+        local ok, n = pcall(function() return sprite:getName() end)
+        if ok and type(n) == "string" and n ~= "" then return n end
+    end
+    local ok2, n2 = pcall(function() return sprite.m_sName and sprite.m_sName:get() end)
+    if ok2 and type(n2) == "string" and n2 ~= "" then return n2 end
+    return nil
+end
+
+local function emitFeedback(sprite, msg)
+    local name = spriteDisplayName(sprite)
+    local line = name and (name .. ": " .. msg) or msg
+    U._feedbackLog[#U._feedbackLog + 1] = line
+    if type(Infinity_DisplayString) == "function" then
+        pcall(Infinity_DisplayString, line)
+    end
+end
+
 function U.syncSprite(sprite)
     if not (SCROLL_INNATES_ENABLED and isPartyMember(sprite)) then
         return
@@ -259,15 +288,28 @@ function U.syncSprite(sprite)
         end
     end
 
-    -- Grant unlocked 1x/rest Innates cleanly with CBM_GNT_* gate
+    -- Grant unlocked 1x/rest Innates cleanly with CBM_GNT_* gate and one-time log feedback
     for _, spec in ipairs(U.SPELLS) do
         local key = spec.key
-        if getLocal(sprite, "CBM_SCR_" .. key) ~= 0 and getLocal(sprite, "CBM_GNT_" .. key) == 0 then
+        local hasScr = (getLocal(sprite, "CBM_SCR_" .. key) ~= 0)
+        if hasScr and getLocal(sprite, "CBM_GNT_" .. key) == 0 then
             local hlaOk = (not spec.hla) or (getLocal(sprite, "CBM_HLA_" .. key) ~= 0)
             local wishOk = (key ~= "919") or (getLocal(sprite, "CBM_WSH_LOCK") == 0)
             if hlaOk and wishOk and U.hasArcaneSlotAtLevel(sprite, spec.reqLevel) then
                 setLocal(sprite, "CBM_GNT_" .. key, 1)
                 applySpellOpcode(sprite, 171, spec.innate)
+            end
+        end
+        local msgStage = getLocal(sprite, "CBM_MSG_" .. key)
+        if getLocal(sprite, "CBM_GNT_" .. key) ~= 0 and msgStage < 2 then
+            setLocal(sprite, "CBM_MSG_" .. key, 2)
+            emitFeedback(sprite, spec.label .. " unlocked as a 1/rest Special Ability.")
+        elseif hasScr and msgStage < 1 then
+            setLocal(sprite, "CBM_MSG_" .. key, 1)
+            if spec.hla and getLocal(sprite, "CBM_HLA_" .. key) == 0 then
+                emitFeedback(sprite, spec.label .. " scroll awakened — select the " .. spec.label .. " High-Level Ability at level-up to unlock its 1/rest Special Ability.")
+            else
+                emitFeedback(sprite, spec.label .. " scroll learned — unlocks as a 1/rest Special Ability once you can cast " .. spec.ordinal .. "-level arcane spells.")
             end
         end
     end
@@ -430,44 +472,113 @@ if EEex_Sprite_AddQuickListCountsResetListener then
     end)
 end
 
--- Disable "Write Magic" on duplicate scrolls already unlocked by the active character (Quickslot cast unaffected).
-if SCROLL_INNATES_ENABLED and type(itemDescRightButtonEnabled) == "function" and not U._uiHooked then
-    U._uiHooked = true
-    local origRightButtonEnabled = itemDescRightButtonEnabled
-    function itemDescRightButtonEnabled(...)
-        local res = origRightButtonEnabled(...)
-        if res == 0 or res == false then
+-- UI helpers: prevent duplicate Write Magic on already-unlocked scrolls & lock Time Stop / Wish HLAs until scroll awakened.
+function U.getActiveUISprite()
+    local sprite = nil
+    if id ~= nil then
+        if EEex_Sprite_GetInPortraitID and EEex_GameObject_Get then
+            for p = 0, 5 do
+                local pid = EEex_Sprite_GetInPortraitID(p)
+                local cand = pid and EEex_GameObject_Get(pid)
+                if cand and cand.m_id == id then
+                    sprite = cand
+                    break
+                end
+            end
+        end
+        if not sprite and EEex_GameObject_Get then
+            sprite = EEex_GameObject_Get(id)
+        end
+    end
+    if not sprite and EEex_Sprite_GetSelected then
+        local ok, sel = pcall(EEex_Sprite_GetSelected)
+        if ok then sprite = sel end
+    end
+    return sprite
+end
+
+function U.hlaSpecForRow(hlaRow)
+    if not hlaRow then return nil end
+    for _, key in ipairs({ "909", "919" }) do
+        local spec = U.BY_KEY[key]
+        if spec and ((spec.hlaReadyDesc >= 0 and hlaRow.description == spec.hlaReadyDesc)
+                  or (spec.hlaLockedDesc >= 0 and hlaRow.description == spec.hlaLockedDesc)
+                  or (spec.hlaNameRef >= 0 and hlaRow.name == spec.hlaNameRef)) then
+            return spec
+        end
+    end
+    return nil
+end
+
+function U.installUIHooks()
+    if not SCROLL_INNATES_ENABLED then return end
+
+    if type(itemDescRightButtonEnabled) == "function" and itemDescRightButtonEnabled ~= U._wrappedRightBtn then
+        local origRightButtonEnabled = itemDescRightButtonEnabled
+        U._wrappedRightBtn = function(...)
+            local res = origRightButtonEnabled(...)
+            if res == 0 or res == false then
+                return res
+            end
+            local ok, blocked = pcall(function()
+                if not (itemDesc and itemDesc.mode == 0 and characters and id and selectedSlot) then
+                    return false
+                end
+                local charData = characters[id]
+                local slotData = charData and charData.equipment and charData.equipment[selectedSlot]
+                local itemRes = slotData and slotData.item and slotData.item.res
+                if not itemRes then return false end
+                local specKey = U.SCROLL_TO_KEY[itemRes:upper()]
+                if not specKey then return false end
+                local sprite = U.getActiveUISprite()
+                return sprite ~= nil and getLocal(sprite, "CBM_SCR_" .. specKey) ~= 0
+            end)
+            if ok and blocked then
+                return 0
+            end
             return res
         end
-        local ok, blocked = pcall(function()
-            if not (itemDesc and itemDesc.mode == 0 and characters and id and selectedSlot) then
-                return false
-            end
-            local charData = characters[id]
-            local slotData = charData and charData.equipment and charData.equipment[selectedSlot]
-            local itemRes = slotData and slotData.item and slotData.item.res
-            if not itemRes then return false end
-            local specKey = U.SCROLL_TO_KEY[itemRes:upper()]
-            if not specKey then return false end
-            local sprite = nil
-            if EEex_Sprite_GetInPortraitID and EEex_GameObject_Get then
-                for p = 0, 5 do
-                    local pid = EEex_Sprite_GetInPortraitID(p)
-                    local cand = pid and EEex_GameObject_Get(pid)
-                    if cand and cand.m_id == id then
-                        sprite = cand
-                        break
+        itemDescRightButtonEnabled = U._wrappedRightBtn
+    end
+
+    if type(chargenHLAPlusMinusFrame) == "function" and chargenHLAPlusMinusFrame ~= U._wrappedHLAFrame then
+        local origHLAFrame = chargenHLAPlusMinusFrame
+        U._wrappedHLAFrame = function(cell, rownumber, ...)
+            if cell == 3 and chargen and chargen.HLAs and rownumber and chargen.HLAs[rownumber] then
+                local spec = U.hlaSpecForRow(chargen.HLAs[rownumber])
+                if spec then
+                    local sprite = U.getActiveUISprite()
+                    if not sprite or getLocal(sprite, "CBM_SCR_" .. spec.key) == 0 then
+                        return 3
                     end
                 end
             end
-            if not sprite and EEex_GameObject_Get then
-                sprite = EEex_GameObject_Get(id)
-            end
-            return sprite ~= nil and getLocal(sprite, "CBM_SCR_" .. specKey) ~= 0
-        end)
-        if ok and blocked then
-            return 0
+            return origHLAFrame(cell, rownumber, ...)
         end
-        return res
+        chargenHLAPlusMinusFrame = U._wrappedHLAFrame
+    end
+
+    if type(chargenHLADescription) == "function" and chargenHLADescription ~= U._wrappedHLADesc then
+        local origHLADesc = chargenHLADescription
+        U._wrappedHLADesc = function(...)
+            local res = origHLADesc(...)
+            if currentHLASelection ~= nil and chargen and chargen.HLAs then
+                local hlaRow = chargen.HLAs[currentHLASelection]
+                local spec = U.hlaSpecForRow(hlaRow)
+                if spec and spec.hlaLockedDesc >= 0 then
+                    local sprite = U.getActiveUISprite()
+                    if not sprite or getLocal(sprite, "CBM_SCR_" .. spec.key) == 0 then
+                        return spec.hlaLockedDesc
+                    end
+                end
+            end
+            return res
+        end
+        chargenHLADescription = U._wrappedHLADesc
     end
 end
+
+if EEex_Menu_AddAfterMainFileLoadedListener then
+    EEex_Menu_AddAfterMainFileLoadedListener(U.installUIHooks)
+end
+U.installUIHooks()

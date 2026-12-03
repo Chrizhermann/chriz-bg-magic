@@ -90,6 +90,10 @@ return function(code)
         EEex_Utility_FreeCPtrList = function() end,
         EEex_Opcode_AddListsResolvedListener = function(fn) listsListeners[#listsListeners + 1] = fn end,
         EEex_Sprite_AddQuickListCountsResetListener = function(fn) resetListeners[#resetListeners + 1] = fn end,
+        EEex_Menu_AddAfterMainFileLoadedListener = function(fn) env._menuLoadedListeners[#env._menuLoadedListeners + 1] = fn end,
+        Infinity_DisplayString = function(msg) env._displayed[#env._displayed + 1] = msg end,
+        _menuLoadedListeners = {},
+        _displayed = {},
         EEex_GameObject_ApplyEffect = function(s, args)
             s.applied[#s.applied + 1] = { opcode = args.effectID, res = args.res }
             if args.effectID == 172 then
@@ -105,16 +109,16 @@ return function(code)
                 s.readyInnate[up] = (s.readyInnate[up] or 0) + 1
             end
         end,
-        -- UI globals for itemDescRightButtonEnabled hook test
+        -- Simulate UI.MENU loading AFTER M_CBMSCR.lua via EEex_Menu_AddAfterMainFileLoadedListener
+        -- (also verifies Write Magic grey-out, HLA picker grey-out & locked description).
         itemDesc = { mode = 0 },
         characters = {
             [10] = { equipment = { [1] = { item = { res = "SCRL8L" }, useMode = 1 } } },
         },
         id = 10,
         selectedSlot = 1,
-        itemDescRightButtonEnabled = function()
-            return 1
-        end,
+        chargen = nil,
+        currentHLASelection = nil,
     }
     -- Wire UI state mutator helper on env
     env.setSelectedScroll = function(res)
@@ -129,11 +133,48 @@ return function(code)
         fn()
     end
 
+    -- Now UI.MENU loads and defines the global UI functions, then fires AfterMainFileLoaded
+    local tsReadyRef = assert(env.CBMScrollUnlocks.BY_KEY["909"].hlaReadyDesc)
+    local tsLockedRef = assert(env.CBMScrollUnlocks.BY_KEY["909"].hlaLockedDesc)
+    local wsReadyRef = assert(env.CBMScrollUnlocks.BY_KEY["919"].hlaReadyDesc)
+    local wsLockedRef = assert(env.CBMScrollUnlocks.BY_KEY["919"].hlaLockedDesc)
+    assert(tsReadyRef >= 0 and tsLockedRef >= 0 and tsReadyRef ~= tsLockedRef, "Time Stop HLA strrefs injected")
+    assert(wsReadyRef >= 0 and wsLockedRef >= 0 and wsReadyRef ~= wsLockedRef, "Wish HLA strrefs injected")
+    env.chargen = {
+        HLAs = {
+            { name = env.CBMScrollUnlocks.BY_KEY["909"].hlaNameRef, description = tsReadyRef, canAdd = true, canSubtract = false, count = 0 },
+            { name = env.CBMScrollUnlocks.BY_KEY["919"].hlaNameRef, description = wsReadyRef, canAdd = true, canSubtract = false, count = 0 },
+            { name = 999, description = 8888, canAdd = true, canSubtract = false, count = 0 },
+        }
+    }
+    env.itemDescRightButtonEnabled = function() return 1 end
+    env.chargenHLAPlusMinusFrame = function(cell, row)
+        return (cell == 3 and env.chargen.HLAs[row].canAdd) and 1 or 3
+    end
+    env.chargenHLADescription = function()
+        return env.currentHLASelection and env.chargen.HLAs[env.currentHLASelection].description or 63817
+    end
+    for _, cb in ipairs(env._menuLoadedListeners) do cb() end
+
     local checks = 0
     local function ok(cond, msg)
         checks = checks + 1
         assert(cond, msg or ("check " .. checks .. " failed"))
     end
+
+    -- 0. Before learning Time Stop / Wish scrolls, Sorcerer sees locked greyed-out HLAs in chargen
+    local preSorc = makeSprite({ id = 15, portrait = 2, class = 19, level = 18 })
+    spritesById[15] = preSorc
+    env.id = 15
+    ok(env.chargenHLAPlusMinusFrame(3, 1) == 3, "Time Stop HLA locked before scroll")
+    ok(env.chargenHLAPlusMinusFrame(3, 2) == 3, "Wish HLA locked before scroll")
+    ok(env.chargenHLAPlusMinusFrame(3, 3) == 1, "Unrelated HLA stays pickable")
+    env.currentHLASelection = 1
+    ok(env.chargenHLADescription() == tsLockedRef, "Time Stop HLA shows locked description before scroll")
+    env.currentHLASelection = 2
+    ok(env.chargenHLADescription() == wsLockedRef, "Wish HLA shows locked description before scroll")
+
+    env.id = 10
 
     -- 1. Party Mage (L15: up to L7 slots) learns SPWI420, SPWI710, SPWI909, SPWI919
     local mage = makeSprite({
@@ -147,6 +188,21 @@ return function(code)
     ok(mage.knownInnate["CBMI420"] and mage.knownInnate["CBMI710"], "CBMI420/710 granted at L15")
     ok(not mage.knownInnate["CBMHTSTP"] and not mage.knownInnate["CBMHWISH"], "HLAs not granted before HLA+L9")
     ok(#mage.knownMage == 1 and mage.knownMage[1] == "SPWI304", "Ordinary spell SPWI304 preserved")
+
+    -- Once Mage has learned Time Stop & Wish scrolls, HLA picker unlocks + shows ready description
+    ok(env.chargenHLAPlusMinusFrame(3, 1) == 1 and env.chargenHLAPlusMinusFrame(3, 2) == 1, "HLAs unlock after scroll learned")
+    env.currentHLASelection = 1
+    ok(env.chargenHLADescription() == tsReadyRef, "Time Stop HLA switches to ready description")
+    env.currentHLASelection = 2
+    ok(env.chargenHLADescription() == wsReadyRef, "Wish HLA switches to ready description")
+
+    -- Combat log feedback emitted once per transition (learned vs unlocked)
+    local joined = table.concat(env._displayed, "\n")
+    ok(joined:find("Minor Sequencer unlocked as a 1/rest Special Ability", 1, true) ~= nil, "Log notifies Minor Sequencer unlock")
+    ok(joined:find("Time Stop scroll awakened", 1, true) ~= nil, "Log notifies Time Stop pending HLA")
+    local countAfterSync1 = #env._displayed
+    for _, fn in ipairs(listsListeners) do fn(mage) end
+    ok(#env._displayed == countAfterSync1, "Log feedback does not spam on repeated ListsResolved")
 
     -- 2. Sequencer CBMI710 -> CBMI710D swap does NOT re-grant infinite CBMI710
     mage.readyInnate["CBMI710"] = 0
@@ -181,13 +237,20 @@ return function(code)
     ok(not sorc.knownInnate["CBMHTSTP"], "Time Stop waits for HLA")
     env.CBMHLAT({ m_done = 0 }, sorc)
     ok(sorc.knownInnate["CBMHTSTP"] and sorc.readyInnate["CBMHTSTP"] == 1, "Time Stop granted once scroll + HLA")
+    -- Low-level Sorcerer learning Contingency early logs "once you can cast 6th-level arcane spells"
+    local lowSorc = makeSprite({ id = 25, portrait = 3, class = 19, level = 6 })
+    spritesById[25] = lowSorc
+    env.CBMSCRL({ m_effectAmount = 617, m_done = 0 }, lowSorc)
+    ok(not lowSorc.knownInnate["CBMI617"], "Low-level Sorcerer does not gain L6 innate before L12")
+    ok(table.concat(env._displayed, "\n"):find("once you can cast 6th%-level arcane spells") ~= nil, "Log notes required spell level")
     -- Reverse order: HLA 919 first, then scroll 919
     env.CBMHLAW({ m_done = 0 }, sorc)
     ok(not sorc.knownInnate["CBMHWISH"], "Wish waits for scroll")
     env.CBMSCRL({ m_effectAmount = 919, m_done = 0 }, sorc)
     ok(sorc.knownInnate["CBMHWISH"] and sorc.readyInnate["CBMHWISH"] == 1, "Wish granted once HLA + scroll")
 
-    -- 6. Wish-Rest keeps spent Wish locked, while real rest restores Wish
+    -- 6. Wish-Rest keeps spent Wish locked, while real rest restores Wish without re-spamming unlock msg
+    local msgsBeforeRest = #env._displayed
     sorc.readyInnate["CBMHWISH"] = 0  -- player just cast Wish!
     env.CBMWSHB({ m_done = 0 }, sorc)
     for _, fn in ipairs(resetListeners) do fn(sorc) end
@@ -202,6 +265,7 @@ return function(code)
     for _, fn in ipairs(listsListeners) do fn(sorc) end
     ok(sorc:getLocalInt("CBM_WSH_LOCK") == 0 and sorc.knownInnate["CBMHWISH"] and sorc.readyInnate["CBMHWISH"] == 1,
        "Genuine rest clears CBM_WSH_LOCK and restores CBMHWISH")
+    ok(#env._displayed == msgsBeforeRest, "Genuine rest restoring Wish does not re-spam unlock log message")
 
     -- 7. Wish-Rest does NOT lock an UNSPENT Wish on another companion
     sorc.readyInnate["CBMHWISH"] = 1

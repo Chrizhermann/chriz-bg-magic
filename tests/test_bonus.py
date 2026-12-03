@@ -255,7 +255,7 @@ def righteous_wrath_and_haste_leave_each_other_alone(work, weidu):
                      effect(101, p2=16), effect(101, p2=5), effect(169, p2=38), effect(169, p2=13),
                      effect(267, 14667, p2=16), effect(54, 2), effect(1, 1)], level=5)
     root = spell([effect(318, resource="WRATHA", p2=42), effect(146, resource="WRATHA", p2=1, timing=1)], level=5)
-    improved = spell([effect(1, 7)], level=6)
+    improved = spell([effect(1, 2)], level=6)
     scroll = ie.make_itm([[effect(147, resource="SPPR518")]], desc=0)
     g = make_game(work, weidu,
                   {"SPPR518.SPL": root, "WRATHA.SPL": payload, "SPWI613.SPL": improved, "SPWI305.SPL": spell([effect(16)]),

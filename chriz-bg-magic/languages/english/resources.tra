@@ -559,12 +559,12 @@ Level: 6
 Range: 30 ft.
 Duration: 3 rounds + 1 round/level
 Casting Time: 6
-Area of Effect: 15-ft. radius
+Area of Effect: Target creature + allies within 15 ft.
 Saving Throw: None
 
-When this spell is cast, all allied creatures within a 15-ft. radius are infused with magical speed for 3 rounds plus 1 round per level. Affected creatures move at twice their normal rate (+6 movement rate) and gain 3/2 (1.5) extra attacks per round. Unlike the 3rd-level Haste spell, Improved Haste does not fatigue the recipients when its duration expires.
+When this spell is cast, the target creature and nearby allies are infused with magical speed for 3 rounds plus 1 round per level. The primary target moves at twice its normal rate (+6 movement rate) and gains 2 extra attacks per round, while other allied creatures within a 15-ft. radius move at twice their normal rate (+6 movement rate) and gain 1 extra attack per round. Unlike the 3rd-level Haste spell, Improved Haste does not fatigue the recipients when its duration expires.
 
-Improved Haste dispels any Slow effects on the recipients and renders them immune to Slow for its duration. Its effects are dispellable and are not cumulative with Haste or other similar magical speed effects.~
+Improved Haste dispels any Slow effects on the recipients, renders them immune to Slow for its duration, and is not blocked by Free Action. Its effects can be removed by Dispel/Remove Magic, and are not cumulative with Haste or other similar magical speed effects.~
 @70082 = ~Death Fog
 (Conjuration/Summoning)
 
