@@ -98,7 +98,7 @@ def endgame_b4_improved_haste_and_b5a_spell_immunity(work, weidu):
           "CBHI613A level breaks mismatch")
     for idx, (ab, aab) in enumerate(zip(ih["abilities"], au["abilities"])):
         check(ab["target"] == 1 and ab["projectile"] == 1, f"SPWI613 ab[{idx}] should be single-target (target=1, proj=1)")
-        check(aab["target"] == 1 and aab["projectile"] == 158, f"CBHI613A ab[{idx}] should use 15-ft. ally aura (proj=158)")
+        check(aab["target"] == 4 and aab["projectile"] == 158, f"CBHI613A ab[{idx}] should use 15-ft. ally aura (target=4, proj=158)")
         ops = {e["opcode"] for e in ab["effects"]} | {e["opcode"] for e in aab["effects"]}
         check(ops.isdisjoint({0, 36, 54}), f"Improved Haste ab[{idx}] kept THAC0/AC/Breath buff")
         op1 = [e for e in ab["effects"] if e["opcode"] == 1]
@@ -256,10 +256,10 @@ def endgame_b5b_scroll_unlocks_wish_and_lua_runtime(work, weidu):
         lu_txt = (g.root / "override" / lu).read_text(encoding="latin-1")
         check("AP_CBMTHLA" in lu_txt and "AP_CBMWHLA" in lu_txt, f"{lu} missing AP_CBMTHLA/AP_CBMWHLA")
 
-    # BGEE.LUA registered CBMI* strings
+    # BGEE.LUA registered CBMI* strings outside the table constructor so mageBookStrings is already populated
     bgee_after = (g.root / "override" / "BGEE.LUA").read_text(encoding="utf-8")
     for k in ("CBMI420", "CBMI617W", "CBMI710", "CBMI809", "CBMI908W"):
-        check(f"{k} = mageBookStrings" in bgee_after, f"BGEE.LUA missing {k}")
+        check(f"mageBookStrings.{k} = mageBookStrings" in bgee_after, f"BGEE.LUA missing top-level {k}")
 
     # WISH25.DLG calls CBMWSHP1..4
     wish_dlg = (g.root / "override" / "WISH25.DLG").read_bytes()

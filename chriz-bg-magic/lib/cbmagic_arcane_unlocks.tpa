@@ -326,20 +326,16 @@ BEGIN
         LAF cbmagic_update_endgame_desc INT_VAR english = 1 txt_ref = d60207 STR_VAR spell = ~spwi919~ innate = ~cbmhwish~ END
       END
 
-      // 5. Register mageBookStrings entries for derived Innates/helpers in BGEE.LUA.
+      // 5. Register mageBookStrings entries for derived Innates/helpers after BGEE.LUA's table literal closes.
       ACTION_IF FILE_EXISTS_IN_GAME ~BGEE.LUA~ BEGIN
         COPY_EXISTING ~BGEE.LUA~ ~override~
           PATCH_IF (INDEX_BUFFER (CASE_SENSITIVE ~mageBookStrings~) >= 0)
                AND (INDEX_BUFFER (CASE_SENSITIVE ~CBMI420~) < 0) BEGIN
-            REPLACE_TEXTUALLY ~mageBookStrings[ %TAB%]*=[ %TAB%]*{~
-~mageBookStrings = {
-	CBMI420 = mageBookStrings['SPWI420'],
-	CBMI617 = mageBookStrings['SPWI617'],
-	CBMI617W = mageBookStrings['SPWI617'],
-	CBMI710 = mageBookStrings['SPWI710'],
-	CBMI809 = mageBookStrings['SPWI809'],
-	CBMI908 = mageBookStrings['SPWI908'],
-	CBMI908W = mageBookStrings['SPWI908'],~
+            SPRINT add_mbs ~%LNL%mageBookStrings.CBMI420 = mageBookStrings['SPWI420']%LNL%mageBookStrings.CBMI617 = mageBookStrings['SPWI617']%LNL%mageBookStrings.CBMI617W = mageBookStrings['SPWI617']%LNL%mageBookStrings.CBMI710 = mageBookStrings['SPWI710']%LNL%mageBookStrings.CBMI809 = mageBookStrings['SPWI809']%LNL%mageBookStrings.CBMI908 = mageBookStrings['SPWI908']%LNL%mageBookStrings.CBMI908W = mageBookStrings['SPWI908']%LNL%~
+            SET mbs_eof = BUFFER_LENGTH
+            SET mbs_len = STRING_LENGTH ~%add_mbs%~
+            INSERT_BYTES mbs_eof mbs_len
+            WRITE_ASCIIE mbs_eof ~%add_mbs%~ (mbs_len)
           END
         BUT_ONLY
       END

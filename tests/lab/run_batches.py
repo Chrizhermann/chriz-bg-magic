@@ -2716,11 +2716,17 @@ SPELL_IMMUNITY_L9 = ""
 
 
 def endgame_b4_b5_b6(c, check):
-    # B4: Improved Haste Option B — primary target +2 APR, 15-ft. ally aura +1 APR, zero op0/op36/op54.
-    c.p("eg-clr", 'clear(0, {"SPWI613", "CBHI613A"})')
-    c.p("eg-clr-1", 'clear(1, {"SPWI613", "CBHI613A"})')
-    c.p("eg-ih", 'on_member(0, "SPWI613")')
-    time.sleep(1.5)
+    # B4: Improved Haste Option B — primary target +2 APR, 15-ft. ally aura +1 APR, zero op0/op36/op54,
+    # non-downgrading overlap protection, and full compatibility with Free Action / RING09.
+    pts = c.p("eg-pts", "party()")
+    p0, p1 = pts[0], pts[1]
+    c.p("eg-clr", 'clear(0, {"SPWI613", "CBHI613A", "SPPR403"})')
+    c.p("eg-clr-1", 'clear(1, {"SPWI613", "CBHI613A", "SPPR403"})')
+    c.p("eg-jmp0", 'order_party(0, "JumpToPoint([1470.456])")')
+    c.p("eg-jmp1", 'order_party(1, "JumpToPoint([1500.456])")')
+    time.sleep(2.0)
+    c.p("eg-ih", 'cast(0, "SPWI613", "Player1")')
+    time.sleep(3.5)
     ih_ops = c.p("eg-ihops", "ops(0, {1, 0, 36, 54})") or []
     check("B4: Improved Haste primary grants +2 APR with zero THAC0/AC/Breath buffs",
           any(e["op"] == 1 and e["p1"] == 2 for e in ih_ops) and all(e["op"] == 1 for e in ih_ops),
@@ -2729,8 +2735,41 @@ def endgame_b4_b5_b6(c, check):
     check("B4: Improved Haste 15-ft. aura grants +1 APR to nearby ally",
           any(e["op"] == 1 and e["p1"] == 1 for e in aura_ops) and all(e["op"] == 1 for e in aura_ops),
           ops=aura_ops)
-    c.p("eg-clr2", 'clear(0, {"SPWI613", "CBHI613A"})')
-    c.p("eg-clr2-1", 'clear(1, {"SPWI613", "CBHI613A"})')
+
+    # Overlap check: casting SPWI613 on portrait 1 upgrades it to +2 without downgrading portrait 0's +2.
+    c.p("eg-ih-1", 'cast(1, "SPWI613", "Player2")')
+    time.sleep(3.5)
+    p0_after = c.p("eg-ov-0", "ops(0, {1})") or []
+    p1_after = c.p("eg-ov-1", "ops(1, {1})") or []
+    check("B4: Second Improved Haste upgrades ally to +2 and keeps first primary at +2",
+          any(e["p1"] == 2 for e in p0_after) and [e["p1"] for e in p1_after] == [2],
+          p0=p0_after, p1=p1_after)
+
+    # Free Action compatibility: SPPR403 active on portrait 0 + installed RING09 has no SPWI613 block.
+    c.p("eg-clr-fa", 'clear(0, {"SPWI613", "CBHI613A"})')
+    c.p("eg-clr-fa1", 'clear(1, {"SPWI613", "CBHI613A"})')
+    c.p("eg-fa", 'on_member(0, "SPPR403")')
+    time.sleep(1.5)
+    c.p("eg-ih-fa", 'cast(0, "SPWI613", "Player1")')
+    time.sleep(3.5)
+    fa_ops = c.p("eg-fa-ops", "ops(0, {1})") or []
+    check("B4: Improved Haste lands through Free Action (SPPR403)",
+          any(e["p1"] == 2 for e in fa_ops), ops=fa_ops)
+
+    spec = importlib.util.spec_from_file_location("eg_ie", HERE.parent / "ie.py")
+    eg_ie = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(eg_ie)
+    ring09 = eg_ie.Game(GAME).get("RING09", "ITM")
+    fx_off, eq_first, eq_cnt = struct.unpack_from("<IHH", ring09, 0x6A) if ring09 else (0, 0, 0)
+    ring_res = [eg_ie.unpack_fx(ring09, fx_off + (eq_first + i) * 48)["resource"].upper() for i in range(eq_cnt)]
+    check("B4: Installed RING09 (Ring of Free Action) does not block SPWI613",
+          "SPWI613" not in ring_res, ring09_equipped=ring_res)
+
+    c.p("eg-jmp0-back", f'order_party(0, "JumpToPoint([{p0["x"]}.{p0["y"]}])")')
+    c.p("eg-jmp1-back", f'order_party(1, "JumpToPoint([{p1["x"]}.{p1["y"]}])")')
+    c.p("eg-clr2", 'clear(0, {"SPWI613", "CBHI613A", "SPPR403"})')
+    c.p("eg-clr2-1", 'clear(1, {"SPWI613", "CBHI613A", "SPPR403"})')
+    time.sleep(1.5)
 
     # B5a: Level-9 Spell Immunity blocks Evocation via CBMSI95.
     if SPELL_IMMUNITY_L9:
@@ -2742,6 +2781,21 @@ def endgame_b4_b5_b6(c, check):
         """)
         check("B5a: Level-9 Spell Immunity Evocation active", bool(blocked))
         c.p("eg-si9clr", 'clear(0, {"CBMSI95"})')
+
+    # B5b: Live UI.MENU hooks registered via AddAfterMainFileLoadedListener + mageBookStrings + 7-option Wish.
+    ui_hooks = c.lua("eg-uihooks", """
+        local U = CBMScrollUnlocks
+        local mbs = type(mageBookStrings) == "table" and mageBookStrings or {}
+        return {
+            right = (U and U._wrappedRightBtn ~= nil and U._wrappedRightBtn == itemDescRightButtonEnabled) or false,
+            hlaFrame = (U and U._wrappedHLAFrame ~= nil and U._wrappedHLAFrame == chargenHLAPlusMinusFrame) or false,
+            hlaDesc = (U and U._wrappedHLADesc ~= nil and U._wrappedHLADesc == chargenHLADescription) or false,
+            mbs = (mbs.CBMI420 ~= nil and mbs.CBMI617W ~= nil and mbs.CBMI710 ~= nil and mbs.CBMI809 ~= nil and mbs.CBMI908W ~= nil) or false,
+        }
+    """)
+    check("B5b: Live UI.MENU Write Magic, HLA lock hooks, and mageBookStrings active",
+          bool(ui_hooks and ui_hooks.get("right") and ui_hooks.get("hlaFrame") and ui_hooks.get("hlaDesc") and ui_hooks.get("mbs")),
+          hooks=ui_hooks)
 
     # B5b: Wish 7 options + Wish-Rest keeps Wish locked until genuine rest.
     w7 = c.lua("eg-w7", """
@@ -2761,15 +2815,7 @@ def endgame_b4_b5_b6(c, check):
     pos = c.p("eg-p0", "party()")[0]
     c.p("eg-pl", f'cast_point(1, "SPWI923", {pos["x"] + 80}, {pos["y"]})')
     time.sleep(10)
-    c.lua("eg-pl-ih", """
-        local p = nil
-        for _, o in ipairs(EEex_Sprite_GetAll()) do
-            if o.m_sName and o.m_sName:get() == "Planetar" then p = o break end
-        end
-        if p then
-            EEex_GameObject_ApplyEffect(p, { effectID = 146, dwFlags = 1, res = "SPWI613", durationType = 1, sourceID = p.m_id, sourceTarget = p.m_id })
-        end
-    """)
+    c.p("eg-pl-ih", 'cast_now("Planetar", "SPWI613")')
     time.sleep(1.5)
     pl_apr = c.p("eg-pl-stat", 'being("Planetar")')
     check("B6: Planetar reaches 5 APR under primary Improved Haste",

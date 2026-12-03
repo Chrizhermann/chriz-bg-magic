@@ -513,6 +513,16 @@ end
 function U.installUIHooks()
     if not SCROLL_INNATES_ENABLED then return end
 
+    if type(mageBookStrings) == "table" then
+        mageBookStrings.CBMI420  = mageBookStrings.CBMI420  or mageBookStrings.SPWI420
+        mageBookStrings.CBMI617  = mageBookStrings.CBMI617  or mageBookStrings.SPWI617
+        mageBookStrings.CBMI617W = mageBookStrings.CBMI617W or mageBookStrings.SPWI617
+        mageBookStrings.CBMI710  = mageBookStrings.CBMI710  or mageBookStrings.SPWI710
+        mageBookStrings.CBMI809  = mageBookStrings.CBMI809  or mageBookStrings.SPWI809
+        mageBookStrings.CBMI908  = mageBookStrings.CBMI908  or mageBookStrings.SPWI908
+        mageBookStrings.CBMI908W = mageBookStrings.CBMI908W or mageBookStrings.SPWI908
+    end
+
     if type(itemDescRightButtonEnabled) == "function" and itemDescRightButtonEnabled ~= U._wrappedRightBtn then
         local origRightButtonEnabled = itemDescRightButtonEnabled
         U._wrappedRightBtn = function(...)
