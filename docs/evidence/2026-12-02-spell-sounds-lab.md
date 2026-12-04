@@ -1,0 +1,12 @@
+# Spell Sounds, Grease/Web Loops & `op174` Coalescing: Live Lab Checks, 2026-12-02
+
+Quiet live verification in the standing BG2:EE 2.7.3.0 + EEex v1.3.1 (LuaJIT) lab after implementing leveled `.wav` assets, silent hardcoded `GREASE`/`WEB`/`ENTANGLE` loops, transition-only victim cues (`CBHGRSL`/`CBHWEBS`), and the `M_CBMSND.lua` + `CBMSND.db` engine hook on branch `fix/spell-sounds`.
+
+## Checks
+
+- Offline tests (`tests/run_tests.py`, WeiDU 249.00, synthetic games + `ffmpeg` PCM audit + `Baldur.exe` 2.7.3.0 `.text` pattern check + Lua 5.3 / LuaJIT 2.1): **64 of 64** (`t01`..`t64`).
+- In-game (`tests/lab/run_batches.py --only sound`, hidden desktop, `max_job_audio_peak = 0.0`, `tripped = False`, `left_in_job = []`): **4 of 4 passed**:
+  - **S1 — `M_CBMSND` Hook Active:** `CBMSND.hook.status == "active"`, `call_byte == 0xE9` at `CBMSND-PlaySoundEffect-Call`.
+  - **S2 — Rest / Time-Jump 10-Buff Expiry Burst:** 10 delayed `opcode 174` effects (`EFF_E01`..`EFF_E07`, `EFF_M29`, `EFF_M10`, `EFF_M11A`) expired together across a `+72000`-tick (`8`-hour) `m_gameTime` jump; all `10` reached `CGameEffectPlaySound::ApplyEffect` at `tick = 103587`, and strictly `1` (`EFF_E01`) was allowed while the other `9` were suppressed via `#L(return_skip)`. *(Observed engine detail: when delayed `opcode 174` effects fire on expiry in `Baldur.exe`, the engine has already flipped `m_durationType` to `1` while `m_duration` still holds the earlier timestamp `31676 < now = 103587`.)*
+  - **S3 — *Grease* (`SPWI101`) Transition-Only Slip & Multi-Target Deduplication:** Cast on `2` pinned Tasloi (`Save vs. Breath = 20`) at `[1588.462]`. Both targets slipped on Round 1 (`CBMGRSLP` hit `CBMSND_ShouldPlay` at `tick = 103666` and `103667`), coalesced to `1` playback (`allowed = 1, 0`). On Round 2 (`+6s`, past the `100`-tick pulse), both Tasloi remained greased (`op158` present) and `CBHGRSL` fired `0` times (`CBM_GREASED` prevented re-triggering).
+  - **S4 — *Web* (`SPWI215`) Transition-Only Snare & Multi-Target Deduplication:** Cast on `2` pinned Tasloi (`Save vs. Breath = 20`) at `(p0.x - 255, p0.y)`. Both targets were webbed on Round 1 (`CBMWEBST` hit `CBMSND_ShouldPlay` twice at `tick = 103886`), coalesced to `1` playback (`allowed = 1, 0`). On Round 2 (`+4.5s`, past the `75`-tick pulse), both Tasloi remained webbed (`op157` present) and `CBHWEBS` fired `0` times (`CBM_WEBBED` prevented re-triggering).

@@ -61,6 +61,16 @@ BEGIN
   OUTER_SET $cbm_ini_min(~scroll_arcane_innates~) = 0
   OUTER_SET $cbm_ini_max(~scroll_arcane_innates~) = 1
   OUTER_SET $cbm_ini_default(~scroll_arcane_innates~) = 1
+  OUTER_SET cbm_ini_ranged_weapon_safety = 1
+  OUTER_SPRINT $cbm_ini_type(~ranged_weapon_safety~) ~bool~
+  OUTER_SET $cbm_ini_min(~ranged_weapon_safety~) = 0
+  OUTER_SET $cbm_ini_max(~ranged_weapon_safety~) = 1
+  OUTER_SET $cbm_ini_default(~ranged_weapon_safety~) = 1
+  OUTER_SET cbm_ini_item_round_cancel_refund = 1
+  OUTER_SPRINT $cbm_ini_type(~item_round_cancel_refund~) ~bool~
+  OUTER_SET $cbm_ini_min(~item_round_cancel_refund~) = 0
+  OUTER_SET $cbm_ini_max(~item_round_cancel_refund~) = 1
+  OUTER_SET $cbm_ini_default(~item_round_cancel_refund~) = 1
   OUTER_SET cbm_ini_new_lesser_breach = 1
   OUTER_SPRINT $cbm_ini_type(~new_lesser_breach~) ~bool~
   OUTER_SET $cbm_ini_min(~new_lesser_breach~) = 0

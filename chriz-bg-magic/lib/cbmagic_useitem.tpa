@@ -1,0 +1,13 @@
+// Interrupted item windup personal-round refund (lua/M_CBMUSE.lua, eeex/CBMUSE.db).
+// Requires EEex; inactive without it.
+DEFINE_ACTION_FUNCTION cbmagic_item_aura_refund
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
+    COPY ~chriz-bg-magic/lua/M_CBMUSE.lua~ ~override/M_CBMUSE.lua~
+    ACTION_IF DIRECTORY_EXISTS ~EEex_scripts/extra_pattern_dbs~ BEGIN
+      COPY ~chriz-bg-magic/eeex/CBMUSE.db~ ~EEex_scripts/extra_pattern_dbs/CBMUSE.db~
+    END
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: without EEex the interrupted item windup aura refund fix is inactive.~
+  END
+END

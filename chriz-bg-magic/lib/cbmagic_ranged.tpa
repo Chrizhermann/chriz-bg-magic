@@ -1,0 +1,13 @@
+// Ranged/summoned weapon depletion safety & quick-weapon target keep (lua/M_CBMRNG.lua, eeex/CBMRNG.db).
+// Requires EEex; inactive without it.
+DEFINE_ACTION_FUNCTION cbmagic_ranged_safety
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
+    COPY ~chriz-bg-magic/lua/M_CBMRNG.lua~ ~override/M_CBMRNG.lua~
+    ACTION_IF DIRECTORY_EXISTS ~EEex_scripts/extra_pattern_dbs~ BEGIN
+      COPY ~chriz-bg-magic/eeex/CBMRNG.db~ ~EEex_scripts/extra_pattern_dbs/CBMRNG.db~
+    END
+  END ELSE BEGIN
+    PRINT ~chriz-bg-magic: without EEex the ranged weapon depletion safety fix is inactive.~
+  END
+END

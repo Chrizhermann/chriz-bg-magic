@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.2.6] - 2026-12-04
+
+- **Party Improved Haste (`SPWI613` / `CBHI613A`, `cbmagic_improved_haste_free_action`):**
+  - Reworked *Improved Haste* (`SPWI613`, scroll `SCRL7Q.ITM`) into Option B: primary target receives `+2 APR` and `+6` movement rate (`3 rounds + 1 round/level`, casting time `6`), while nearby allies within a `15-ft.` radius receive `CBHI613A` (`+1 APR` and `+6` movement rate), without THAC0, AC, or Save vs. Breath bonuses and with `opcode 206` guarding the primary target from downgrade.
+  - Unblocked by Free Action across spells, equipping effects, and ability-header consumables (`POTN45.ITM`, `RING09.ITM`, `SPER12.ITM`), while leaving 3rd-level *Haste* (`SPWI305`) and non-droppable boss immunity rings untouched.
+- **Level-9 Spell Immunity (`CBMSIM9` / `CBMSI90`–`CBMSI97`, scroll `CBMSIS9`, INI `new_spell_immunity_l9`):**
+  - Added classic single-school *Spell Immunity* as a 9th-level Abjuration wizard spell (`1 round/level`, minimum `18` rounds, removable by *Pierce Shield* and *Spellstrike*) alongside Level-5 *Dispelling Screen* (`SPWI510`), with scroll `CBMSIS9` stocked in high-level arcane stores.
+- **Scroll-Unlocked Arcane Innates, Scroll+HLA Unlocks & Wish Rules (`cbmagic_arcane_unlocks`, `M_CBMSCR.lua`, INI `scroll_arcane_innates` & `wish_choices`):**
+  - Moved *Minor Sequencer*, *Contingency*, *Spell Sequencer*, *Spell Trigger*, and *Chain Contingency* out of spellbook memorization and Sorcerer picks (`HIDESPL.2DA`) into scroll-unlocked `1/rest` innates (unlocked on Mage scroll learn or Sorcerer quick-slot cast once possessing spell slots of that level; spare scrolls remain usable from quick slots, with a top `Unlock:` description header, one-time combat-log notice, and disabled redundant `Write Magic`).
+  - Moved *Time Stop* and *Wish* to require both scroll unlock and the matching High-Level Ability pick (`AP_CBMTHLA`, `AP_CBMWHLA`, locked with notice in HLA selection until the scroll is unlocked) to grant `1/rest` innates.
+  - Increased *Wish* choices per cast to `7` by default (`wish_choices`, scaled by Wisdom) and ensured *Magical Rest* (`SPWISH16`) restores other abilities without recharging a spent *Wish* innate.
+- **Celestials Phase 1 (`cbmagic_rework_celestials`, `cbmdevac.baf` / `cbmplanc.baf`, INI `rework_celestials`, `celestial_party_cap`, `celestial_ct`, `deva_duration_turns`, `planetar_duration_turns`):**
+  - Restored classic winged sprites (`0x7F3B` / `0x7F3C`), unified `2-turn` duration across all Deva and Planetar summons, and enforced a shared `1-celestial` total party cap via `CBMCELASK`.
+  - Separated *Devas* into heavy divine rescue/healer bulwarks (`144 HP`, `2 APR`, heavy mace with custom `-3 dBFS` `cbmdevht.wav` impact sound) and *Planetars* into pure offensive executioners (`152 HP`, `3 APR`, `+6` movement, `-6` casting speed, zero healing/restoration spells, and a Greatsword +3 with `15%` Vorpal and `25%` 1-group outside-in dispel strip).
+
+## [0.2.5] - 2026-12-02
+
+- **Ranged & Summoned Weapon Depletion Safety + Quick Weapon Target Retention (`cbmagic_ranged_safety`, `M_CBMRNG.lua` + `CBMRNG.db`, INI `ranged_weapon_safety`):**
+  - Prevents ranged attackers from charging into melee when summoned ranged weapons (e.g., *Melf's Minute Meteors*, *Energy Blades*) or quiver stacks run out or expire (`op112` / `op123` / `CheckIfUsedUp`), auto-switching to a backup quiver or usable ranged weapon and otherwise equipping a melee weapon instead of bare fists while halting the active `Attack` order.
+  - Preserves the current attack target when switching weapons via a Quick Weapon button.
+- **Interrupted Item Windup Personal-Round Refund (`cbmagic_item_aura_refund`, `M_CBMUSE.lua` + `CBMUSE.db`, INI `item_round_cancel_refund`):**
+  - Refunds the 6-second personal action aura (`m_castCounter = -1`) when a wand, scroll, potion, or activated item (`UseItem` / `UseItemPoint`) is cancelled or interrupted before projectile delivery, without clearing pre-existing cooldowns.
+- **4:3 Isometric Cone Hit & AoE Template Geometry (`cbmagic_cone_aoe`, `M_CBMCON.lua` + `CBMCON.db`, INI `cone_aoe_templates`):**
+  - Aligns both `CProjectileArea::AreaEffect` cone/reflex hit checks and `CInfinity::RenderAOE` overlays to true `4:3` isometric ground space anchored on the caster with a `24 px` close-range forward grace area (`docs/evidence/2026-12-02-engine-qol-lab.md`).
+- **Spell Audio Leveling, Grease/Web/Entangle Loop Fix & Rest/Travel Coalescing (`cbmagic_sound`, `M_CBMSND.lua`):**
+  - Silenced the hardcoded continuous 100%-ambient ground-area loops (`ARE_M01`, `EFF_M31B`, `ARE_M03`, `EFF_M19`, `ARE_P01`) on *Grease*, *Web*, and *Entangle*, and replaced *Grease* (`SPWI101`) and *Web* (`SPWI215`) per-round repeat sounds with normalized one-time deployment cues (`CBMGRFIR`/`CBMGRHIT`, `TRA_47`/`CBMWEBHT`) and transition-only victim slip/snare cues (`CBHGRSL`/`CBMGRSLP`, `CBHWEBS`/`CBMWEBST` via `CBM_GREASED`/`CBM_WEBBED`).
+  - Re-leveled 18 severely clipping/overdriven spell and buff-expiry `.wav` files (`Peak <= -6.0 dBFS`, zero sample clipping).
+  - Added EEex `CGameEffectPlaySound::ApplyEffect` hook (`M_CBMSND.lua` + `CBMSND.db`) coalescing identical same-tick/adjacent-tick `op174` cues and collapsing simultaneous delayed buff-expiry chimes (including Rest and Worldmap Travel time jumps) into a single clean cue (`docs/evidence/2026-12-02-spell-sounds-lab.md`).
+
 ## [0.2.4] - 2026-12-02
 
 - **Protection & Counter System (`cbmagic_dispel`, `M_CBMDIS.lua`, INI `group_dispel_system`):**

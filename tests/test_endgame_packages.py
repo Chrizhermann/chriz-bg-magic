@@ -131,12 +131,21 @@ def endgame_b4_improved_haste_and_b5a_spell_immunity(work, weidu):
     ]
     ring09 = _equipped_itm(eq_fx, flags=0x6C)
     holdring = _equipped_itm(eq_fx, flags=0x68)
+    potn45_raw = bytearray(ie.make_itm(
+        [[
+            _fx(101, target=1, p2=16, timing=0, duration=300),
+            _fx(206, target=1, timing=0, duration=300, resource="SPWI613"),
+        ]],
+        item_type=9,
+    ))
+    struct.pack_into("<I", potn45_raw, 0x18, 0x6C)
 
     biff = fx.game(**{
         "HIDESPL_2DA": _make_hidespl(),
         "RING09_ITM": ring09,
         "SPER12_ITM": ring09,
         "HOLDRING_ITM": holdring,
+        "POTN45_ITM": bytes(potn45_raw),
     })
     stores = {"RIBALD3.STO": _empty_sto(), "25SPELL.STO": _empty_sto()}
     g = fg.FakeGame(work / "si9", weidu, tlk=fx.tlk(), biff=biff, override={**EEEX_LUA, **stores})
@@ -163,6 +172,14 @@ def endgame_b4_improved_haste_and_b5a_spell_immunity(work, weidu):
     for drop_itm in ("ring09.itm", "sper12.itm"):
         eq = _eq_res(drop_itm)
         check("SPWI613" not in eq and "SPWI305" in eq, f"{drop_itm} should keep SPWI305 and strip SPWI613: {eq}")
+    potn45 = g.file("override/potn45.itm")
+    p_ao, = struct.unpack_from("<I", potn45, 0x64)
+    p_fo, = struct.unpack_from("<I", potn45, 0x6A)
+    p_cnt, p_first = struct.unpack_from("<HH", potn45, p_ao + 0x1E)
+    p_fx = [ie.unpack_fx(potn45, p_fo + (p_first + i) * 48) for i in range(p_cnt)]
+    check(any(e["opcode"] == 101 and e["p2"] == 16 for e in p_fx), f"potn45.itm lost op101(p2=16): {p_fx}")
+    check(not any(e["opcode"] == 206 and e["resource"].upper() == "SPWI613" for e in p_fx),
+          f"potn45.itm kept ability-header op206 SPWI613: {p_fx}")
     check(g.file("override/holdring.itm") is None or "SPWI613" in _eq_res("holdring.itm"),
           "Non-droppable HOLDRING should remain untouched")
 

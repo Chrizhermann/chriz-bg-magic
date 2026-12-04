@@ -1,10 +1,10 @@
 {
   "mod": {
     "name": "Chriz BG Magic",
-    "version": "0.2.4",
+    "version": "0.2.6",
     "targetGames": "BG2:EE & EET 2.7.3.0 (EEex v1.3.1 recommended)",
     "repoUrl": "https://github.com/Chrizhermann/chriz-bg-magic",
-    "releaseUrl": "https://github.com/Chrizhermann/chriz-bg-magic/releases/tag/v0.2.4"
+    "releaseUrl": "https://github.com/Chrizhermann/chriz-bg-magic/releases/tag/v0.2.6"
   },
   "bonusTypes": [
     {
@@ -17,7 +17,7 @@
         "Animal Rage"
       ],
       "affectedValues": "THAC0, damage, and saving throws",
-      "notes": "Temporary HP from Courage and Righteous Wrath still stack; only the strongest magical extra-attack bonus applies among Improved Haste (+1.5), Righteous Wrath (+1), and Haste (+0.5) (with EEex)."
+      "notes": "Temporary HP from Courage and Righteous Wrath still stack; only the strongest magical extra-attack bonus applies among Improved Haste (+2 primary target / +1 15-ft. ally aura), Righteous Wrath (+1), and Haste (+0.5) (with EEex)."
     },
     {
       "type": "Favor",
@@ -132,10 +132,10 @@
         "divine-righteous-wrath-of-the-faithful",
         "wizard-slow"
       ],
-      "summary": "Improved Haste is reworked from single-target double attacks (up to 10 APR) into a 15-ft. party combat buff granting +1.5 extra attacks per round and +6 movement rate without extra THAC0, AC, or save stacking.",
+      "summary": "Improved Haste is reworked from single-target double attacks (up to 10 APR) into a primary-target (+2 APR) and 15-ft. ally aura (+1 APR) combat buff with +6 movement rate, no extra THAC0/AC/save stacking, and no Free Action block.",
       "bullets": [
-        "Lasts 3 rounds + 1 round/level (casting time 6), causes no fatigue, and both dispels and blocks 3rd-level Slow.",
-        "Strongest-only extra-attack cap (with EEex): Improved Haste (+1.5) overrides Righteous Wrath of the Faithful (+1) and Haste (+0.5) without stacking."
+        "Lasts 3 rounds + 1 round/level (casting time 6), causes no fatigue, dispels and blocks 3rd-level Slow, and works alongside Free Action spells, potions, and items.",
+        "Strongest-only extra-attack cap (with EEex): Improved Haste (+2 primary / +1 ally aura) overrides Righteous Wrath of the Faithful (+1) and Haste (+0.5) without stacking."
       ],
       "openQuestions": []
     },
@@ -287,6 +287,20 @@
     {
       "title": "Simulacrum & Project Image Restrictions",
       "summary": "Projected images can cast spells but cannot use quick-slot items or innate abilities. Simulacrum clones also lose quick-slot items, and with EEex they keep the exact class/kit abilities and HLAs matching their drained level.",
+      "tags": [
+        "eeex"
+      ]
+    },
+    {
+      "title": "Ranged Weapon Safety, Item Round Refund & 4:3 Cone Geometry",
+      "summary": "Depleted summoned weapons or quiver stacks switch to backup ranged ammo or equip a melee weapon and halt in place instead of charging in bare-fisted, manual Quick Weapon switches keep the active attack target, interrupted item or wand windups refund the personal action round, and cone spells match true 4:3 isometric ground angles with point-blank forward grace (with EEex).",
+      "tags": [
+        "eeex"
+      ]
+    },
+    {
+      "title": "Leveled Spell Audio & Rest Buff-Expiry Coalescing",
+      "summary": "Continuous ground-hazard loops on Grease, Web, and Entangle are silenced in favor of brief cast and transition-only slip or snare cues, severely overdriven spell and buff-expiry sounds are leveled below clipping, and EEex merges simultaneous combat sound bursts or mass buff expirations during rest and travel into a single chime.",
       "tags": [
         "eeex"
       ]
@@ -712,7 +726,7 @@
         "save-mechanics",
         "eeex"
       ],
-      "summary": "Cancels and is cancelled by Slow, no longer ends Improved Haste or Righteous Wrath of the Faithful, and shares the strongest-only extra-attack cap (+0.5 vs. +1 Righteous Wrath vs. +1.5 Improved Haste, with EEex).",
+      "summary": "Cancels and is cancelled by Slow, no longer ends Improved Haste or Righteous Wrath of the Faithful, and shares the strongest-only extra-attack cap (+0.5 vs. +1 Righteous Wrath vs. +1/+2 Improved Haste, with EEex).",
       "changeType": "rework"
     },
     {
@@ -1253,8 +1267,8 @@
       "tags": [
         "eeex"
       ],
-      "summary": "Reworked from single-target double attacks into a 15-ft. party buff (3 rounds + 1 round/level, casting time 6): +1.5 extra attacks per round (strongest-only cap with Haste and Righteous Wrath), +6 movement rate, no fatigue, and Slow immunity.",
-      "typedNote": "Strongest extra-attack bonus applies (+1.5 from Improved Haste beats +1 Righteous Wrath of the Faithful and +0.5 Haste, with EEex).",
+      "summary": "Reworked from single-target double attacks into a primary-target (+2 APR) + 15-ft. ally aura (+1 APR) buff (3 rounds + 1 round/level, casting time 6): +6 movement rate, no fatigue, Slow immunity, and unblocked by Free Action.",
+      "typedNote": "Strongest extra-attack bonus applies (+2 primary / +1 ally aura from Improved Haste beats +1 Righteous Wrath of the Faithful and +0.5 Haste, with EEex).",
       "changeType": "rework"
     },
     {
@@ -2694,7 +2708,7 @@
       "summary": "When IWD spells are installed, its THAC0, damage, and saving-throw bonuses count as Morale bonuses while temporary HP still stack; its +1 extra attack follows the strongest-only extra-attack cap with Haste and Improved Haste (with EEex).",
       "access": "Cleric",
       "descriptionTra": "tra:50100",
-      "typedNote": "Morale bonus (THAC0, damage, saves) and shares the strongest-only extra-attack cap (+1 vs. +0.5 Haste vs. +1.5 Improved Haste, with EEex).",
+      "typedNote": "Morale bonus (THAC0, damage, saves) and shares the strongest-only extra-attack cap (+1 vs. +0.5 Haste vs. +1/+2 Improved Haste, with EEex).",
       "changeType": "rework"
     },
     {

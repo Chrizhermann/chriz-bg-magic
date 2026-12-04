@@ -133,7 +133,7 @@ def block_a_eeex_hooks_and_lua_runtime(work, weidu):
         for line in (fg.MOD / "eeex" / db_name).read_text(encoding="utf-8").splitlines():
             if line.startswith("Pattern="):
                 patterns.append((db_name, line.split("=", 1)[1].strip()))
-    check(len(patterns) == 3, f"expected 3 EEex DB patterns, got {len(patterns)}")
+    check(len(patterns) == 5, f"expected 5 EEex DB patterns, got {len(patterns)}")
 
     if LAB_EXE.is_file():
         exe_bytes = LAB_EXE.read_bytes()

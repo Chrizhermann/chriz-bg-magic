@@ -261,6 +261,7 @@ do not wake on damage.
   stays for now, although Web may be too strong in the base game. An idea on the same list,
   far off: webs that can catch fire.
 - Radius and school come later.
+- Deployment and snare sounds: Web plays its arrival sound once when cast without a continuous ground loop, and plays a brief snare sound only when a creature newly becomes caught in the web rather than repeating each round.
 
 ## Schools (`cbmagic_vanilla_find_familiar_universal`, `cbmagic_vanilla_wish_universal`, `cbmagic_vanilla_minor_sequencer_universal`, `cbmagic_vanilla_contingency_universal`, `cbmagic_vanilla_spell_sequencer_universal`, `cbmagic_vanilla_spell_trigger_universal`, `cbmagic_vanilla_chain_contingency_universal`, `cbmagic_vanilla_cloudkill_school`, `cbmagic_vanilla_death_fog_school`, `cbmagic_vanilla_web_school`, `cbmagic_vanilla_incendiary_cloud_school`)
 
@@ -300,6 +301,7 @@ slowing poison via opcode 329.
 - It lasts as its description says, 3 rounds + 1 round a level: one area per caster level
   (`cbmgr01.pro` to `cbmgr20.pro` via `ADD_PROJECTILE`, the game's `GREASE.PRO` with 4 to 23
   triggers). The base game's Grease lasts 10 rounds at every level.
+- Deployment and slip sounds: Grease plays its cast and landing splash once on arrival without a continuous ground loop, and plays a brief slip sound only when a creature newly slips rather than repeating each round.
 
 ## Stinking Cloud (`cbmagic_vanilla_stinking_cloud`)
 
@@ -736,7 +738,12 @@ Every decided SCS-style spell change is implemented in our own library (`cbmagic
   - With EEex, `M_CBMSH.lua` stamps each decoded projectile cast with a unique token and handles `opcode 226` decrement/expiration synchronously in `CGameEffect::CheckAdd`, so a Sequencer or Trigger firing multiple spell-protection attacks in the same tick consumes Spell Shield on the first spell and lets the second land immediately.
 - **Cone AoE templates and projectiles (`cbmagic_cone_aoe`, `lua/M_CBMCON.lua`):**
   - Aligns cone projectile sizes (`CSPRAY.PRO` explosion size `426 -> 250` matching 15-ft. range; `CONECOLD.PRO` trap size `250 -> 300`).
-  - With EEex (`cone_aoe_templates = 1`), `M_CBMCON.lua` fixes `CInfinity::RenderAOE` and `CVidMode::DrawEllipseArc` so cone targeting overlays aim continuously toward the cursor (no 16-direction snapping), keep the true 3:4 isometric vertical radius ratio, project screen ray boundaries onto ellipse parameters, and draw smooth 2-degree arc segments.
+  - With EEex (`cone_aoe_templates = 1`), `M_CBMCON.lua` aligns both cone hit detection and targeting overlays in true isometric ground space anchored on the caster: targeting overlays aim continuously toward the cursor (no 16-direction snapping), draw smooth 2-degree arc segments, and match the cone hit area boundary, while cone hits use the same isometric ground-space geometry plus a small close-range forward grace area in front of the caster (catching melee-contact enemies without hitting behind the caster).
+- **Ranged and summoned weapon depletion safety (`cbmagic_ranged_safety`, `lua/M_CBMRNG.lua`):**
+  - With EEex (`ranged_weapon_safety = 1`), when a party member's summoned ranged weapon (e.g. *Melf's Minute Meteors*, *Energy Blades*), thrown weapon stack, or quiver stack runs out of charges or expires mid-fight, switches to another matching quiver or equipped backup ranged weapon if available; otherwise equips a melee weapon instead of bare fists and halts any active attack order so ranged characters hold position instead of charging into melee.
+  - Switching weapons manually via a quick-weapon slot while attacking preserves the current attack target.
+- **Interrupted item windup round refund (`cbmagic_item_aura_refund`, `lua/M_CBMUSE.lua`):**
+  - With EEex (`item_round_cancel_refund = 1`), if using a wand, scroll, potion, or activated item is cancelled or interrupted during its windup before the item actually delivers its effect, the character's personal round cooldown is refunded cleanly (without resetting pre-existing cooldowns).
 - **Nahal's Reckless Dweomer (`cbmagic_more_nahals_reckless_dweomer`):**
   - Stays a very strong spell as in the base game, except it loses Aura Cleansing: ability target is changed from `7` (caster-instant, bypassing `CGameSprite::Spell`'s round aura check) to `5` (caster, normal spell action) across all abilities so casting Nahal's Reckless Dweomer obeys the normal 1-spell-per-round aura timer, and any explicit `opcode 188` (Cleanse Aura) effect is removed while preserving all other effects and ability breakpoints.
 - **Improved Haste (`cbmagic_more_improved_haste`) and Haste / Slow mutual cancellation (`cbmagic_more_haste_cancels_slow`):**
@@ -907,3 +914,9 @@ that is left out for now, to be judged in play (a block could cut the way to a c
 - **Wish Rules:** Casting Wish offers 7 options by default (`wish_choices`, scales with Wisdom),
   and Wish's Magical Rest (`SPWISH16`) restores other spells and abilities without recharging
   a spent Wish innate until a genuine rest.
+
+## Spell sound levels and simultaneous expiry (`cbmagic_sound`)
+
+- Severely overdriven and digitally clipping spell, projectile, casting, and buff-expiry sounds (including Stone to Flesh, Flesh to Stone, Chromatic Orb, Earthquake, Storm of Vengeance, Lightning Bolt, Call Lightning, Skull Trap, Vocalize, Hold Person, Doom, Silence, Fire Seeds, Remove Fear, and the shared priest casting chant and expiry chimes) are leveled cleanly to match normal spell volume without clipping.
+- The hardcoded continuous ground-area sound loops for Grease, Web, and Entangle are silenced while keeping their visual effects intact, and Grease/Web play their deployment sounds once on arrival and their slip/snare cues only when a creature newly fails into the effect.
+- With EEex installed, simultaneous identical spell sounds and simultaneous buff-expiry chimes (such as after resting, traveling between areas, or when multiple timed protections end on the same tick) are coalesced into a single clean playback instead of stacking and clipping. Without EEex, the leveled audio files and transition-only Grease/Web sounds still install cleanly.
