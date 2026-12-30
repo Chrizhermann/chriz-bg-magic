@@ -915,6 +915,28 @@ that is left out for now, to be judged in play (a block could cut the way to a c
   and Wish's Magical Rest (`SPWISH16`) restores other spells and abilities without recharging
   a spent Wish innate until a genuine rest.
 
+## Mislead (`cbmagic_mislead`, `lua/M_CBMMSL.lua`)
+
+- **Fixed 4-round duration:** Both the illusory double and the caster's Improved Invisibility last
+  4 rounds (24 seconds). Normal clone death keeps base-game behavior.
+- **No singing decoy:** All actionbar buttons are disabled on the illusory double, preventing a
+  Mislead decoy from performing Bard Song while keeping movement intact.
+- **Replace instead of stacking (EEex):** Recasting Mislead refreshes the caster's effects and
+  removes any earlier active Mislead double belonging to the same caster. Project Image,
+  Simulacrum, and other casters' doubles remain untouched.
+- **Range and line-of-sight tether (EEex):** The illusory double must stay within 45 ft. and
+  within line of sight of the caster (walls and closed doors break sight, with a 1-round / 6-second
+  grace window). Leaving the area, moving beyond 45 ft., or losing line of sight for 1 full round
+  ends both the double and the caster's Mislead invisibility.
+- **Party-only warning and hostile AI steering (EEex):** Party casters see a red warning pulse
+  on both caster and double starting at 35 ft. or while line of sight is broken, plus a short
+  combat-log notice if the tether breaks; enemy casters never emit warnings so invisible foes do
+  not reveal themselves. Hostile AI doubles are steered back toward their caster starting at
+  36 ft. or when line of sight breaks, preventing random wandering from ending the spell or hiding
+  the decoy across the map.
+- **Without EEex:** The 4-round duration, self-refresh, and non-singing decoy restrictions still
+  apply, and the spell description omits the EEex-only tether and replacement rules.
+
 ## Spell sound levels and simultaneous expiry (`cbmagic_sound`)
 
 - Severely overdriven and digitally clipping spell, projectile, casting, and buff-expiry sounds (including Stone to Flesh, Flesh to Stone, Chromatic Orb, Earthquake, Storm of Vengeance, Lightning Bolt, Call Lightning, Skull Trap, Vocalize, Hold Person, Doom, Silence, Fire Seeds, Remove Fear, and the shared priest casting chant and expiry chimes) are leveled cleanly to match normal spell volume without clipping.

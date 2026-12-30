@@ -1,10 +1,10 @@
 {
   "mod": {
     "name": "Chriz BG Magic",
-    "version": "0.2.6",
+    "version": "0.2.7",
     "targetGames": "BG2:EE & EET 2.7.3.0 (EEex v1.3.1 recommended)",
     "repoUrl": "https://github.com/Chrizhermann/chriz-bg-magic",
-    "releaseUrl": "https://github.com/Chrizhermann/chriz-bg-magic/releases/tag/v0.2.6"
+    "releaseUrl": "https://github.com/Chrizhermann/chriz-bg-magic/releases/tag/v0.2.7"
   },
   "bonusTypes": [
     {
@@ -192,6 +192,7 @@
         "wizard-power-word-sleep",
         "wizard-skull-trap",
         "wizard-mirror-image",
+        "wizard-mislead",
         "wizard-simulacrum",
         "wizard-polymorph-self",
         "wizard-shapechange"
@@ -200,6 +201,7 @@
       "bullets": [
         "Taking damage wakes sleeping or unconscious targets hit by Sleep, Color Spray, Power Word: Sleep, Stinking Cloud, or Emotion/Symbol: Hopelessness.",
         "Fireball, Cone of Cold, Sunfire, and Skull Trap (capped at 12d6) roll Save vs. Breath and hit through Mirror Image; Project Image and Simulacrum cannot use quick-slot items, while Simulacrum keeps level-appropriate class abilities and HLAs (with EEex).",
+        "Mislead lasts 4 rounds. Its double can move but cannot sing. With EEex, recasting replaces your own double, and a red pulse warns your party when the two of you drift apart or lose sight of each other.",
         "Polymorph Self (Hill Giant, Ogre Mage, Spider, Mustard Jelly, Hell Hound, Rat) and Shapechange (Mind Flayer, Iron Golem, Giant Troll, Marilith, Greater Basilisk, Invisible Stalker) replace buggy vanilla stats with each creature's full combat attacks, resistances, and clear spellcasting rules."
       ],
       "openQuestions": []
@@ -1388,6 +1390,23 @@
       "summary": "When IWD spells are installed, joins the Regeneration family so higher-level Regenerate or Mass Regenerate replaces it while active.",
       "typedNote": "Regeneration group: replaced by Regenerate or Mass Regenerate.",
       "changeType": "minor-nerf"
+    },
+    {
+      "slug": "wizard-mislead",
+      "resref": "SPWI607",
+      "tradition": "wizard",
+      "level": 6,
+      "levelLabel": "Level 6",
+      "source": "defs:spwi607",
+      "origin": "modified",
+      "tags": [
+        "eeex"
+      ],
+      "summary": "Your double can move but cannot sing or attack. Mislead lasts 4 rounds. With EEex, recasting replaces your previous double. Only party casters and their doubles pulse red at 35 ft. or when they lose sight of each other. Both the double and your invisibility vanish beyond 45 ft., on changing areas or after a full round out of sight.",
+      "relatedResrefs": [
+        "MISLEAD"
+      ],
+      "changeType": "rework"
     },
     {
       "slug": "wizard-project-image",

@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.7] - 2026-12-30
+
+### Mislead (`SPWI607` / `MISLEAD.SPL`, `cbmagic_mislead`, INI `rework_mislead`)
+
+- The double and the caster's Improved Invisibility last 4 rounds (24 seconds). The double can
+  move, but all 15 action bar buttons are disabled, including Bard Song (`op101 p2=251` also
+  blocks the song effect).
+- With EEex, recasting replaces only the same caster's previous Mislead double. *Project Image*,
+  *Simulacrum* and other casters' doubles stay in play.
+- A party caster and double pulse red at 35 ft. or on losing sight of each other. Beyond 45 ft.,
+  on changing areas or after one full round without line of sight, both the double and Mislead
+  invisibility end. Hostile doubles move back at 36 ft. or on losing sight, with no pulse or
+  player notification. These rules require EEex.
+- `M_CBMMSL.lua` checks area changes from the caster's side, clears inherited singing and marks
+  dismissed doubles in `M.broken` to prevent duplicate break notices during deferred removal.
+  See the [16 live lab scenarios](docs/evidence/2026-12-30-mislead-lab.md).
+
 ## [0.2.6] - 2026-12-04
 
 - **Party Improved Haste (`SPWI613` / `CBHI613A`, `cbmagic_improved_haste_free_action`):**

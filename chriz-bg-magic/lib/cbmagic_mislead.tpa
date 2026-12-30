@@ -1,0 +1,20 @@
+// Mislead (SPWI607 / MISLEAD.SPL) runtime tether and SCS dw#misld.spl sync.
+// The spell and clone-restriction files themselves come from defs/ (and defs/without-eeex/).
+
+DEFINE_ACTION_FUNCTION cbmagic_mislead
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
+    COPY ~chriz-bg-magic/lua/M_CBMMSL.lua~ ~override/M_CBMMSL.lua~
+  END
+  ACTION_IF FILE_EXISTS_IN_GAME ~dw#misld.spl~ BEGIN
+    COPY_EXISTING ~dw#misld.spl~ ~override~
+      READ_LONG 0x08 cbm_dw_misld_name
+    BUT_ONLY
+    COPY_EXISTING ~spwi607.spl~ ~override/dw#misld.spl~
+      WRITE_LONG 0x08 cbm_dw_misld_name
+      WRITE_LONG 0x50 (0 - 1)
+      LPF ALTER_EFFECT INT_VAR match_opcode = 321 STR_VAR match_resource = ~SPWI607~ resource = ~DW#MISLD~ END
+      LPF DELETE_EFFECT INT_VAR match_opcode = 139 END
+      LPF DELETE_EFFECT INT_VAR match_opcode = 215 END
+  END
+END

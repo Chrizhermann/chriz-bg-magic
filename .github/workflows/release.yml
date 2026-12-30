@@ -25,6 +25,15 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install pillow lupa
 
+      - name: Provide FFmpeg for the sound tests
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          ffmpeg -version
+
       - name: Download WeiDU 249.00
         shell: pwsh
         run: |
