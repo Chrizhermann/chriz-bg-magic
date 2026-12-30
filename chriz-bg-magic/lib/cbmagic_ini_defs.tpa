@@ -161,6 +161,11 @@ BEGIN
   OUTER_SET $cbm_ini_min(~rework_mirror_image~) = 0
   OUTER_SET $cbm_ini_max(~rework_mirror_image~) = 1
   OUTER_SET $cbm_ini_default(~rework_mirror_image~) = 1
+  OUTER_SET cbm_ini_rework_mislead = 1
+  OUTER_SPRINT $cbm_ini_type(~rework_mislead~) ~bool~
+  OUTER_SET $cbm_ini_min(~rework_mislead~) = 0
+  OUTER_SET $cbm_ini_max(~rework_mislead~) = 1
+  OUTER_SET $cbm_ini_default(~rework_mislead~) = 1
   OUTER_SET cbm_ini_rework_wake_on_damage = 1
   OUTER_SPRINT $cbm_ini_type(~rework_wake_on_damage~) ~bool~
   OUTER_SET $cbm_ini_min(~rework_wake_on_damage~) = 0

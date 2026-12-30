@@ -1,7 +1,7 @@
 # Chriz BG Magic
 
 Christopher Hermann's own spell mod for **Baldur's Gate II: Enhanced Edition** and the **Enhanced
-Edition Trilogy (EET)** (`v0.2.1`, targeting `2.7.3.0`). Only explicitly decided changes are
+Edition Trilogy (EET)** (`v0.2.7`, targeting `2.7.3.0`). Only explicitly decided changes are
 made—everything else stays as in the base game, while real bugs and logic errors get fixed.
 
 > **[Interactive Spell Catalog & INI Configurator — bg.chrizfader.org/magic](https://bg.chrizfader.org/magic)**
@@ -15,6 +15,9 @@ made—everything else stays as in the base game, while real bugs and logic erro
 
 ### Highlights
 
+- **Mislead:** Your double can move but cannot sing or attack. The spell lasts 4 rounds.
+  With EEex, recasting replaces your previous double. Keep it within 45 ft. and in sight.
+  A red pulse warns you at 35 ft. or when you lose sight of each other.
 - **Vanilla Unless Reworked:** Unlike Spell Revisions, unmodified spells stay vanilla; only curated
   adjustments, balance updates, and bug fixes are applied.
 - **Typed Non-Stacking Buffs & Families:** Prevents excessive buff stacking through typed bonuses
@@ -82,8 +85,8 @@ Divine Might*) still work.
 ### Tests
 
 `python tests/run_tests.py --weidu <path to weidu.exe>` runs offline WeiDU install/uninstall
-tests against synthetic game folders (no real game files needed; Lua runtime tests require Python
-`lupa` with `lua53` and `luajit21`).
+tests against synthetic game folders. The suite uses Pillow, Python `lupa` with `lua53` and
+`luajit21`, and `ffmpeg` on the system path. No real game files are needed.
 
 ### Credits & License
 

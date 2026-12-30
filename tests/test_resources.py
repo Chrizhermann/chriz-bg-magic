@@ -678,6 +678,8 @@ def overwrite_whatever_stood_there(work, weidu):
     override = {"SPPR103.SPL": edited("sppr103.spl", heal_five_more),      # Cure Light Wounds, by hand
                 "SPPR212.SPL": ie.make_spl(2, 2, [{"effects": [fx.fx(opcode=329, p1=10)]}]),  # Slow Poison, slowed
                 "SPWI201.SPL": edited("spwi201.spl", other_text),          # Blur, which the bonus types visit
+                "SPWI607.SPL": ie.make_spl(1, 6, [{"effects": []}], desc=2),  # Mislead without effects
+                "MISLEAD.SPL": ie.make_spl(1, 9, [{"effects": [fx.fx(opcode=251)] * 40}], desc=1),
                 "SPPR101.SPL": garbage,                                    # Bless
                 "SPWI608.SPL": b"SPL V1  ",                                # Pierce Magic, cut off
                 "SCRL7L.ITM": garbage,                                     # the scroll of Pierce Magic

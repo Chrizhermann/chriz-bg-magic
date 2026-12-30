@@ -1,12 +1,13 @@
 BACKUP ~weidu_external/backup/chriz-bg-magic~
 AUTHOR ~Christopher Hermann (github.com/Chrizhermann/chriz-bg-magic)~
-VERSION ~v0.2.6~
+VERSION ~v0.2.7~
 
 ALWAYS
   INCLUDE ~chriz-bg-magic/lib/cbmagic_shared.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_ini_defs.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_ini.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_spells.tpa~
+  INCLUDE ~chriz-bg-magic/lib/cbmagic_mislead.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_healing.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_fixes.tpa~
   INCLUDE ~chriz-bg-magic/lib/cbmagic_bonus.tpa~
@@ -55,6 +56,9 @@ ACTION_IF (cbm_ini_lesser_restoration_no_fatigue != 0) BEGIN
 END
 ACTION_IF (cbm_ini_simulacrum_clone_rules != 0) BEGIN
   LAF cbmagic_simulacrum END
+END
+ACTION_IF (cbm_ini_rework_mislead != 0) BEGIN
+  LAF cbmagic_mislead END
 END
 ACTION_IF (cbm_ini_strength_floors != 0) BEGIN
   LAF cbmagic_strength_floor END

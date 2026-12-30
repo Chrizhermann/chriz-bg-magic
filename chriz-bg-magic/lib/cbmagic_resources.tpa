@@ -88,7 +88,7 @@ BEGIN
   LAF cbmagic_state_value STR_VAR symbol = ~STUN_IMMUNITY~ RET cbm_state_STUN_IMMUNITY = state END
   LAF cbmagic_state_value STR_VAR symbol = ~TENSERS_TRANSFORMATION~ RET cbm_state_TENSERS_TRANSFORMATION = state END
   LAF cbmagic_state_value STR_VAR symbol = ~WEB_IMMUNITY~ RET cbm_state_WEB_IMMUNITY = state END
-  ADD_SECTYPE ~cbm_DispelScreen~ @70242
+  ADD_SECTYPE ~cbm_DispelScreen~ @70244
   ADD_SECTYPE ~cbm_Haste~ ~~
   ADD_SECTYPE ~cbm_Slow~ ~~
   ADD_PROJECTILE ~chriz-bg-magic/pro/cbmffir.pro~
@@ -141,59 +141,59 @@ BEGIN
   OUTER_SET cbm_proj_cbmgr20 = cbmgr20
   OUTER_SET ref = RESOLVE_STR_REF (@70131)
   LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIFAF~ RET cbm_stat_209 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70243)
+  OUTER_SET ref = RESOLVE_STR_REF (@70245)
   LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~SPPR150D~ RET cbm_stat_210 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70149)
   LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDVP~ RET cbm_stat_211 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70244)
+  OUTER_SET ref = RESOLVE_STR_REF (@70246)
   LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIPAN~ RET cbm_stat_212 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70245)
+  OUTER_SET ref = RESOLVE_STR_REF (@70247)
   LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIINS~ RET cbm_stat_213 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70071)
   LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~SPWI510D~ RET cbm_stat_214 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70246)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIINV~ RET cbm_stat_215 = icon_row END
-  OUTER_SET ref = RESOLVE_STR_REF (@70247)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIIMP~ RET cbm_stat_216 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70248)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISAN~ RET cbm_stat_217 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIINV~ RET cbm_stat_215 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70249)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMIR~ RET cbm_stat_218 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIIMP~ RET cbm_stat_216 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70250)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMIR~ RET cbm_stat_219 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISAN~ RET cbm_stat_217 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70251)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISOA~ RET cbm_stat_220 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMIR~ RET cbm_stat_218 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70252)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMSD~ RET cbm_stat_221 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMIR~ RET cbm_stat_219 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70253)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMST~ RET cbm_stat_222 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISOA~ RET cbm_stat_220 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70254)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIWRF~ RET cbm_stat_223 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMSD~ RET cbm_stat_221 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70255)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIPFG~ RET cbm_stat_224 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIMST~ RET cbm_stat_222 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70256)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISHF~ RET cbm_stat_225 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIWRF~ RET cbm_stat_223 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70257)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDFS~ RET cbm_stat_226 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIPFG~ RET cbm_stat_224 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70258)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIBLR~ RET cbm_stat_227 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISHF~ RET cbm_stat_225 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70259)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDVF~ RET cbm_stat_228 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDFS~ RET cbm_stat_226 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70260)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMILFR~ RET cbm_stat_229 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIBLR~ RET cbm_stat_227 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70261)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMILER~ RET cbm_stat_230 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIDVF~ RET cbm_stat_228 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70262)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISEL~ RET cbm_stat_231 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMILFR~ RET cbm_stat_229 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70263)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIWAT~ RET cbm_stat_232 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMILER~ RET cbm_stat_230 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70264)
-  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIHPL~ RET cbm_stat_233 = icon_row END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMISEL~ RET cbm_stat_231 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70265)
-  LAF cbmagic_statdesc_text INT_VAR row = 8 text = ref END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIWAT~ RET cbm_stat_232 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70266)
-  LAF cbmagic_statdesc_text INT_VAR row = 55 text = ref END
+  LAF cbmagic_statdesc_row INT_VAR desc_ref = ref STR_VAR bam = ~CBMIHPL~ RET cbm_stat_233 = icon_row END
   OUTER_SET ref = RESOLVE_STR_REF (@70267)
+  LAF cbmagic_statdesc_text INT_VAR row = 8 text = ref END
+  OUTER_SET ref = RESOLVE_STR_REF (@70268)
+  LAF cbmagic_statdesc_text INT_VAR row = 55 text = ref END
+  OUTER_SET ref = RESOLVE_STR_REF (@70269)
   LAF cbmagic_statdesc_text INT_VAR row = 112 text = ref END
   ACTION_IF (cbm_ini_rework_dispelling_screen != 0) BEGIN
     APPEND ~spell.ids~ ~2510 WIZARD_DISPELLING_SCREEN~ UNLESS ~WIZARD_DISPELLING_SCREEN~
@@ -1190,6 +1190,14 @@ BEGIN
     WRITE_LONG 0x12e cbm_state_HASTE_IMMUNITY
   COPY ~chriz-bg-magic/res/misc5c.itm~ ~override/misc5c.itm~
     WRITE_LONG 0x2ee cbm_state_CBM_DISPEL_SCREEN
+  ACTION_IF (cbm_ini_rework_mislead != 0) BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
+    COPY ~chriz-bg-magic/res/mislead.spl~ ~override/mislead.spl~
+    END ELSE BEGIN
+      PRINT ~chriz-bg-magic: mislead.spl is written without its new rule, which needs EEex.~
+    COPY ~chriz-bg-magic/res/without-eeex/mislead.spl~ ~override/mislead.spl~
+    END
+  END
   COPY ~chriz-bg-magic/res/ohbantim.spl~ ~override/ohbantim.spl~
     WRITE_LONG 0x3fe cbm_state_CBM_DISPEL_SCREEN
   COPY ~chriz-bg-magic/res/ohbbanno.spl~ ~override/ohbbanno.spl~
@@ -1553,7 +1561,7 @@ BEGIN
       PRINT ~chriz-bg-magic: scrl98.itm is written without its new rule, which needs EEex.~
     COPY ~chriz-bg-magic/res/without-eeex/scrl98.itm~ ~override/scrl98.itm~
       WRITE_LONG 0x54 12197
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70236 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70237 END
     END
   END
   COPY ~chriz-bg-magic/res/scrl99.itm~ ~override/scrl99.itm~
@@ -2360,7 +2368,7 @@ BEGIN
     PRINT ~chriz-bg-magic: sppr303.spl is written without its new rule (without EEex or with group_dispel_system = 0).~
   COPY ~chriz-bg-magic/res/without-eeex/sppr303.spl~ ~override/sppr303.spl~
     WRITE_LONG 0x50 12199
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70237 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70238 END
     WRITE_LONG 0x24e cbm_state_CBM_DISPEL_SCREEN
   END
   COPY ~chriz-bg-magic/res/sppr304.spl~ ~override/sppr304.spl~
@@ -2397,7 +2405,7 @@ BEGIN
       PRINT ~chriz-bg-magic: sppr312.spl is written without its new rule, which needs EEex.~
     COPY ~chriz-bg-magic/res/without-eeex/sppr312.spl~ ~override/sppr312.spl~
       WRITE_LONG 0x50 12213
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70238 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70239 END
       WRITE_LONG 0x132 cbm_prot_36_18_3
       WRITE_LONG 0x162 cbm_prot_37_75_4
     END
@@ -2708,7 +2716,7 @@ BEGIN
       WRITE_LONG 0x8 6087
       PATCH_IF cbm_english BEGIN SAY 0x8 @70149 END
       WRITE_LONG 0x50 6088
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70239 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70240 END
       WRITE_LONG 0x42a cbm_stat_211
       WRITE_LONG 0x45a cbm_state_BUFF_ENHANCEMENT
       WRITE_LONG 0x48a cbm_state_HOLY_POWER
@@ -3469,7 +3477,7 @@ BEGIN
       PRINT ~chriz-bg-magic: spwi214.spl is written without its new rule, which needs EEex.~
     COPY ~chriz-bg-magic/res/without-eeex/spwi214.spl~ ~override/spwi214.spl~
       WRITE_LONG 0x50 12197
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70236 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70237 END
       WRITE_LONG 0x43a cbm_state_BUFF_ENHANCEMENT
       WRITE_LONG 0x61a cbm_state_BUFF_ENHANCEMENT
       WRITE_LONG 0x7fa cbm_state_BUFF_ENHANCEMENT
@@ -3515,7 +3523,7 @@ BEGIN
     PRINT ~chriz-bg-magic: spwi302.spl is written without its new rule (without EEex or with group_dispel_system = 0).~
   COPY ~chriz-bg-magic/res/without-eeex/spwi302.spl~ ~override/spwi302.spl~
     WRITE_LONG 0x50 12145
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70240 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70241 END
     WRITE_LONG 0x21e cbm_state_CBM_DISPEL_SCREEN
   END
   COPY ~chriz-bg-magic/res/spwi304.spl~ ~override/spwi304.spl~
@@ -3681,7 +3689,7 @@ BEGIN
     PRINT ~chriz-bg-magic: spwi326.spl is written without its new rule (without EEex or with group_dispel_system = 0).~
   COPY ~chriz-bg-magic/res/without-eeex/spwi326.spl~ ~override/spwi326.spl~
     WRITE_LONG 0x50 45821
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70241 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70242 END
     WRITE_LONG 0x21e cbm_state_CBM_DISPEL_SCREEN
   END
   COPY ~chriz-bg-magic/res/spwi401.spl~ ~override/spwi401.spl~
@@ -4000,6 +4008,18 @@ BEGIN
       WRITE_LONG 0x50 7918
       PATCH_IF cbm_english BEGIN SAY 0x50 @70229 END
   END
+  ACTION_IF (cbm_ini_rework_mislead != 0) BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
+    COPY ~chriz-bg-magic/res/spwi607.spl~ ~override/spwi607.spl~
+      WRITE_LONG 0x50 25933
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70230 END
+    END ELSE BEGIN
+      PRINT ~chriz-bg-magic: spwi607.spl is written without its new rule, which needs EEex.~
+    COPY ~chriz-bg-magic/res/without-eeex/spwi607.spl~ ~override/spwi607.spl~
+      WRITE_LONG 0x50 25933
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70243 END
+    END
+  END
   ACTION_IF (cbm_ini_rework_pierce_magic != 0) BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/spwi608.spl~ ~override/spwi608.spl~
@@ -4065,7 +4085,7 @@ BEGIN
     PATCH_IF cbm_english BEGIN SAY 0x50 @70082 END
   COPY ~chriz-bg-magic/res/spwi616.spl~ ~override/spwi616.spl~
     WRITE_LONG 0x50 25941
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70230 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70231 END
     WRITE_LONG 0xfe cbm_state_DISINTEGRATE_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi617.spl~ ~override/spwi617.spl~
     WRITE_LONG 0x50 25943
@@ -4114,7 +4134,7 @@ BEGIN
     ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
     COPY ~chriz-bg-magic/res/spwi804.spl~ ~override/spwi804.spl~
       WRITE_LONG 0x50 26235
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70231 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70232 END
     END ELSE BEGIN
       PRINT ~chriz-bg-magic: spwi804.spl stays as it is: its new rule needs EEex.~
     END
@@ -4151,7 +4171,7 @@ BEGIN
     WRITE_LONG 0x38e cbm_state_PANIC_IMMUNITY
   COPY ~chriz-bg-magic/res/spwi812.spl~ ~override/spwi812.spl~
     WRITE_LONG 0x50 7680
-    PATCH_IF cbm_english BEGIN SAY 0x50 @70232 END
+    PATCH_IF cbm_english BEGIN SAY 0x50 @70233 END
   COPY ~chriz-bg-magic/res/spwi815.spl~ ~override/spwi815.spl~
     WRITE_LONG 0x50 7784
     PATCH_IF cbm_english BEGIN SAY 0x50 @70107 END
@@ -4192,21 +4212,21 @@ BEGIN
   ACTION_IF (cbm_ini_rework_polymorph_shapechange != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi916.spl~ ~override/spwi916.spl~
       WRITE_LONG 0x50 26362
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70233 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70234 END
   END
   ACTION_IF (cbm_ini_rework_celestials != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi923.spl~ ~override/spwi923.spl~
       WRITE_LONG 0x50 63232
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70234 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70235 END
       WRITE_LONG 0x54 63232
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70234 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70235 END
   END
   ACTION_IF (cbm_ini_rework_celestials != 0) BEGIN
     COPY ~chriz-bg-magic/res/spwi924.spl~ ~override/spwi924.spl~
       WRITE_LONG 0x50 63237
-      PATCH_IF cbm_english BEGIN SAY 0x50 @70235 END
+      PATCH_IF cbm_english BEGIN SAY 0x50 @70236 END
       WRITE_LONG 0x54 63237
-      PATCH_IF cbm_english BEGIN SAY 0x54 @70235 END
+      PATCH_IF cbm_english BEGIN SAY 0x54 @70236 END
   END
   COPY ~chriz-bg-magic/res/spwi954.spl~ ~override/spwi954.spl~
     WRITE_LONG 0xa2 cbm_state_MAJOR_GLOBE
@@ -4533,6 +4553,9 @@ BEGIN
   LAF cbmagic_text_to_scrolls STR_VAR spell = ~spwi603~ END
   ACTION_IF (cbm_ini_rework_death_spell != 0) BEGIN
     LAF cbmagic_text_to_scrolls STR_VAR spell = ~spwi605~ END
+  END
+  ACTION_IF (cbm_ini_rework_mislead != 0) BEGIN
+    LAF cbmagic_text_to_scrolls STR_VAR spell = ~spwi607~ END
   END
   ACTION_IF (cbm_ini_rework_pierce_magic != 0) BEGIN
     LAF cbmagic_text_to_scrolls STR_VAR spell = ~spwi608~ END

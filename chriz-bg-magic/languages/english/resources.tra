@@ -2072,7 +2072,20 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 When a Death Spell is cast, it snuffs out the life force of creatures within the area of effect, instantly and irrevocably. Creatures with more than 8 Hit Dice are immune to this spell with the exception of summoned creatures, which are automatically slain. Only enemies are affected by this spell, but it also disperses the insect swarms of Summon Insects, Insect Plague and Creeping Doom that plague the caster's allies within the area.~
-@70230 = ~Disintegrate
+@70230 = ~Mislead
+(Illusion/Phantasm)
+
+Level: 6
+Range: 0
+Duration: 4 rounds
+Casting Time: 1
+Area of Effect: The caster
+Saving Throw: None
+
+When this spell is cast, the wizard is affected by an Improved Invisibility spell and is teleported a few feet away from <PRO_HISHER> original position. Meanwhile, an exact image of the caster is created where <PRO_HESHE> used to be, with the same Hit Points as the caster. The image cannot perform any actions at all, such as attacking, singing, or casting spells, though it can move around and act as a decoy for the invisible wizard. Casting Mislead again replaces any existing Mislead double of the caster.
+
+The illusory double must remain within 45 ft. of the caster and within line of sight: nearing 35 ft. or losing line of sight pulses a red warning for the caster, and moving beyond 45 ft., leaving the area, or losing line of sight for more than 1 round immediately ends both the illusory double and the caster's Mislead invisibility. Otherwise, the image remains under the caster's control for 4 rounds, until reduced to 0 Hit Points, or until affected by Dispel Magic or a spell that destroys illusions, such as True Sight.~
+@70231 = ~Disintegrate
 (Alteration)
 
 Level: 6
@@ -2083,7 +2096,7 @@ Area of Effect: 1 creature
 Saving Throw: Neg.
 
 When this spell is cast at another creature, a thin green ray is shot out. Upon contact with the ray, the creature must make a Saving Throw vs. Spell or be transformed into dust. This transformation is instantaneous and irreversible. There is also a good chance that this will destroy some if not all of the items that the creature is carrying. Mordenkainen's Sword is destroyed outright, with no Saving Throw.~
-@70231 = ~Simulacrum
+@70232 = ~Simulacrum
 (Illusion/Phantasm)
 
 Level: 8
@@ -2094,7 +2107,7 @@ Area of Effect: Special
 Saving Throw: None
 
 A duplicate of the caster is created with this spell. The duplicate is almost identical to the caster, making it a very powerful ally. It is created at 60% of the caster's level and has all the spells that the caster would have at that level. Of the caster's special abilities it keeps those that its class and kit give at that level, as often as that level gives them, and no more uses than the caster had left; abilities from items, quests or anything else are lost. It cannot use quick-slot items. It also has 60% of the caster's Hit Points and is fully under <PRO_HISHER> control.~
-@70232 = ~Abi-Dalzim's Horrid Wilting
+@70233 = ~Abi-Dalzim's Horrid Wilting
 (Necromancy)
 
 Level: 8
@@ -2105,7 +2118,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: 1/2
 
 This spell evaporates moisture from the bodies of every living creature within the area of effect, inflicting 1d8 damage per level of the caster. Affected creatures are allowed a Saving Throw vs. Spell for half damage. This spell is especially devastating to water elementals and plant creatures, who receive a penalty of -2 to their Saving Throws. Creatures with no moisture to lose are immune: undead, golems, animated swords such as Mordenkainen's Sword, and air, earth and fire elementals. This spell will not harm party members.~
-@70233 = ~Shapechange
+@70234 = ~Shapechange
 (Alteration)
 
 Level: 9
@@ -2123,7 +2136,7 @@ Giant Troll: Strength 22, 3 attacks per round; regenerates about 2 Hit Points a 
 Marilith: 5 attacks per round, base Armor Class -6; Magic Resistance 85%, immune to fire and electricity; Teleport.
 Greater Basilisk: 3 poisonous attacks per round; Petrifying Gaze.
 Invisible Stalker: improved-invisible every round; 80% resistance to missiles.~
-@70234 = ~Summon Planetar
+@70235 = ~Summon Planetar
 (Conjuration/Summoning)
 
 Level: 10
@@ -2151,7 +2164,7 @@ Spells by level:
 5: Flame Strike (x3); True Seeing (x2); Righteous Magic
 6: Blade Barrier (x2); Bolt of Glory (x2)
 7: Holy Word; Symbol, Stun; Globe of Blades~
-@70235 = ~Summon Dark Planetar
+@70236 = ~Summon Dark Planetar
 (Conjuration/Summoning)
 
 Level: 10
@@ -2179,7 +2192,7 @@ Spells by level:
 5: Flame Strike (x2); True Seeing (x2); Righteous Magic; Insect Plague
 6: Blade Barrier (x2); Dolorous Decay (x2)
 7: Fire Storm; Symbol, Fear; Unholy Word; Symbol, Stun; Globe of Blades~
-@70236 = ~Strength
+@70237 = ~Strength
 (Alteration)
 
 Level: 2
@@ -2190,7 +2203,7 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 Application of this spell sets the Strength of the character to 18 and then adds a +50% bonus on top of this. The character receives any strength bonuses appropriate. For example, if a character has between 18/50 and 18/00 Strength, then <PRO_HISHER> Strength will just be set to 18/00. If a character has a Strength between 18/01 and 18/50, then <PRO_HISHER> Strength will become 18/50 + original percentage. If <PRO_HISHER> Strength is less than 18, then it will just become 18/50. However, this spell will actually lower a character's Strength if it is already 19 or more.~
-@70237 = ~Dispel Magic
+@70238 = ~Dispel Magic
 (Abjuration)
 
 Level: 3
@@ -2204,7 +2217,7 @@ Saving Throw: None
 A Dispel Magic spell removes magical effects upon anyone within the area. This includes effects given from spells, potions and certain magical items such as wands. It does not, however, affect enchanted magical items or spell protections such as Spell Turning and Spell Deflection. A Dispelling Screen absorbs the spell: the screen dissipates, and the creature it protected keeps its other magical effects. The chance of the dispel succeeding is determined by the level of the caster and the level of the magic being dispelled. The base chance of successfully dispelling is 50%. For every level that the caster of the Dispel Magic is above the original caster, <PRO_HISHER> chance of success increases by 5%. For every level that the caster of Dispel Magic is below the original caster, <PRO_HISHER> chance of success decreases by 10%. However, despite the difference in levels, there is always at least a 5% chance of success or failure. Thus, if a caster is 10 levels higher than the magic <PRO_HESHE> is trying to dispel, there is only a 5% chance of failure. Similarly if the caster is 4 levels lower than the magic <PRO_HESHE> is trying to dispel, there is only a 10% chance of success. Intuitively, this spell is almost useless if the target is 5 or more levels higher than the caster.
 
 Note: While this spell dispels the individual effects of Grease, Web, Stinking Cloud, and other such spells, it does not dispel the area of effect.~
-@70238 = ~Strength of One
+@70239 = ~Strength of One
 (Alteration)
 
 Level: 3
@@ -2216,7 +2229,7 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 When this spell is cast, party members within the area of effect are given a Strength score of 18/75. If a party member already has a Strength score of 18/75 or higher, <PRO_HISHER> Strength is not lowered. The spell lasts for 1 turn, whereupon everyone's Strength returns to normal.~
-@70239 = ~Divine Power
+@70240 = ~Divine Power
 (Evocation)
 
 Level: 4
@@ -2227,7 +2240,7 @@ Area of Effect: The caster
 Saving Throw: None
 
 Through this spell, the caster imbues <PRO_HIMHER>self with the strength and skill of a Fighter of the same level. The priest's Strength score is set to 18/00—even if it is normally higher—<PRO_HISHER> THAC0 becomes that of a Fighter of the same level (including base attacks per round at levels 7 and 13), and <PRO_HESHE> gains 1 temporary Hit Point per level. This will last for the duration of the spell or until dispelled.~
-@70240 = ~Remove Magic
+@70241 = ~Remove Magic
 (Abjuration)
 
 Level: 3
@@ -2240,7 +2253,7 @@ Saving Throw: None
 This is the combat version of Dispel Magic; it will only affect opponents. A Remove Magic dispels the magical effects upon any enemies within the area. This includes effects given from spells, potions, and certain magical items such as wands. It does not, however, affect enchanted magical items. A Dispelling Screen absorbs the spell: the screen dissipates, and the creature it protected keeps its other magical effects. The chance of the dispel succeeding is determined by the level of the caster and the level of the magic being dispelled. The base chance of successfully dispelling is 50%. For every level that the caster of Remove Magic is above the original caster, <PRO_HISHER> chance of success increases by 5%. For every level that the caster of Remove Magic is below the original caster, <PRO_HISHER> chance of success decreases by 10%. However, despite the difference in levels, there is always at least a 1% chance of success or failure. Thus, if a caster is 10 levels higher than the magic <PRO_HESHE> is trying to dispel, there is only a 1% chance of failure. Similarly, if the caster is 4 levels lower than the magic <PRO_HESHE> is trying to dispel, there is only a 10% chance of success. Intuitively, this spell is almost useless if the target is 5 or more levels higher than the caster.
 
 Note: While this spell dispels the individual effects of Grease, Web, Stinking Cloud, and other such spells, it does not dispel the area of effect.~
-@70241 = ~Dispel Magic
+@70242 = ~Dispel Magic
 (Abjuration)
 
 Level: 3
@@ -2253,29 +2266,40 @@ Saving Throw: None
 A Dispel Magic spell removes magical effects upon anyone within the area. This includes effects given from spells, potions and certain magical items such as wands. It does not, however, affect enchanted magical items or spell protections such as Spell Turning and Spell Deflection. A Dispelling Screen absorbs the spell: the screen dissipates, and the creature it protected keeps its other magical effects. The chance of the dispel succeeding is determined by the level of the caster and the level of the magic being dispelled. The base chance of successfully dispelling is 50%. For every level that the caster of the Dispel Magic is above the original caster, <PRO_HISHER> chance of success increases by 5%. For every level that the caster of Dispel Magic is below the original caster, <PRO_HISHER> chance of success decreases by 10%. However, despite the difference in levels, there is always at least a 5% chance of success or failure. Thus, if a caster is 10 levels higher than the magic <PRO_HESHE> is trying to dispel, there is only a 5% chance of failure. Similarly if the caster is 4 levels lower than the magic <PRO_HESHE> is trying to dispel, there is only a 10% chance of success. Intuitively, this spell is almost useless if the target is 5 or more levels higher than the caster.
 
 Note: While this spell dispels the individual effects of Grease, Web, Stinking Cloud, and other such spells, it does not dispel the area of effect.~
-@70242 = ~Dispelling Screen Dissipates~
-@70243 = ~Aid~
-@70244 = ~Pain~
-@70245 = ~Insect Swarm~
-@70246 = ~Invisible~
-@70247 = ~Improved Invisibility~
-@70248 = ~Sanctuary~
-@70249 = ~Mirror Image~
-@70250 = ~Reflected Image~
-@70251 = ~Shield of the Archons~
-@70252 = ~Minor Spell Deflection~
-@70253 = ~Minor Spell Turning~
-@70254 = ~Wraithform~
-@70255 = ~Protection From Good~
-@70256 = ~Shadow Form~
-@70257 = ~Defensive Stance~
-@70258 = ~Blur~
-@70259 = ~Divine Favor~
-@70260 = ~Fire Resistance Lowered~
-@70261 = ~Electrical Resistance Lowered~
-@70262 = ~Selûne's Blessing~
-@70263 = ~Enhanced Attributes~
-@70264 = ~Hit Points Lowered~
-@70265 = ~Blinded~
-@70266 = ~Stunned~
-@70267 = ~Deafened~
+@70243 = ~Mislead
+(Illusion/Phantasm)
+
+Level: 6
+Range: 0
+Duration: 4 rounds
+Casting Time: 1
+Area of Effect: The caster
+Saving Throw: None
+
+When this spell is cast, the wizard is affected by an Improved Invisibility spell and is teleported a few feet away from <PRO_HISHER> original position. Meanwhile, an exact image of the caster is created where <PRO_HESHE> used to be, with the same Hit Points as the caster. The image cannot perform any actions at all, such as attacking, singing, or casting spells, though it can move around and act as a decoy for the invisible wizard. The image remains under the caster's control for 4 rounds, until reduced to 0 Hit Points, or until affected by Dispel Magic or a spell that destroys illusions, such as True Sight.~
+@70244 = ~Dispelling Screen Dissipates~
+@70245 = ~Aid~
+@70246 = ~Pain~
+@70247 = ~Insect Swarm~
+@70248 = ~Invisible~
+@70249 = ~Improved Invisibility~
+@70250 = ~Sanctuary~
+@70251 = ~Mirror Image~
+@70252 = ~Reflected Image~
+@70253 = ~Shield of the Archons~
+@70254 = ~Minor Spell Deflection~
+@70255 = ~Minor Spell Turning~
+@70256 = ~Wraithform~
+@70257 = ~Protection From Good~
+@70258 = ~Shadow Form~
+@70259 = ~Defensive Stance~
+@70260 = ~Blur~
+@70261 = ~Divine Favor~
+@70262 = ~Fire Resistance Lowered~
+@70263 = ~Electrical Resistance Lowered~
+@70264 = ~Selûne's Blessing~
+@70265 = ~Enhanced Attributes~
+@70266 = ~Hit Points Lowered~
+@70267 = ~Blinded~
+@70268 = ~Stunned~
+@70269 = ~Deafened~

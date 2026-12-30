@@ -522,6 +522,21 @@
           ]
         },
         {
+          "key": "rework_mislead",
+          "label": "Tethered Mislead (4 Rounds, 45 ft. & Line-of-Sight Limit)",
+          "type": "bool",
+          "default": 1,
+          "requiresEeex": false,
+          "summary": "Limit Mislead to 4 rounds and prevent the double from singing. With EEex, recasting replaces your double. Party members get a red warning at 35 ft. or on losing sight. Mislead ends beyond 45 ft., on changing areas or after 1 round out of sight.",
+          "ownedFiles": [
+            "spwi607.spl",
+            "mislead.spl"
+          ],
+          "spellSlugs": [
+            "wizard-mislead"
+          ]
+        },
+        {
           "key": "rework_wake_on_damage",
           "label": "Wake on Damage (Sleep, Color Spray, PW: Sleep, Hopelessness)",
           "type": "bool",
